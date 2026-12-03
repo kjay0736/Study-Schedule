@@ -2,7 +2,7 @@
 <html lang="zh-TW"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 整學期互動式學習進度表（全科自修・評量・考卷自動排程）</title>
+    <title>📚 學期互動式學習進度表（全科自修・評量・考卷自動排程）</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
@@ -2450,7 +2450,7 @@
             const backup = {
                 version: 'v20',
                 exportedAt: new Date().toISOString(),
-                title: titleEl ? titleEl.innerText.trim() : '整學期互動式學習進度表',
+                title: titleEl ? titleEl.innerText.trim() : '學期互動式學習進度表',
                 config: appConfig,
                 schedule: scheduleData
             };
@@ -2517,7 +2517,7 @@
             localStorage.removeItem(CONFIG_KEY);
             localStorage.removeItem(TITLE_KEY);
             const titleEl = document.getElementById('student-title');
-            if (titleEl) titleEl.innerText = '整學期互動式學習進度表';
+            if (titleEl) titleEl.innerText = '學期互動式學習進度表';
             appConfig = JSON.parse(JSON.stringify(defaultConfig));
             scheduleData = buildTemplateSchedule(appConfig);
             applyConfigToInputs();
