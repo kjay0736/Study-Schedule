@@ -69,6 +69,9 @@
           <p class="text-xs text-slate-500 mt-0.5">設定開學與考試日期後，系統會自動計算真實週次，並將大範圍考卷從考前週往回倒推排入週六、週日。</p>
         </div>
         <div class="flex items-center gap-2">
+          <button type="button" onclick="clearAllForNewSemester()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
+            🗑️ 清空重置（新學期）
+          </button>
           <button type="button" onclick="resetToDefaultSample()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">
             🔄 載入範例資料
           </button>
@@ -119,10 +122,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">📌 平時考日期（點選日曆可複選）</label>
-            <div class="flex items-center gap-1.5">
-              <input type="date" id="cfgQuizDatePicker" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="addQuizDateFromPicker(this)" />
-              <button type="button" onclick="addQuizDateFromPicker(document.getElementById('cfgQuizDatePicker'))" class="px-2.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shrink-0">＋加入</button>
-            </div>
+            <input type="date" id="cfgQuizDatePicker" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="addQuizDateFromPicker(this)" />
             <div id="quizDatesTagList" class="flex flex-wrap gap-1.5 mt-2"></div>
           </div>
         </div>
@@ -1313,6 +1313,53 @@ JSON 格式：
           buildSchedule();
           renderConfigEditor();
           renderSchedule();
+        }
+      });
+    }
+
+    function clearAllForNewSemester() {
+      showDialog({
+        icon: '🗑️',
+        title: '確定要清空全部資料開啟新學期嗎？',
+        body: '這將會清除所有課次、評量、考卷、日期與打勾進度紀錄（您的 Gemini API 金鑰會自動保留）。建議先匯出舊學期備份！',
+        confirmText: '確定清空',
+        cancelText: '取消',
+        onConfirm: () => {
+          const today = formatYYYYMMDD(new Date());
+          const emptySubj = (cutoff) => ({
+            enabled: false,
+            selfStudyEnabled: false,
+            midtermCutoffLesson: cutoff,
+            lessons: [],
+            selfStudies: [],
+            workbooks: [],
+            papers: []
+          });
+          appState = {
+            config: {
+              startDate: today,
+              midtermDate: formatYYYYMMDD(addDays(new Date(), 63)),
+              finalDate: formatYYYYMMDD(addDays(new Date(), 133)),
+              quizDates: [],
+              weekendMaxPapers: 2
+            },
+            subjects: {
+              chinese: { ...emptySubj(6), enabled: true },
+              math: { ...emptySubj(5), enabled: true },
+              science: emptySubj(2),
+              social: emptySubj(3)
+            },
+            weeks: [],
+            completedTaskIds: {}
+          };
+          buildSchedule();
+          renderConfigEditor();
+          renderSchedule();
+          showDialog({
+            icon: '✨',
+            title: '已清空為新學期空白狀態',
+            body: '您可以開始設定新學期的開學與考試日期，並拍照上傳或新增各科教材目錄囉！'
+          });
         }
       });
     }
