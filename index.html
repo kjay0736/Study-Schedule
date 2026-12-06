@@ -1,1792 +1,1346 @@
 <!DOCTYPE html>
-<html lang="zh-TW"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📚 學期互動式學習進度表（全科自修・評量・考卷自動排程）</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-        .week-card {
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .week-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-        }
-        .task-checked {
-            text-decoration: line-through;
-            color: #94a3b8;
-        }
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background-color: #ffffff;
-            }
-            .week-card {
-                break-inside: avoid;
-                box-shadow: none !important;
-                border: 1px solid #cbd5e1 !important;
-                margin-bottom: 12px !important;
-            }
-        }
-    </style>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學期互動式學習進度表</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+    }
+    .task-done {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff; }
+      .week-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
+    }
+  </style>
 </head>
-<body class="min-h-screen pb-16">
+<body class="text-slate-800 pb-16">
 
-    <!-- 頂部狀態與標題列 -->
-    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-amber-300 text-xl shrink-0">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 id="student-title" contenteditable="true" title="點擊可直接修改標題名稱" class="text-base sm:text-xl font-black tracking-tight truncate outline-none focus:bg-white/10 focus:px-2 rounded cursor-text">學期互動式學習進度表</h1>
-                        <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-blue-200 font-medium">點擊標題可編輯</span>
-                    </div>
-                    <p class="text-xs text-blue-200/80 truncate">依序完成教材清點（自修 → 評量 → 考卷）｜自動分配每週學習進度</p>
-                </div>
-            </div>
-
-            <!-- 總進度統計條與操作按鈕 -->
-            <div class="flex items-center gap-2.5 flex-wrap no-print">
-                <div class="bg-white/10 backdrop-blur-sm px-3 py-1.5 rounded-xl border border-white/15 flex items-center gap-2.5">
-                    <div>
-                        <div class="text-[10px] text-blue-200 font-medium">學期總完成率</div>
-                        <div class="flex items-center gap-2">
-                            <span id="overall-percent" class="text-sm sm:text-base font-black text-amber-300">0%</span>
-                            <span id="overall-fraction" class="text-[11px] text-blue-100/80">(0/20 週)</span>
-                        </div>
-                    </div>
-                    <div class="w-16 sm:w-20 h-2 bg-slate-800 rounded-full overflow-hidden">
-                        <div id="overall-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
-                    </div>
-                </div>
-
-                <button type="button" onclick="toggleConfigPanel()" id="btn-toggle-config" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-sliders"></i>
-                    <span>進度與教材設定</span>
-                </button>
-            </div>
+  <!-- 頂部導覽列 -->
+  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-amber-300 text-xl shrink-0">
+          <i class="fa-solid fa-calendar-check"></i>
         </div>
-    </header>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="pageTitle" contenteditable="true" title="點擊可直接修改標題名稱" class="text-base sm:text-xl font-black tracking-tight truncate outline-none focus:bg-white/10 focus:px-2 rounded cursor-text">學期互動式學習進度表</h1>
+            <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-blue-200 font-medium">點擊標題可編輯</span>
+          </div>
+          <p id="pageSubtitle" class="text-xs text-blue-200/80 truncate">依真實日期排程・平日自修評量・考前週末（六/日）倒推寫卷</p>
+        </div>
+      </div>
 
-    <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="toggleConfigPanel()" id="btnToggleConfig" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black shadow-sm transition flex items-center gap-1.5">
+          <i class="fa-solid fa-sliders"></i><span>進度與教材設定</span>
+        </button>
+        <button type="button" onclick="exportBackup()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition">
+          💾 匯出備份
+        </button>
+        <label class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+          📂 匯入
+          <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </label>
+        <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition">
+          🖨️ 列印
+        </button>
+      </div>
+    </div>
+  </header>
 
-        <!-- 進度與教材設定面板（三步驟引導，預設隱藏） -->
-        <section id="config-panel" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200/90 p-4 sm:p-6 space-y-5 no-print">
-            <!-- 面板標題與拍照辨識按鈕 -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-                <div>
-                    <h2 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-list-check"></i></span>
-                        學期參數與教材目錄設定（三步驟輕鬆排程）
-                    </h2>
-                    <p class="text-xs text-slate-500 mt-0.5">可先拍照上傳參考書目錄自動填入，再依「步驟 1 → 步驟 2 → 步驟 3」核對範圍與數量</p>
-                </div>
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
 
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="toggleApiKeyBox()" id="btn-api-key" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs transition flex items-center gap-1.5" title="在 GitHub Pages 等外部網站使用拍照辨識需設定免費 Gemini API 金鑰">
-                        <i class="fa-solid fa-key"></i>
-                        <span id="api-key-status-label">設定 AI 金鑰</span>
-                    </button>
-                    <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
-                        <i class="fa-solid fa-camera"></i>
-                        <span>拍照／上傳目錄自動填入</span>
-                        <input type="file" id="toc-image-input" accept="image/*" multiple class="hidden" onchange="handleTocImageUpload(event)">
-                    </label>
-                    <button type="button" onclick="restoreAllSkipped()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5" title="將所有標記為跳過的項目恢復納入排程">
-                        <i class="fa-solid fa-eye"></i>
-                        <span>恢復全部跳過項</span>
-                    </button>
-                </div>
+    <!-- 進度與教材設定面板（預設隱藏） -->
+    <section id="configPanel" class="hidden bg-white rounded-3xl border border-indigo-200 shadow-lg p-5 sm:p-6 space-y-6 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-lg font-black text-indigo-950">⚙️ 進度與教材設定（三步驟完成排程）</h2>
+          <p class="text-xs text-slate-500 mt-0.5">設定開學與考試日期後，系統會自動計算真實週次，並將大範圍考卷從考前週往回倒推排入週六、週日。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="resetToDefaultSample()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">
+            🔄 載入範例資料
+          </button>
+          <button type="button" onclick="toggleConfigPanel()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
+            ✕ 收合設定
+          </button>
+        </div>
+      </div>
+
+      <!-- Gemini AI 金鑰本機設定區 -->
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-slate-800">🔑 Gemini AI 目錄拍照辨識金鑰（選用，僅存於本機瀏覽器）</span>
+            <span id="apiKeyStatusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold">尚未設定</span>
+          </div>
+          <p class="text-xs text-slate-500">
+            支援拍照自動辨識課本／評量／考卷目錄。金鑰僅儲存在您的裝置本機，不會上傳至 GitHub。
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-medium">前往 Google AI Studio 免費取得金鑰 ↗</a>
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <input type="password" id="geminiApiKeyInput" placeholder="貼上 AIzaSy... 金鑰" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs w-48 focus:outline-none focus:border-indigo-500" />
+          <button type="button" onclick="saveApiKey()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">儲存</button>
+          <button type="button" onclick="clearApiKey()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-600 text-xs font-bold">清除</button>
+        </div>
+      </div>
+
+      <!-- 步驟 1：重要日期與考試範圍設定 -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center">1</span>
+          <h3 class="font-black text-slate-800 text-base">學期重要日期與考前週末寫卷規則</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">🏫 開學日（第 1 週起始）</label>
+            <input type="date" id="cfgStartDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="updateDateConfig()" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">🔥 期中考週（該週任一日）</label>
+            <input type="date" id="cfgMidtermDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="updateDateConfig()" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">🔥 期末考週（該週任一日）</label>
+            <input type="date" id="cfgFinalDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="updateDateConfig()" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">📌 平時考日期（點選日曆可複選）</label>
+            <div class="flex items-center gap-1.5">
+              <input type="date" id="cfgQuizDatePicker" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="addQuizDateFromPicker(this)" />
+              <button type="button" onclick="addQuizDateFromPicker(document.getElementById('cfgQuizDatePicker'))" class="px-2.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shrink-0">＋加入</button>
+            </div>
+            <div id="quizDatesTagList" class="flex flex-wrap gap-1.5 mt-2"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-amber-50/70 px-4 py-3 rounded-2xl border border-amber-200 text-xs text-amber-900">
+          <div class="flex items-center gap-2">
+            <span class="text-base">💡</span>
+            <span><strong>全考卷倒推記憶排程：</strong>所有考卷（含隨堂卷與總複習卷）皆鎖定在該卷範圍教完後，統一從<strong>期中／期末考前一週往回倒推</strong>，排入每週<strong>六、日各寫 1 張</strong>（每科週末上限）。</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="font-bold">每週末每科最多安排：</label>
+            <select id="cfgWeekendMaxPapers" class="px-2.5 py-1 rounded-xl border border-amber-300 bg-white font-bold" onchange="updateDateConfig()">
+              <option value="2" selected>週六 1 張＋週日 1 張（共 2 張）</option>
+              <option value="1">週末合計 1 張</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 科目切換頁籤 -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+          <div class="flex flex-wrap gap-2" id="subjectTabs"></div>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-sm">
+              <span>📷 拍照／上傳目錄自動辨識</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+            </label>
+          </div>
+        </div>
+
+        <div id="aiLoadingBanner" class="hidden bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2">
+          <span class="animate-spin">⏳</span>
+          <span id="aiLoadingText">正在使用 Gemini AI 辨識目錄內容並計算課次與頁數...</span>
+        </div>
+
+        <!-- 步驟 2 & 3 當前科目詳細設定 -->
+        <div id="subjectEditorContainer" class="space-y-5"></div>
+      </div>
+
+      <!-- 底部生成按鈕 -->
+      <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs text-slate-500">調整完課次、頁數或考卷後，點擊右側按鈕重新計算整學期每週進度表。</p>
+        <button type="button" onclick="generateScheduleAndClose()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-md transition">
+          ✨ 套用設定並更新每週進度表
+        </button>
+      </div>
+    </section>
+
+    <!-- 頂部總覽與篩選列 -->
+    <section class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="summaryDateRange" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100"></span>
+            <span id="summaryMidtermBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-100"></span>
+            <span id="summaryFinalBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100"></span>
+          </div>
+          <p id="summaryProgressText" class="text-xs text-slate-500 pt-0.5">整體完成進度計算中...</p>
+        </div>
+
+        <!-- 篩選器 -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <select id="filterTerm" onchange="renderSchedule()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <option value="all">全部週次</option>
+            <option value="midterm">僅看期中進度</option>
+            <option value="final">僅看期末進度</option>
+          </select>
+          <select id="filterSubject" onchange="renderSchedule()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+            <option value="all">全部科目</option>
+            <option value="chinese">國語</option>
+            <option value="math">數學</option>
+            <option value="science">自然</option>
+            <option value="social">社會</option>
+          </select>
+          <button type="button" onclick="scrollToCurrentWeek()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+            📍 跳至本週
+          </button>
+        </div>
+      </div>
+
+      <!-- 總進度條 -->
+      <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+        <div id="overallProgressBar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- 每週進度表列表 -->
+    <section id="scheduleList" class="space-y-4"></section>
+
+  </main>
+
+  <!-- 自訂提示與確認對話框（不使用 alert / confirm） -->
+  <div id="modalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center gap-2.5">
+        <span id="modalIcon" class="text-xl">💡</span>
+        <h3 id="modalTitle" class="font-black text-base text-slate-900">系統提示</h3>
+      </div>
+      <p id="modalBody" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div id="modalActions" class="flex justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'semester_study_schedule_v3_date_reverse';
+    const API_KEY_STORAGE = 'semester_study_gemini_api_key';
+    const TITLE_STORAGE = 'semester_study_title_v3';
+
+    const SUBJECT_META = {
+      chinese: { name: '國語', color: 'rose', badge: 'bg-rose-100 text-rose-800 border-rose-200' },
+      math:    { name: '數學', color: 'sky', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
+      science: { name: '自然', color: 'emerald', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      social:  { name: '社會', color: 'amber', badge: 'bg-amber-100 text-amber-800 border-amber-200' }
+    };
+
+    let currentTab = 'chinese';
+    let appState = null;
+
+    function showDialog({ title, body, icon = '💡', confirmText = '確定', cancelText = null, onConfirm = null }) {
+      const overlay = document.getElementById('modalOverlay');
+      document.getElementById('modalIcon').textContent = icon;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      const actions = document.getElementById('modalActions');
+      actions.innerHTML = '';
+
+      if (cancelText) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        cancelBtn.textContent = cancelText;
+        cancelBtn.onclick = () => {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+        };
+        actions.appendChild(cancelBtn);
+      }
+
+      const okBtn = document.createElement('button');
+      okBtn.type = 'button';
+      okBtn.className = 'px-4 py-2 rounded-xl text-xs font-black bg-indigo-600 text-white hover:bg-indigo-500';
+      okBtn.textContent = confirmText;
+      okBtn.onclick = () => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      actions.appendChild(okBtn);
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function getDefaultState() {
+      return {
+        config: {
+          startDate: '2026-08-31',
+          midtermDate: '2026-11-03',
+          finalDate: '2027-01-12',
+          quizDates: '2026-10-08, 2026-12-10',
+          weekendMaxPapers: 2
+        },
+        subjects: {
+          chinese: {
+            enabled: true,
+            selfStudyEnabled: false,
+            midtermCutoffLesson: 6,
+            lessons: [
+              { id: 'c_l1', num: 1, title: '第1課 新學年新希望', skip: false },
+              { id: 'c_l2', num: 2, title: '第2課 一起做早餐', skip: false },
+              { id: 'c_l3', num: 3, title: '第3課 走過小巷', skip: false },
+              { id: 'c_l4', num: 4, title: '第4課 運動會', skip: false },
+              { id: 'c_l5', num: 5, title: '第5課 坐竹籃船', skip: false },
+              { id: 'c_l6', num: 6, title: '第6課 小鎮的柿餅節', skip: false },
+              { id: 'c_l7', num: 7, title: '第7課 國王的新衣裳', skip: false },
+              { id: 'c_l8', num: 8, title: '第8課 「聰明」的小熊', skip: false },
+              { id: 'c_l9', num: 9, title: '第9課 大象有多重？', skip: false },
+              { id: 'c_l10', num: 10, title: '第10課 新年快樂', skip: false },
+              { id: 'c_l11', num: 11, title: '第11課 遠方來的黑皮', skip: false },
+              { id: 'c_l12', num: 12, title: '第12課 我愛冬天', skip: false }
+            ],
+            selfStudies: [],
+            workbooks: Array.from({ length: 12 }, (_, i) => ({
+              id: `c_w${i + 1}`,
+              title: `第${i + 1}課 評量練習`,
+              startLesson: i + 1,
+              endLesson: i + 1,
+              pages: 6,
+              skip: false
+            })),
+            papers: [
+              { id: 'c_p1', title: '第1課 隨堂卷', startLesson: 1, endLesson: 1, isReview: false, skip: false },
+              { id: 'c_p2', title: '第2課 隨堂卷', startLesson: 2, endLesson: 2, isReview: false, skip: false },
+              { id: 'c_p3', title: '第3課 隨堂卷', startLesson: 3, endLesson: 3, isReview: false, skip: false },
+              { id: 'c_p4', title: '第1～3課 階段複習卷', startLesson: 1, endLesson: 3, isReview: true, skip: false },
+              { id: 'c_p5', title: '第4課 隨堂卷', startLesson: 4, endLesson: 4, isReview: false, skip: false },
+              { id: 'c_p6', title: '第5課 隨堂卷', startLesson: 5, endLesson: 5, isReview: false, skip: false },
+              { id: 'c_p7', title: '第6課 隨堂卷', startLesson: 6, endLesson: 6, isReview: false, skip: false },
+              { id: 'c_p8', title: '期中總複習卷（第1～6課）①', startLesson: 1, endLesson: 6, isReview: true, skip: false },
+              { id: 'c_p9', title: '期中總複習卷（第1～6課）②', startLesson: 1, endLesson: 6, isReview: true, skip: false },
+              { id: 'c_p10', title: '第7課 隨堂卷', startLesson: 7, endLesson: 7, isReview: false, skip: false },
+              { id: 'c_p11', title: '第8課 隨堂卷', startLesson: 8, endLesson: 8, isReview: false, skip: false },
+              { id: 'c_p12', title: '第9課 隨堂卷', startLesson: 9, endLesson: 9, isReview: false, skip: false },
+              { id: 'c_p13', title: '第7～9課 階段複習卷', startLesson: 7, endLesson: 9, isReview: true, skip: false },
+              { id: 'c_p14', title: '第10課 隨堂卷', startLesson: 10, endLesson: 10, isReview: false, skip: false },
+              { id: 'c_p15', title: '第11課 隨堂卷', startLesson: 11, endLesson: 11, isReview: false, skip: false },
+              { id: 'c_p16', title: '第12課 隨堂卷', startLesson: 12, endLesson: 12, isReview: false, skip: false },
+              { id: 'c_p17', title: '期末總複習卷（第7～12課）①', startLesson: 7, endLesson: 12, isReview: true, skip: false },
+              { id: 'c_p18', title: '期末總複習卷（第7～12課）②', startLesson: 7, endLesson: 12, isReview: true, skip: false }
+            ]
+          },
+          math: {
+            enabled: true,
+            selfStudyEnabled: false,
+            midtermCutoffLesson: 5,
+            lessons: [
+              { id: 'm_l1', num: 1, title: '第1單元 200以內的數', skip: false },
+              { id: 'm_l2', num: 2, title: '第2單元 二位數的直式加減', skip: false },
+              { id: 'm_l3', num: 3, title: '第3單元 量長度', skip: false },
+              { id: 'm_l4', num: 4, title: '第4單元 加減關係與應用', skip: false },
+              { id: 'm_l5', num: 5, title: '第5單元 面積的大小比較', skip: false },
+              { id: 'm_l6', num: 6, title: '第6單元 兩步驟的加減', skip: false },
+              { id: 'm_l7', num: 7, title: '第7單元 2、5、4、8的乘法', skip: false },
+              { id: 'm_l8', num: 8, title: '第8單元 幾時幾分', skip: false },
+              { id: 'm_l9', num: 9, title: '第9單元 3、6、9、7的乘法', skip: false },
+              { id: 'm_l10', num: 10, title: '第10單元 容量與重量', skip: false }
+            ],
+            selfStudies: [],
+            workbooks: Array.from({ length: 10 }, (_, i) => ({
+              id: `m_w${i + 1}`,
+              title: `第${i + 1}單元 評量練習`,
+              startLesson: i + 1,
+              endLesson: i + 1,
+              pages: 6,
+              skip: false
+            })),
+            papers: [
+              ...Array.from({ length: 5 }, (_, i) => ({
+                id: `m_p${i + 1}`,
+                title: `第${i + 1}單元 隨堂卷`,
+                startLesson: i + 1,
+                endLesson: i + 1,
+                isReview: false,
+                skip: false
+              })),
+              { id: 'm_pmid1', title: '期中總複習卷（第1～5單元）①', startLesson: 1, endLesson: 5, isReview: true, skip: false },
+              { id: 'm_pmid2', title: '期中總複習卷（第1～5單元）②', startLesson: 1, endLesson: 5, isReview: true, skip: false },
+              ...Array.from({ length: 5 }, (_, i) => ({
+                id: `m_p${i + 6}`,
+                title: `第${i + 6}單元 隨堂卷`,
+                startLesson: i + 6,
+                endLesson: i + 6,
+                isReview: false,
+                skip: false
+              })),
+              { id: 'm_pfin1', title: '期末總複習卷（第6～10單元）①', startLesson: 6, endLesson: 10, isReview: true, skip: false },
+              { id: 'm_pfin2', title: '期末總複習卷（第6～10單元）②', startLesson: 6, endLesson: 10, isReview: true, skip: false }
+            ]
+          },
+          science: {
+            enabled: false,
+            selfStudyEnabled: false,
+            midtermCutoffLesson: 2,
+            lessons: [
+              { id: 's_l1', num: 1, title: '第1單元', skip: false },
+              { id: 's_l2', num: 2, title: '第2單元', skip: false },
+              { id: 's_l3', num: 3, title: '第3單元', skip: false },
+              { id: 's_l4', num: 4, title: '第4單元', skip: false }
+            ],
+            selfStudies: [],
+            workbooks: [],
+            papers: []
+          },
+          social: {
+            enabled: false,
+            selfStudyEnabled: false,
+            midtermCutoffLesson: 3,
+            lessons: [
+              { id: 'so_l1', num: 1, title: '第1單元', skip: false },
+              { id: 'so_l2', num: 2, title: '第2單元', skip: false },
+              { id: 'so_l3', num: 3, title: '第3單元', skip: false },
+              { id: 'so_l4', num: 4, title: '第4單元', skip: false },
+              { id: 'so_l5', num: 5, title: '第5單元', skip: false },
+              { id: 'so_l6', num: 6, title: '第6單元', skip: false }
+            ],
+            selfStudies: [],
+            workbooks: [],
+            papers: []
+          }
+        },
+        weeks: [],
+        completedTaskIds: {}
+      };
+    }
+
+    function parseLocalDate(str) {
+      if (!str) return new Date();
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getMondayOfWeek(dateObj) {
+      const d = new Date(dateObj);
+      const day = d.getDay();
+      const diff = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + diff);
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function addDays(dateObj, days) {
+      const d = new Date(dateObj);
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function formatMMDD(dateObj) {
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${m}/${d}`;
+    }
+
+    function formatYYYYMMDD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function buildSchedule() {
+      const cfg = appState.config;
+      const startMon = getMondayOfWeek(parseLocalDate(cfg.startDate || '2026-08-31'));
+      const midMon = getMondayOfWeek(parseLocalDate(cfg.midtermDate || '2026-11-03'));
+      const finMon = getMondayOfWeek(parseLocalDate(cfg.finalDate || '2027-01-12'));
+
+      const quizMonSet = new Set();
+      const quizDateList = Array.isArray(cfg.quizDates)
+        ? cfg.quizDates
+        : String(cfg.quizDates || '').split(/[,，\s]+/).filter(Boolean);
+
+      quizDateList.forEach(ds => {
+        const parsed = parseLocalDate(ds.trim());
+        if (!isNaN(parsed.getTime())) {
+          quizMonSet.add(formatYYYYMMDD(getMondayOfWeek(parsed)));
+        }
+      });
+
+      const totalWeeks = Math.max(4, Math.min(26, Math.round((finMon - startMon) / (7 * 86400000)) + 1));
+      const weeks = [];
+      let midtermWeekIdx = -1;
+      let finalWeekIdx = totalWeeks - 1;
+
+      for (let i = 0; i < totalWeeks; i++) {
+        const mon = addDays(startMon, i * 7);
+        const sat = addDays(mon, 5);
+        const sun = addDays(mon, 6);
+        const monStr = formatYYYYMMDD(mon);
+        const isMidtermWeek = monStr === formatYYYYMMDD(midMon);
+        const isFinalWeek = monStr === formatYYYYMMDD(finMon);
+        if (isMidtermWeek) midtermWeekIdx = i;
+        if (isFinalWeek) finalWeekIdx = i;
+
+        weeks.push({
+          weekNum: i + 1,
+          monStr,
+          dateRange: `${formatMMDD(mon)} (一) ~ ${formatMMDD(sun)} (日)`,
+          satLabel: `週六 ${formatMMDD(sat)}`,
+          sunLabel: `週日 ${formatMMDD(sun)}`,
+          isMidtermWeek,
+          isFinalWeek,
+          isQuizWeek: quizMonSet.has(monStr),
+          term: 'midterm',
+          weekdayTasks: [],
+          weekendPapers: []
+        });
+      }
+
+      if (midtermWeekIdx === -1) {
+        midtermWeekIdx = Math.max(1, Math.floor(totalWeeks / 2) - 1);
+        weeks[midtermWeekIdx].isMidtermWeek = true;
+      }
+
+      weeks.forEach((w, idx) => {
+        w.term = idx <= midtermWeekIdx ? 'midterm' : 'final';
+      });
+
+      const midTeachEndIdx = Math.max(0, midtermWeekIdx - 1);
+      const finTeachStartIdx = Math.min(totalWeeks - 1, midtermWeekIdx + 1);
+      const finTeachEndIdx = Math.max(finTeachStartIdx, finalWeekIdx - 1);
+      const weekendMaxPerSubj = Number(cfg.weekendMaxPapers || 2);
+
+      Object.keys(SUBJECT_META).forEach(subjKey => {
+        const subj = appState.subjects[subjKey];
+        if (!subj || !subj.enabled) return;
+
+        const activeLessons = (subj.lessons || []).filter(l => !l.skip);
+        const cutoff = Number(subj.midtermCutoffLesson || 6);
+
+        const midLessons = activeLessons.filter(l => l.num <= cutoff);
+        const finLessons = activeLessons.filter(l => l.num > cutoff);
+        const lessonWeekMap = {};
+
+        midLessons.forEach((lesson, idx) => {
+          const span = midTeachEndIdx + 1;
+          const wIdx = Math.min(midTeachEndIdx, Math.floor((idx * span) / Math.max(1, midLessons.length)));
+          lessonWeekMap[lesson.num] = wIdx;
+        });
+
+        finLessons.forEach((lesson, idx) => {
+          const span = Math.max(1, finTeachEndIdx - finTeachStartIdx + 1);
+          const wIdx = Math.min(finTeachEndIdx, finTeachStartIdx + Math.floor((idx * span) / Math.max(1, finLessons.length)));
+          lessonWeekMap[lesson.num] = wIdx;
+        });
+
+        function getReadyWeekIdx(startL, endL, isMid) {
+          const targetEnd = Number(endL || startL || 1);
+          if (lessonWeekMap[targetEnd] !== undefined) return lessonWeekMap[targetEnd];
+          const keys = Object.keys(lessonWeekMap).map(Number).filter(n => n <= targetEnd).sort((a, b) => b - a);
+          if (keys.length > 0) return lessonWeekMap[keys[0]];
+          return isMid ? 0 : finTeachStartIdx;
+        }
+
+        if (subj.selfStudyEnabled) {
+          (subj.selfStudies || []).filter(s => !s.skip).forEach(ss => {
+            const isMid = (ss.endLesson || ss.startLesson || 1) <= cutoff;
+            const isExamReview = /成績考查|總複習/.test(ss.title);
+            const targetIdx = isExamReview
+              ? (isMid ? midTeachEndIdx : finTeachEndIdx)
+              : getReadyWeekIdx(ss.startLesson, ss.endLesson, isMid);
+
+            weeks[targetIdx].weekdayTasks.push({
+              id: `${subjKey}_${ss.id}`,
+              subject: subjKey,
+              type: 'self',
+              order: 1,
+              text: `【自修】${ss.title}（${ss.count || 1}回）`
+            });
+          });
+        }
+
+        (subj.workbooks || []).filter(wb => !wb.skip).forEach(wb => {
+          const isMid = (wb.endLesson || wb.startLesson || 1) <= cutoff;
+          const targetIdx = getReadyWeekIdx(wb.startLesson, wb.endLesson, isMid);
+          weeks[targetIdx].weekdayTasks.push({
+            id: `${subjKey}_${wb.id}`,
+            subject: subjKey,
+            type: 'wb',
+            order: 2,
+            text: `【評量】${wb.title}（${wb.pages || 4}頁）`
+          });
+        });
+
+        // 4. 全考卷統一倒推排程：
+        // 所有考卷（含單課隨堂卷、階段複習卷、總複習卷）皆從期中/期末考前一週「往回倒推」，
+        // 依範圍結束課次（eL）由後往前排入週六、週日，且嚴格鎖定在該卷範圍教完（readyIdx）之後！
+        const activePapers = (subj.papers || []).filter(p => !p.skip).map((p, origIdx) => {
+          const sL = Number(p.startLesson || 1);
+          const eL = Number(p.endLesson || sL);
+          const isMid = eL <= cutoff;
+          const isReview = p.isReview || eL > sL || /總複習|階段|模擬|考查/.test(p.title);
+          return { ...p, sL, eL, isMid, isReview, origIdx };
+        });
+
+        const subjWeekPaperCount = new Array(totalWeeks).fill(0);
+
+        const sortReversePapers = (a, b) => {
+          if (b.eL !== a.eL) return b.eL - a.eL;
+          if (a.isReview !== b.isReview) return a.isReview ? -1 : 1;
+          return b.origIdx - a.origIdx;
+        };
+
+        const midAllPapers = activePapers.filter(p => p.isMid).sort(sortReversePapers);
+        const finAllPapers = activePapers.filter(p => !p.isMid).sort(sortReversePapers);
+
+        function placeAllPapersReverse(list, earliestFloorIdx, latestCeilIdx) {
+          list.forEach(p => {
+            const readyIdx = Math.max(earliestFloorIdx, getReadyWeekIdx(p.sL, p.eL, p.isMid));
+            let placedIdx = -1;
+
+            for (let w = latestCeilIdx; w >= readyIdx; w--) {
+              if (subjWeekPaperCount[w] < weekendMaxPerSubj) {
+                placedIdx = w;
+                break;
+              }
+            }
+            if (placedIdx === -1) {
+              for (let w = readyIdx; w <= latestCeilIdx; w++) {
+                if (subjWeekPaperCount[w] < weekendMaxPerSubj) {
+                  placedIdx = w;
+                  break;
+                }
+              }
+            }
+            if (placedIdx === -1) {
+              placedIdx = Math.max(readyIdx, latestCeilIdx);
+            }
+
+            const slotDay = subjWeekPaperCount[placedIdx] % 2 === 0 ? 'sun' : 'sat';
+            subjWeekPaperCount[placedIdx]++;
+            weeks[placedIdx].weekendPapers.push({
+              id: `${subjKey}_${p.id}`,
+              subject: subjKey,
+              slotDay,
+              isReview: p.isReview,
+              text: `${p.isReview ? '【總複習卷】' : '【考卷】'}${p.title}`
+            });
+          });
+        }
+
+        placeAllPapersReverse(midAllPapers, 0, midTeachEndIdx);
+        placeAllPapersReverse(finAllPapers, finTeachStartIdx, finTeachEndIdx);
+      });
+
+      const subjOrder = { chinese: 1, math: 2, science: 3, social: 4 };
+      weeks.forEach(w => {
+        w.weekdayTasks.sort((a, b) => (subjOrder[a.subject] - subjOrder[b.subject]) || (a.order - b.order));
+        w.weekendPapers.sort((a, b) => {
+          if (a.slotDay !== b.slotDay) return a.slotDay === 'sat' ? -1 : 1;
+          return subjOrder[a.subject] - subjOrder[b.subject];
+        });
+      });
+
+      appState.weeks = weeks;
+      saveState();
+    }
+
+    function renderSchedule() {
+      const listEl = document.getElementById('scheduleList');
+      const termFilter = document.getElementById('filterTerm').value;
+      const subjFilter = document.getElementById('filterSubject').value;
+
+      const todayStr = formatYYYYMMDD(new Date());
+      let totalTasks = 0;
+      let doneTasks = 0;
+
+      appState.weeks.forEach(w => {
+        [...w.weekdayTasks, ...w.weekendPapers].forEach(t => {
+          totalTasks++;
+          if (appState.completedTaskIds[t.id]) doneTasks++;
+        });
+      });
+
+      const pct = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
+      document.getElementById('overallProgressBar').style.width = `${pct}%`;
+      document.getElementById('summaryProgressText').textContent = `全學期已完成 ${doneTasks} / ${totalTasks} 項任務（${pct}%）`;
+
+      if (appState.weeks.length > 0) {
+        const firstW = appState.weeks[0];
+        const lastW = appState.weeks[appState.weeks.length - 1];
+        const midW = appState.weeks.find(w => w.isMidtermWeek);
+        const finW = appState.weeks.find(w => w.isFinalWeek);
+        document.getElementById('summaryDateRange').textContent = `📅 學期區間：${firstW.dateRange.split('~')[0]} ~ ${lastW.dateRange.split('~')[1]}（共 ${appState.weeks.length} 週）`;
+        document.getElementById('summaryMidtermBadge').textContent = midW ? `🔥 期中考：第 ${midW.weekNum} 週（${midW.dateRange}）` : '';
+        document.getElementById('summaryFinalBadge').textContent = finW ? `🔥 期末考：第 ${finW.weekNum} 週（${finW.dateRange}）` : '';
+      }
+
+      const filteredWeeks = appState.weeks.filter(w => termFilter === 'all' || w.term === termFilter);
+
+      listEl.innerHTML = filteredWeeks.map(w => {
+        const wTasks = w.weekdayTasks.filter(t => subjFilter === 'all' || t.subject === subjFilter);
+        const pTasks = w.weekendPapers.filter(t => subjFilter === 'all' || t.subject === subjFilter);
+
+        const nextMonStr = formatYYYYMMDD(addDays(parseLocalDate(w.monStr), 7));
+        const isCurrentWeek = todayStr >= w.monStr && todayStr < nextMonStr;
+
+        const satPapers = pTasks.filter(p => p.slotDay === 'sat');
+        const sunPapers = pTasks.filter(p => p.slotDay === 'sun');
+
+        return `
+          <article id="week-card-${w.weekNum}" class="week-card bg-white rounded-3xl border ${isCurrentWeek ? 'border-indigo-500 ring-2 ring-indigo-200' : 'border-slate-200'} shadow-sm overflow-hidden">
+            <div class="px-4 sm:px-5 py-3 ${w.isMidtermWeek || w.isFinalWeek ? 'bg-rose-50/80 border-b border-rose-200' : 'bg-slate-50 border-b border-slate-200'} flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-xl bg-slate-900 text-white text-xs font-black">第 ${w.weekNum} 週</span>
+                <span class="text-sm sm:text-base font-black text-slate-800">${w.dateRange}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg ${w.term === 'midterm' ? 'bg-indigo-100 text-indigo-700' : 'bg-purple-100 text-purple-700'}">
+                  ${w.term === 'midterm' ? '期中範圍' : '期末範圍'}
+                </span>
+                ${isCurrentWeek ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-indigo-600 text-white">📍 本週進度</span>' : ''}
+                ${w.isQuizWeek ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-300">📌 平時考週</span>' : ''}
+                ${w.isMidtermWeek ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-rose-600 text-white">🔥 期中考週（考前總整理）</span>' : ''}
+                ${w.isFinalWeek ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-rose-600 text-white">🔥 期末考週（考前總整理）</span>' : ''}
+              </div>
+              <span class="text-xs text-slate-500 font-medium">
+                本週共 ${wTasks.length + pTasks.length} 項
+              </span>
             </div>
 
-            <!-- GitHub Pages / 外部網站專用 Gemini API 金鑰設定框 -->
-            <div id="api-key-box" class="hidden p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-black text-amber-950 flex items-center gap-1.5">
-                        <i class="fa-solid fa-shield-halved text-amber-600"></i>
-                        Gemini API 金鑰設定（僅安全儲存在您自己的瀏覽器本機，不會上傳至 GitHub）
-                    </span>
-                    <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-700 hover:underline flex items-center gap-1">
-                        <span>前往 Google AI Studio 免費取得金鑰</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </a>
+            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
+              <div class="lg:col-span-7 p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-black text-slate-500 uppercase tracking-wider">📚 平日進度（週一～週五｜先自修、再評量）</h4>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <input type="password" id="gemini-api-key-input" placeholder="請貼上 AIzaSy 開頭的 Gemini API Key..." class="flex-1 min-w-[220px] px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:border-blue-500">
-                    <button type="button" onclick="saveGeminiApiKey()" class="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">儲存金鑰</button>
-                    <button type="button" onclick="clearGeminiApiKey()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 font-bold text-xs transition">清除</button>
-                </div>
-            </div>
+                ${wTasks.length === 0
+                  ? `<p class="text-xs text-slate-400 py-3">${w.isMidtermWeek || w.isFinalWeek ? '本週為正式考試週，無新增評量進度，請專心複習錯題。' : '本週無排定平日評量進度。'}</p>`
+                  : `<ul class="space-y-2">${wTasks.map(t => renderTaskItem(t)).join('')}</ul>`
+                }
+              </div>
 
-            <!-- 辨識狀態提示列 -->
-            <div id="ocr-status-box" class="hidden p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-900 text-xs sm:text-sm flex items-center gap-3">
-                <i id="ocr-status-icon" class="fa-solid fa-spinner fa-spin text-indigo-600 text-base"></i>
-                <span id="ocr-status-text" class="font-bold">正在辨識目錄照片...</span>
-            </div>
+              <div class="lg:col-span-5 p-4 bg-amber-50/30 space-y-3">
+                <h4 class="text-xs font-black text-amber-900 uppercase tracking-wider">📝 週末實戰寫卷（保留考試記憶）</h4>
+                
+                <div class="space-y-2">
+                  <div class="bg-white rounded-2xl p-2.5 border border-amber-200/80">
+                    <div class="text-[11px] font-black text-amber-800 mb-1.5">🗓️ ${w.satLabel}</div>
+                    ${satPapers.length === 0
+                      ? '<p class="text-xs text-slate-400">無排定考卷</p>'
+                      : `<ul class="space-y-1.5">${satPapers.map(t => renderTaskItem(t)).join('')}</ul>`
+                    }
+                  </div>
 
-            <!-- 基礎學期週數與考試週設定 -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">排程科目數量</label>
-                    <select id="cfg-subjects" onchange="onSubjectCountChange(this.value)" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-800">
-                        <option value="2">2 科（國語・數學）</option>
-                        <option value="4">4 科（國・數・自・社）</option>
-                    </select>
+                  <div class="bg-white rounded-2xl p-2.5 border border-amber-200/80">
+                    <div class="text-[11px] font-black text-amber-800 mb-1.5">🗓️ ${w.sunLabel}</div>
+                    ${sunPapers.length === 0
+                      ? '<p class="text-xs text-slate-400">無排定考卷</p>'
+                      : `<ul class="space-y-1.5">${sunPapers.map(t => renderTaskItem(t)).join('')}</ul>`
+                    }
+                  </div>
                 </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">全學期總週數</label>
-                    <input type="number" id="cfg-total-weeks" min="16" max="24" value="20" onchange="syncBasicConfig()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-slate-800">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">⭐ 期中平時考週</label>
-                    <input type="number" id="cfg-mid-quiz" min="2" max="12" value="5" onchange="syncBasicConfig()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-amber-700">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">🏆 期中考週</label>
-                    <input type="number" id="cfg-mid-week" min="5" max="14" value="10" onchange="syncBasicConfig()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-rose-700">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">⭐ 期末平時考週</label>
-                    <input type="number" id="cfg-fin-quiz" min="11" max="21" value="15" onchange="syncBasicConfig()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-amber-700">
-                </div>
-                <div>
-                    <label class="block text-[11px] font-bold text-slate-500 mb-1">🏆 期末考週</label>
-                    <input type="number" id="cfg-fin-week" min="15" max="24" value="20" onchange="syncBasicConfig()" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-bold text-rose-700">
-                </div>
+              </div>
             </div>
+          </article>
+        `;
+      }).join('');
+    }
 
-            <!-- 階段檢視切換分頁 -->
+    function renderTaskItem(t) {
+      const done = !!appState.completedTaskIds[t.id];
+      const meta = SUBJECT_META[t.subject];
+      return `
+        <li class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-200">
+          <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+          <span class="text-[11px] font-black px-1.5 py-0.5 rounded-md border shrink-0 ${meta.badge}">${meta.name}</span>
+          <span class="text-xs sm:text-sm font-medium leading-snug ${done ? 'task-done' : 'text-slate-800'}">${escapeHtml(t.text)}</span>
+        </li>
+      `;
+    }
+
+    function toggleTaskDone(taskId) {
+      if (appState.completedTaskIds[taskId]) {
+        delete appState.completedTaskIds[taskId];
+      } else {
+        appState.completedTaskIds[taskId] = true;
+      }
+      saveState();
+      renderSchedule();
+    }
+
+    function renderConfigEditor() {
+      const cfg = appState.config;
+      document.getElementById('cfgStartDate').value = cfg.startDate || '';
+      document.getElementById('cfgMidtermDate').value = cfg.midtermDate || '';
+      document.getElementById('cfgFinalDate').value = cfg.finalDate || '';
+      document.getElementById('cfgWeekendMaxPapers').value = String(cfg.weekendMaxPapers || 2);
+      renderQuizDateTags();
+
+      const tabsEl = document.getElementById('subjectTabs');
+      tabsEl.innerHTML = Object.keys(SUBJECT_META).map(key => {
+        const meta = SUBJECT_META[key];
+        const active = key === currentTab;
+        const enabled = appState.subjects[key].enabled;
+        return `
+          <button type="button" onclick="switchSubjectTab('${key}')" class="px-3.5 py-2 rounded-xl text-xs font-black transition flex items-center gap-1.5 border ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+            <span>${meta.name}</span>
+            <span class="w-2 h-2 rounded-full ${enabled ? 'bg-emerald-400' : 'bg-slate-300'}"></span>
+          </button>
+        `;
+      }).join('');
+
+      const subj = appState.subjects[currentTab];
+      const meta = SUBJECT_META[currentTab];
+      const container = document.getElementById('subjectEditorContainer');
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" ${subj.enabled ? 'checked' : ''} onchange="toggleSubjectEnabled('${currentTab}', this.checked)" class="w-4 h-4 rounded text-indigo-600" />
+              <span class="text-sm font-black text-slate-800">啟用「${meta.name}」排程</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" ${subj.selfStudyEnabled ? 'checked' : ''} onchange="toggleSelfStudyEnabled('${currentTab}', this.checked)" class="w-4 h-4 rounded text-indigo-600" />
+              <span class="text-sm font-bold text-slate-700">啟用「${meta.name}自修」（自動排在評量之前）</span>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-bold text-slate-600">期中考範圍截止課次：</label>
+            <select onchange="updateCutoffLesson('${currentTab}', this.value)" class="px-2.5 py-1 rounded-xl border border-slate-300 bg-white text-xs font-black">
+              ${subj.lessons.map(l => `<option value="${l.num}" ${Number(subj.midtermCutoffLesson) === Number(l.num) ? 'selected' : ''}>第 ${l.num} 課/單元止</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-black text-slate-800">步驟 2-1｜課次／單元目錄（決定每課教學週次）</h4>
+            <button type="button" onclick="addLessonRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">＋ 新增課次</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            ${subj.lessons.map((l, idx) => `
+              <div class="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border ${l.skip ? 'opacity-50' : 'border-slate-200'}">
+                <span class="text-xs font-black text-slate-500 w-7">#${l.num}</span>
+                <input type="text" value="${escapeHtml(l.title)}" onchange="updateItemField('${currentTab}', 'lessons', ${idx}, 'title', this.value)" class="flex-1 min-w-0 px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white" />
+                <button type="button" onclick="toggleSkipItem('${currentTab}', 'lessons', ${idx})" class="px-1.5 py-1 rounded-lg text-[11px] font-bold ${l.skip ? 'bg-slate-300 text-slate-700' : 'bg-blue-100 text-blue-700'}">
+                  ${l.skip ? '跳過' : (l.num <= subj.midtermCutoffLesson ? '期中' : '期末')}
+                </button>
+                <button type="button" onclick="removeItemRow('${currentTab}', 'lessons', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${subj.selfStudyEnabled ? `
+          <div class="border border-emerald-200 bg-emerald-50/30 rounded-2xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/80">
-                    <button type="button" onclick="switchInvTab('all')" id="inv-tab-all" class="px-3 py-1.5 rounded-lg text-xs font-black bg-white text-slate-900 shadow-xs transition">全部範圍（期中＋期末）</button>
-                    <button type="button" onclick="switchInvTab('mid')" id="inv-tab-mid" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">第一階段：期中考範圍</button>
-                    <button type="button" onclick="switchInvTab('fin')" id="inv-tab-fin" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">第二階段：期末考範圍</button>
-                </div>
-                <div class="text-[11px] text-slate-500 flex items-center gap-2">
-                    <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold">期中</span> 排入期中</span>
-                    <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">期末</span> 排入期末</span>
-                    <span class="inline-flex items-center gap-1"><span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-bold">跳過</span> 跨期/附錄不排程</span>
-                </div>
+              <h4 class="text-sm font-black text-emerald-950">步驟 2-2｜${meta.name}自修練習（每課能力掃描＋冊末成績考查）</h4>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="syncSelfStudyFromLessons('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">⚡ 從課次一鍵產生</button>
+                <button type="button" onclick="addSelfStudyRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold">＋ 新增自修</button>
+              </div>
             </div>
-
-            <!-- 三步驟教材設定區 -->
-            <div class="space-y-4">
-                <!-- 步驟 1：各科課次與期中／期末範圍區隔 -->
-                <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/90">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <span class="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-1.5">
-                            <span class="px-2 py-0.5 rounded-md bg-amber-500 text-white text-[11px]">步驟 1</span>
-                            設定各科課次與「期中／期末考試範圍」
-                        </span>
-                        <span class="text-[11px] text-amber-800 font-medium">可使用下拉選單一鍵設定期中考到哪一課</span>
-                    </div>
-                    <div id="track-lessons-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <div class="space-y-1.5">
+              ${subj.selfStudies.map((ss, idx) => `
+                <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-emerald-200">
+                  <input type="text" value="${escapeHtml(ss.title)}" onchange="updateItemField('${currentTab}', 'selfStudies', ${idx}, 'title', this.value)" class="flex-1 min-w-[160px] px-2 py-1 text-xs rounded-lg border border-slate-200" />
+                  <span class="text-xs text-slate-500">對應第</span>
+                  <input type="number" min="1" value="${ss.endLesson || ss.startLesson || 1}" onchange="updateItemField('${currentTab}', 'selfStudies', ${idx}, 'endLesson', Number(this.value))" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 text-center" />
+                  <span class="text-xs text-slate-500">課後</span>
+                  <button type="button" onclick="removeItemRow('${currentTab}', 'selfStudies', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
                 </div>
-
-                <!-- 步驟 2：各科自修練習 ＋ 對照評量目錄排序與頁數清點 -->
-                <div class="p-3.5 rounded-2xl bg-sky-50/60 border border-sky-200/90">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <span class="text-xs sm:text-sm font-black text-sky-950 flex items-center gap-1.5">
-                            <span class="px-2 py-0.5 rounded-md bg-sky-600 text-white text-[11px]">步驟 2</span>
-                            設定「自修」與「評量目錄」頁數（每週先寫自修 → 再寫評量）
-                        </span>
-                        <div id="selfstudy-toggles-bar" class="flex flex-wrap items-center gap-1.5"></div>
-                    </div>
-                    <div id="track-selfstudy-container" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 mb-3"></div>
-                    <div id="track-workbook-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                </div>
-
-                <!-- 步驟 3：對照考卷目錄排序與回數清點 -->
-                <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-200/90">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <span class="text-xs sm:text-sm font-black text-indigo-950 flex items-center gap-1.5">
-                            <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px]">步驟 3</span>
-                            設定「考卷目錄」回數（週末單元測驗 ＋ 考前模擬卷）
-                        </span>
-                        <span class="text-[11px] text-indigo-800 font-medium">含「模擬／成績考查」字樣之考卷將自動集中於考前總複習週</span>
-                    </div>
-                    <div id="track-testpaper-container" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                </div>
+              `).join('')}
             </div>
+          </div>
+        ` : ''}
 
-            <!-- 生成按鈕列 -->
-            <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
-                <div class="text-xs text-slate-500">
-                    <i class="fa-solid fa-circle-info text-blue-500 mr-1"></i>
-                    確認上方三步驟內容無誤後，點擊右側按鈕即可依照教材目錄自動分配每週進度。
-                </div>
-                <button type="button" onclick="generateCustomSchedule()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    <span>依教材設定生成每週進度表</span>
-                </button>
+        <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-black text-slate-800">步驟 2-3｜評量練習（平日排程，教完對應課次後安排）</h4>
+            <button type="button" onclick="addWorkbookRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">＋ 新增評量</button>
+          </div>
+          <div class="space-y-1.5">
+            ${subj.workbooks.map((wb, idx) => `
+              <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 ${wb.skip ? 'opacity-50' : ''}">
+                <input type="text" value="${escapeHtml(wb.title)}" onchange="updateItemField('${currentTab}', 'workbooks', ${idx}, 'title', this.value)" class="flex-1 min-w-[160px] px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white" />
+                <span class="text-xs text-slate-500">第</span>
+                <input type="number" min="1" value="${wb.endLesson || wb.startLesson || 1}" onchange="updateItemField('${currentTab}', 'workbooks', ${idx}, 'endLesson', Number(this.value))" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white text-center" />
+                <span class="text-xs text-slate-500">課後｜頁數</span>
+                <input type="number" min="1" value="${wb.pages || 4}" onchange="updateItemField('${currentTab}', 'workbooks', ${idx}, 'pages', Number(this.value))" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white text-center" />
+                <button type="button" onclick="toggleSkipItem('${currentTab}', 'workbooks', ${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold ${wb.skip ? 'bg-slate-300 text-slate-700' : 'bg-white border border-slate-300 text-slate-600'}">${wb.skip ? '已跳過' : '納入'}</button>
+                <button type="button" onclick="removeItemRow('${currentTab}', 'workbooks', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="border border-amber-200 bg-amber-50/30 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-black text-amber-950">步驟 3｜考卷與模擬卷（自動排入週六、週日，總複習卷從考前倒推）</h4>
+              <p class="text-[11px] text-amber-800">請確認「範圍課次（起～迄）」：例如第 7～12 課卷會嚴格鎖定在<strong>第 12 課教完後</strong>，再從期末考前一週往回倒推。</p>
             </div>
-        </section>
-
-        <!-- 考試範圍總覽卡片（自動從步驟 1 同步） -->
-        <section id="scope-summary-bar" class="grid grid-cols-1 md:grid-cols-2 gap-3"></section>
-
-        <!-- 進度表篩選與備份工具列 -->
-        <section class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5 no-print">
-            <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="filterWeeks('all')" id="filter-all" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-slate-900 text-white transition">全部週次</button>
-                <button type="button" onclick="filterWeeks('mid')" id="filter-mid" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">📘 期中階段</button>
-                <button type="button" onclick="filterWeeks('fin')" id="filter-fin" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">📙 期末階段</button>
-                <button type="button" onclick="filterWeeks('uncompleted')" id="filter-uncompleted" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">⏳ 尚未完成</button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="exportData()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200/70 transition flex items-center gap-1">
-                    <i class="fa-solid fa-download"></i><span>匯出備份</span>
-                </button>
-                <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/70 transition flex items-center gap-1">
-                    <i class="fa-solid fa-upload"></i><span>匯入備份</span>
-                    <input type="file" accept=".json" class="hidden" onchange="importData(event)">
+            <button type="button" onclick="addPaperRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">＋ 新增考卷</button>
+          </div>
+          <div class="space-y-1.5">
+            ${subj.papers.map((p, idx) => `
+              <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-amber-200 ${p.skip ? 'opacity-50' : ''}">
+                <input type="text" value="${escapeHtml(p.title)}" onchange="updateItemField('${currentTab}', 'papers', ${idx}, 'title', this.value)" class="flex-1 min-w-[160px] px-2 py-1 text-xs rounded-lg border border-slate-200" />
+                <span class="text-xs text-slate-500">範圍：第</span>
+                <input type="number" min="1" value="${p.startLesson || 1}" onchange="updateItemField('${currentTab}', 'papers', ${idx}, 'startLesson', Number(this.value))" class="w-12 px-1.5 py-1 text-xs rounded-lg border border-slate-200 text-center" />
+                <span class="text-xs text-slate-500">～</span>
+                <input type="number" min="1" value="${p.endLesson || p.startLesson || 1}" onchange="updateItemField('${currentTab}', 'papers', ${idx}, 'endLesson', Number(this.value))" class="w-12 px-1.5 py-1 text-xs rounded-lg border border-slate-200 text-center" />
+                <span class="text-xs text-slate-500">課</span>
+                <label class="inline-flex items-center gap-1 text-xs font-bold text-amber-900 cursor-pointer">
+                  <input type="checkbox" ${p.isReview ? 'checked' : ''} onchange="updateItemField('${currentTab}', 'papers', ${idx}, 'isReview', this.checked)" class="rounded text-amber-600" />
+                  <span>考前倒推卷</span>
                 </label>
-                <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1">
-                    <i class="fa-solid fa-print"></i><span>列印</span>
-                </button>
-                <button type="button" onclick="askResetAll()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200/70 transition flex items-center gap-1">
-                    <i class="fa-solid fa-rotate-left"></i><span>清空重置</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- 每週進度表列表容器 -->
-        <section id="schedule-container" class="space-y-4"></section>
-
-    </main>
-
-    <!-- 自訂確認對話框 -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
-            <div class="flex items-center gap-2.5 text-rose-600">
-                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
-                <h3 class="font-black text-base text-slate-900">確定要清空所有資料並重置嗎？</h3>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">此操作會清除目前所有的教材目錄設定、自訂進度表與打勾紀錄，恢復為乾淨空白狀態（建議先點「匯出備份」保存）。</p>
-            <div class="flex justify-end gap-2">
-                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">取消</button>
-                <button type="button" onclick="confirmResetAll()" class="px-4 py-2 rounded-xl text-xs font-black bg-rose-600 text-white hover:bg-rose-500">確定清空重置</button>
-            </div>
+                <button type="button" onclick="toggleSkipItem('${currentTab}', 'papers', ${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold ${p.skip ? 'bg-slate-300 text-slate-700' : 'bg-slate-100 text-slate-600'}">${p.skip ? '已跳過' : '納入'}</button>
+                <button type="button" onclick="removeItemRow('${currentTab}', 'papers', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
+              </div>
+            `).join('')}
+          </div>
         </div>
-    </div>
+      `;
+    }
 
-    <!-- 底部浮動 Toast 提示 -->
-    <div id="toast-box" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
-        <div class="bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2">
-            <i class="fa-solid fa-circle-check text-emerald-400"></i>
-            <span id="toast-text">已儲存</span>
-        </div>
-    </div>
+    function toggleConfigPanel() {
+      const panel = document.getElementById('configPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        renderConfigEditor();
+      }
+    }
 
-    <script>
-        const STORAGE_KEY = 'semester_study_schedule_v20';
-        const CONFIG_KEY = 'semester_study_config_v20';
-        const TITLE_KEY = 'semester_study_title_v20';
-        const GEMINI_KEY_STORAGE = 'semester_study_gemini_api_key';
+    function switchSubjectTab(key) {
+      currentTab = key;
+      renderConfigEditor();
+    }
 
-        const SUBJECT_META = {
-            ch: { name: '國語', icon: 'fa-book-open', badge: 'bg-rose-100 text-rose-800', border: 'border-rose-200', headerBg: 'bg-rose-50/70' },
-            ma: { name: '數學', icon: 'fa-calculator', badge: 'bg-blue-100 text-blue-800', border: 'border-blue-200', headerBg: 'bg-blue-50/70' },
-            sc: { name: '自然', icon: 'fa-flask', badge: 'bg-emerald-100 text-emerald-800', border: 'border-emerald-200', headerBg: 'bg-emerald-50/70' },
-            so: { name: '社會', icon: 'fa-earth-asia', badge: 'bg-amber-100 text-amber-800', border: 'border-amber-200', headerBg: 'bg-amber-50/70' }
-        };
+    function updateDateConfig() {
+      appState.config.startDate = document.getElementById('cfgStartDate').value;
+      appState.config.midtermDate = document.getElementById('cfgMidtermDate').value;
+      appState.config.finalDate = document.getElementById('cfgFinalDate').value;
+      appState.config.weekendMaxPapers = Number(document.getElementById('cfgWeekendMaxPapers').value);
+      saveState();
+    }
 
-        const defaultConfig = {
-            totalWeeks: 20,
-            subjectCount: 2,
-            selfStudySubjects: { ch: false, ma: false, sc: false, so: false },
-            midExamWeek: 10,
-            finExamWeek: 20,
-            midQuizWeek: 5,
-            finQuizWeek: 15,
-            tracks: {
-                lessons: {
-                    mid: { ch: [], ma: [], sc: [], so: [] },
-                    fin: { ch: [], ma: [], sc: [], so: [] }
-                },
-                selfStudy: {
-                    mid: { ch: [], ma: [], sc: [], so: [] },
-                    fin: { ch: [], ma: [], sc: [], so: [] }
-                },
-                workbooks: {
-                    mid: { ch: [], ma: [], sc: [], so: [] },
-                    fin: { ch: [], ma: [], sc: [], so: [] }
-                },
-                testpapers: {
-                    mid: { ch: [], ma: [], sc: [], so: [] },
-                    fin: { ch: [], ma: [], sc: [], so: [] }
-                }
-            }
-        };
+    function getNormalizedQuizDates() {
+      const raw = appState.config.quizDates;
+      if (Array.isArray(raw)) return raw;
+      return String(raw || '').split(/[,，\s]+/).filter(Boolean);
+    }
 
-        let appConfig = JSON.parse(JSON.stringify(defaultConfig));
-        let scheduleData = [];
-        let currentInvTab = 'all';
-        let currentFilter = 'all';
-        let toastTimer = null;
+    function renderQuizDateTags() {
+      const container = document.getElementById('quizDatesTagList');
+      if (!container) return;
+      const list = getNormalizedQuizDates();
+      if (list.length === 0) {
+        container.innerHTML = '<span class="text-[11px] text-slate-400">尚未選取平時考日期</span>';
+        return;
+      }
+      container.innerHTML = list.map((d, idx) => `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">
+          <span>${escapeHtml(d)}</span>
+          <button type="button" onclick="removeQuizDate(${idx})" class="text-amber-700 hover:text-rose-600 font-black ml-0.5">✕</button>
+        </span>
+      `).join('');
+    }
 
-        function getGeminiApiKey() {
-            return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+    function addQuizDateFromPicker(inputEl) {
+      if (!inputEl || !inputEl.value) return;
+      const val = inputEl.value;
+      const list = getNormalizedQuizDates();
+      if (!list.includes(val)) {
+        list.push(val);
+        list.sort();
+        appState.config.quizDates = list;
+        saveState();
+      }
+      inputEl.value = '';
+      renderQuizDateTags();
+    }
+
+    function removeQuizDate(idx) {
+      const list = getNormalizedQuizDates();
+      list.splice(idx, 1);
+      appState.config.quizDates = list;
+      saveState();
+      renderQuizDateTags();
+    }
+
+    function toggleSubjectEnabled(subjKey, val) {
+      appState.subjects[subjKey].enabled = val;
+      saveState();
+      renderConfigEditor();
+    }
+
+    function toggleSelfStudyEnabled(subjKey, val) {
+      appState.subjects[subjKey].selfStudyEnabled = val;
+      if (val && appState.subjects[subjKey].selfStudies.length === 0) {
+        syncSelfStudyFromLessons(subjKey);
+        return;
+      }
+      saveState();
+      renderConfigEditor();
+    }
+
+    function updateCutoffLesson(subjKey, val) {
+      appState.subjects[subjKey].midtermCutoffLesson = Number(val);
+      saveState();
+      renderConfigEditor();
+    }
+
+    function syncSelfStudyFromLessons(subjKey) {
+      const subj = appState.subjects[subjKey];
+      const cutoff = Number(subj.midtermCutoffLesson || 6);
+      const list = [];
+      subj.lessons.filter(l => !l.skip).forEach(l => {
+        list.push({
+          id: `${subjKey}_ss_${l.num}_${Date.now()}`,
+          title: `第${l.num}課 能力掃描`,
+          startLesson: l.num,
+          endLesson: l.num,
+          count: 1,
+          skip: false
+        });
+      });
+      list.push({
+        id: `${subjKey}_ss_mid_${Date.now()}`,
+        title: '自修期中成績考查',
+        startLesson: 1,
+        endLesson: cutoff,
+        count: 1,
+        skip: false
+      });
+      const maxL = subj.lessons.length > 0 ? subj.lessons[subj.lessons.length - 1].num : cutoff + 1;
+      list.push({
+        id: `${subjKey}_ss_fin_${Date.now()}`,
+        title: '自修期末成績考查',
+        startLesson: cutoff + 1,
+        endLesson: maxL,
+        count: 1,
+        skip: false
+      });
+      subj.selfStudies = list;
+      saveState();
+      renderConfigEditor();
+    }
+
+    function addLessonRow(subjKey) {
+      const list = appState.subjects[subjKey].lessons;
+      const nextNum = list.length > 0 ? Math.max(...list.map(x => x.num)) + 1 : 1;
+      list.push({ id: `${subjKey}_l_${Date.now()}`, num: nextNum, title: `第${nextNum}課`, skip: false });
+      saveState();
+      renderConfigEditor();
+    }
+
+    function addSelfStudyRow(subjKey) {
+      const list = appState.subjects[subjKey].selfStudies;
+      list.push({ id: `${subjKey}_ss_${Date.now()}`, title: '新增自修練習', startLesson: 1, endLesson: 1, count: 1, skip: false });
+      saveState();
+      renderConfigEditor();
+    }
+
+    function addWorkbookRow(subjKey) {
+      const list = appState.subjects[subjKey].workbooks;
+      list.push({ id: `${subjKey}_w_${Date.now()}`, title: '新增評量練習', startLesson: 1, endLesson: 1, pages: 6, skip: false });
+      saveState();
+      renderConfigEditor();
+    }
+
+    function addPaperRow(subjKey) {
+      const list = appState.subjects[subjKey].papers;
+      list.push({ id: `${subjKey}_p_${Date.now()}`, title: '新增考卷', startLesson: 1, endLesson: 1, isReview: false, skip: false });
+      saveState();
+      renderConfigEditor();
+    }
+
+    function updateItemField(subjKey, listName, idx, field, val) {
+      appState.subjects[subjKey][listName][idx][field] = val;
+      saveState();
+    }
+
+    function toggleSkipItem(subjKey, listName, idx) {
+      appState.subjects[subjKey][listName][idx].skip = !appState.subjects[subjKey][listName][idx].skip;
+      saveState();
+      renderConfigEditor();
+    }
+
+    function removeItemRow(subjKey, listName, idx) {
+      appState.subjects[subjKey][listName].splice(idx, 1);
+      saveState();
+      renderConfigEditor();
+    }
+
+    function generateScheduleAndClose() {
+      updateDateConfig();
+      buildSchedule();
+      renderSchedule();
+      document.getElementById('configPanel').classList.add('hidden');
+    }
+
+    function scrollToCurrentWeek() {
+      const todayStr = formatYYYYMMDD(new Date());
+      const target = appState.weeks.find(w => {
+        const nextMon = formatYYYYMMDD(addDays(parseLocalDate(w.monStr), 7));
+        return todayStr >= w.monStr && todayStr < nextMon;
+      }) || appState.weeks[0];
+      if (target) {
+        const el = document.getElementById(`week-card-${target.weekNum}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Gemini AI 拍照辨識目錄（模型：gemini-3.5-flash-lite）
+    async function handleImageUpload(event) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const apiKey = localStorage.getItem(API_KEY_STORAGE) || '';
+      if (!apiKey) {
+        showDialog({
+          icon: '🔑',
+          title: '尚未設定 Gemini API 金鑰',
+          body: '請先在上方「Gemini AI 目錄拍照辨識金鑰」欄位貼上您的免費 API 金鑰並按儲存，即可使用拍照辨識功能！'
+        });
+        return;
+      }
+
+      const banner = document.getElementById('aiLoadingBanner');
+      banner.classList.remove('hidden');
+
+      try {
+        const base64Data = await fileToBase64(file);
+        const subjMeta = SUBJECT_META[currentTab];
+        const cutoff = appState.subjects[currentTab].midtermCutoffLesson;
+
+        const prompt = `你是台灣國小教材目錄辨識助理。請辨識這張「${subjMeta.name}」教材（課本、自修、評量或測驗卷）目錄照片，回傳純 JSON（不要 markdown 標記）。
+期中考截止課次為第 ${cutoff} 課。
+規則：
+1. 若是「課本或自修目次」，請列出 lessons（每課課號 num 與課名 title）。純附錄如統整活動、學習加油站、查字典請設 skip: true。
+2. 若是「評量目錄」，請列出 workbooks（title、起訖課次 startLesson、endLesson、估算練習頁數 pages）。若該回跨越第 ${cutoff} 課（期中跨期末），請設 skip: true；若完全在期中範圍內（如第1~3課總複習），skip 必須為 false。
+3. 若是「測驗卷/考卷目錄」，請列出 papers（title、startLesson、endLesson、isReview: 若為階段複習或總複習卷則為 true）。跨越期中期末分界者設 skip: true。
+
+JSON 格式：
+{
+  "lessons": [{"num": 1, "title": "第1課 ...", "skip": false}],
+  "workbooks": [{"title": "第1課 評量", "startLesson": 1, "endLesson": 1, "pages": 6, "skip": false}],
+  "papers": [{"title": "第1課 隨堂卷", "startLesson": 1, "endLesson": 1, "isReview": false, "skip": false}]
+}`;
+
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: file.type || 'image/jpeg', data: base64Data } }
+              ]
+            }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error?.message || 'API 呼叫失敗');
         }
 
-        function updateApiKeyUiStatus() {
-            const key = getGeminiApiKey();
-            const labelEl = document.getElementById('api-key-status-label');
-            const btnEl = document.getElementById('btn-api-key');
-            const inputEl = document.getElementById('gemini-api-key-input');
-            if (inputEl && key) inputEl.value = key;
-            if (labelEl && btnEl) {
-                if (key) {
-                    labelEl.innerText = 'AI 金鑰已設定';
-                    btnEl.className = 'px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition flex items-center gap-1.5';
-                } else {
-                    labelEl.innerText = '設定 AI 金鑰';
-                    btnEl.className = 'px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs transition flex items-center gap-1.5';
-                }
-            }
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        const parsed = JSON.parse(rawText);
+        const subj = appState.subjects[currentTab];
+
+        if (Array.isArray(parsed.lessons) && parsed.lessons.length > 0) {
+          subj.lessons = parsed.lessons.map((l, i) => ({
+            id: `${currentTab}_l_${Date.now()}_${i}`,
+            num: Number(l.num || i + 1),
+            title: l.title || `第${i + 1}課`,
+            skip: !!l.skip
+          }));
+        }
+        if (Array.isArray(parsed.workbooks) && parsed.workbooks.length > 0) {
+          subj.workbooks = parsed.workbooks.map((w, i) => ({
+            id: `${currentTab}_w_${Date.now()}_${i}`,
+            title: w.title || `評量第${i + 1}回`,
+            startLesson: Number(w.startLesson || 1),
+            endLesson: Number(w.endLesson || w.startLesson || 1),
+            pages: Number(w.pages || 6),
+            skip: !!w.skip
+          }));
+        }
+        if (Array.isArray(parsed.papers) && parsed.papers.length > 0) {
+          subj.papers = parsed.papers.map((p, i) => ({
+            id: `${currentTab}_p_${Date.now()}_${i}`,
+            title: p.title || `考卷第${i + 1}回`,
+            startLesson: Number(p.startLesson || 1),
+            endLesson: Number(p.endLesson || p.startLesson || 1),
+            isReview: !!p.isReview,
+            skip: !!p.skip
+          }));
         }
 
-        function toggleApiKeyBox() {
-            const box = document.getElementById('api-key-box');
-            if (!box) return;
-            box.classList.toggle('hidden');
-            if (!box.classList.contains('hidden')) {
-                const inputEl = document.getElementById('gemini-api-key-input');
-                if (inputEl) inputEl.focus();
-            }
+        subj.enabled = true;
+        saveState();
+        renderConfigEditor();
+        showDialog({
+          icon: '✅',
+          title: '目錄辨識成功',
+          body: `已成功辨識並填入「${subjMeta.name}」目錄資料！確認無誤後請按底部「套用設定並更新每週進度表」。`
+        });
+      } catch (err) {
+        showDialog({
+          icon: '❌',
+          title: '目錄辨識失敗',
+          body: `錯誤原因：${err.message}。請確認金鑰與照片清晰度後再試一次。`
+        });
+      } finally {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('geminiApiKeyInput').value.trim();
+      if (!val) return;
+      localStorage.setItem(API_KEY_STORAGE, val);
+      refreshApiKeyBadge();
+      showDialog({
+        icon: '✅',
+        title: '金鑰儲存成功',
+        body: 'API 金鑰已安全儲存於您的瀏覽器本機！'
+      });
+    }
+
+    function clearApiKey() {
+      localStorage.removeItem(API_KEY_STORAGE);
+      document.getElementById('geminiApiKeyInput').value = '';
+      refreshApiKeyBadge();
+    }
+
+    function refreshApiKeyBadge() {
+      const saved = localStorage.getItem(API_KEY_STORAGE);
+      const badge = document.getElementById('apiKeyStatusBadge');
+      const input = document.getElementById('geminiApiKeyInput');
+      if (saved) {
+        badge.textContent = '已設定（本機安全儲存）';
+        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold';
+        input.value = saved;
+      } else {
+        badge.textContent = '尚未設定';
+        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold';
+      }
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `學期互動式學習進度表_${formatYYYYMMDD(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!imported.subjects || !imported.config) throw new Error('格式不符');
+          appState = imported;
+          if (!appState.weeks || appState.weeks.length === 0) buildSchedule();
+          saveState();
+          renderSchedule();
+          showDialog({
+            icon: '✅',
+            title: '匯入成功',
+            body: '進度表備份已成功匯入！'
+          });
+        } catch (e) {
+          showDialog({
+            icon: '❌',
+            title: '匯入失敗',
+            body: '請確認選擇的是正確的 JSON 備份檔。'
+          });
         }
+      };
+      reader.readAsText(file);
+    }
 
-        function saveGeminiApiKey() {
-            const inputEl = document.getElementById('gemini-api-key-input');
-            const val = (inputEl?.value || '').trim();
-            if (!val) {
-                showToast('請先輸入有效的 Gemini API Key');
-                return;
-            }
-            localStorage.setItem(GEMINI_KEY_STORAGE, val);
-            updateApiKeyUiStatus();
-            const box = document.getElementById('api-key-box');
-            if (box) box.classList.add('hidden');
-            showToast('Gemini API 金鑰已安全儲存在本機瀏覽器！');
+    function resetToDefaultSample() {
+      showDialog({
+        icon: '⚠️',
+        title: '確定載入預設範例資料？',
+        body: '目前的自訂設定將會被預設範例資料覆蓋，建議先匯出備份。',
+        confirmText: '確定載入',
+        cancelText: '取消',
+        onConfirm: () => {
+          appState = getDefaultState();
+          buildSchedule();
+          renderConfigEditor();
+          renderSchedule();
         }
+      });
+    }
 
-        function clearGeminiApiKey() {
-            localStorage.removeItem(GEMINI_KEY_STORAGE);
-            const inputEl = document.getElementById('gemini-api-key-input');
-            if (inputEl) inputEl.value = '';
-            updateApiKeyUiStatus();
-            showToast('已清除本機儲存的 API 金鑰');
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    (function init() {
+      refreshApiKeyBadge();
+      const titleEl = document.getElementById('pageTitle');
+      const savedTitle = localStorage.getItem(TITLE_STORAGE);
+      if (titleEl && savedTitle) titleEl.textContent = savedTitle;
+      if (titleEl) {
+        titleEl.addEventListener('blur', () => {
+          localStorage.setItem(TITLE_STORAGE, titleEl.textContent.trim() || '學期互動式學習進度表');
+        });
+      }
+
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          appState = JSON.parse(raw);
+        } catch (e) {
+          appState = null;
         }
-
-        function showToast(msg) {
-            const box = document.getElementById('toast-box');
-            const textEl = document.getElementById('toast-text');
-            if (!box || !textEl) return;
-            textEl.innerText = msg;
-            box.classList.remove('opacity-0', 'translate-y-3');
-            box.classList.add('opacity-100', 'translate-y-0');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                box.classList.remove('opacity-100', 'translate-y-0');
-                box.classList.add('opacity-0', 'translate-y-3');
-            }, 2800);
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function getActiveSubjects() {
-            return parseInt(appConfig.subjectCount) === 4 ? ['ch', 'ma', 'sc', 'so'] : ['ch', 'ma'];
-        }
-
-        function toggleConfigPanel() {
-            const panel = document.getElementById('config-panel');
-            if (!panel) return;
-            panel.classList.toggle('hidden');
-        }
-
-        function syncBasicConfig() {
-            const tw = parseInt(document.getElementById('cfg-total-weeks')?.value) || 20;
-            const mq = parseInt(document.getElementById('cfg-mid-quiz')?.value) || 5;
-            const mw = parseInt(document.getElementById('cfg-mid-week')?.value) || 10;
-            const fq = parseInt(document.getElementById('cfg-fin-quiz')?.value) || 15;
-            const fw = parseInt(document.getElementById('cfg-fin-week')?.value) || 20;
-            appConfig.totalWeeks = Math.max(16, Math.min(24, tw));
-            appConfig.midQuizWeek = mq;
-            appConfig.midExamWeek = mw;
-            appConfig.finQuizWeek = fq;
-            appConfig.finExamWeek = fw;
-            saveData(true);
-        }
-
-        function onSubjectCountChange(val) {
-            appConfig.subjectCount = parseInt(val) === 4 ? 4 : 2;
-            renderInventoryTables();
-            saveData(true);
-        }
-
-        function switchInvTab(tab) {
-            currentInvTab = tab;
-            ['all', 'mid', 'fin'].forEach(t => {
-                const btn = document.getElementById(`inv-tab-${t}`);
-                if (!btn) return;
-                if (t === tab) {
-                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-black bg-white text-slate-900 shadow-xs transition';
-                } else {
-                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-                }
-            });
-            renderInventoryTables();
-        }
-
-        function getTrackItemsForView(trackKey, subKey) {
-            const track = appConfig.tracks?.[trackKey] || { mid: {}, fin: {} };
-            const midList = (track.mid?.[subKey] || []).map((item, idx) => ({ ...item, _phase: 'mid', _idx: idx }));
-            const finList = (track.fin?.[subKey] || []).map((item, idx) => ({ ...item, _phase: 'fin', _idx: idx }));
-            if (currentInvTab === 'mid') return midList;
-            if (currentInvTab === 'fin') return finList;
-            return [...midList, ...finList];
-        }
-
-        function renderPhaseBadgeBtn(trackKey, subKey, item) {
-            if (item.skip) {
-                return `<button type="button" onclick="cycleTrackItemState('${trackKey}', '${item._phase}', '${subKey}', ${item._idx})" title="點擊切換狀態（期中 → 期末 → 跳過）" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black bg-slate-200 text-slate-600 hover:bg-slate-300 transition">跳過</button>`;
-            }
-            if (item._phase === 'mid') {
-                return `<button type="button" onclick="cycleTrackItemState('${trackKey}', '${item._phase}', '${subKey}', ${item._idx})" title="點擊切換狀態（期中 → 期末 → 跳過）" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black bg-sky-100 text-sky-800 hover:bg-sky-200 transition">期中</button>`;
-            }
-            return `<button type="button" onclick="cycleTrackItemState('${trackKey}', '${item._phase}', '${subKey}', ${item._idx})" title="點擊切換狀態（期中 → 期末 → 跳過）" class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-black bg-indigo-100 text-indigo-800 hover:bg-indigo-200 transition">期末</button>`;
-        }
-
-        function cycleTrackItemState(trackKey, phase, subKey, idx) {
-            const list = appConfig.tracks?.[trackKey]?.[phase]?.[subKey];
-            if (!list || !list[idx]) return;
-            const item = list[idx];
-
-            if (trackKey === 'lessons') {
-                const targetPhase = phase === 'mid' ? 'fin' : 'mid';
-                list.splice(idx, 1);
-                if (targetPhase === 'fin') {
-                    appConfig.tracks[trackKey].fin[subKey].unshift(item);
-                } else {
-                    appConfig.tracks[trackKey].mid[subKey].push(item);
-                }
-            } else {
-                if (!item.skip && phase === 'mid') {
-                    list.splice(idx, 1);
-                    appConfig.tracks[trackKey].fin[subKey].unshift(item);
-                } else if (!item.skip && phase === 'fin') {
-                    item.skip = true;
-                } else {
-                    item.skip = false;
-                    if (phase === 'fin') {
-                        list.splice(idx, 1);
-                        appConfig.tracks[trackKey].mid[subKey].push(item);
-                    }
-                }
-            }
-            renderInventoryTables();
-            saveData(true);
-        }
-
-        function applyTrackMidSplit(trackKey, subKey, splitCountStr) {
-            const count = parseInt(splitCountStr) || 0;
-            const track = appConfig.tracks?.[trackKey];
-            if (!track) return;
-            const combined = [...(track.mid?.[subKey] || []), ...(track.fin?.[subKey] || [])];
-            track.mid[subKey] = combined.slice(0, count);
-            track.fin[subKey] = combined.slice(count);
-            renderInventoryTables();
-            saveData(true);
-            showToast('已更新期中與期末範圍分界！');
-        }
-
-        function addTrackRow(trackKey, phase, subKey, isSkip = false) {
-            if (!appConfig.tracks[trackKey]) {
-                appConfig.tracks[trackKey] = { mid: { ch: [], ma: [], sc: [], so: [] }, fin: { ch: [], ma: [], sc: [], so: [] } };
-            }
-            const list = appConfig.tracks[trackKey][phase][subKey];
-            const n = list.length + 1;
-            if (trackKey === 'lessons') {
-                list.push({ name: `第 ${n} 課/單元` });
-            } else if (trackKey === 'selfStudy') {
-                const label = subKey === 'ch' ? '能力掃描' : '自修練習';
-                list.push({ name: `第 ${n} 課 ${label}`, times: 1, skip: isSkip });
-            } else if (trackKey === 'workbooks') {
-                list.push({ name: `第 ${n} 單元評量`, pages: 6, skip: isSkip });
-            } else if (trackKey === 'testpapers') {
-                list.push({ name: `第 ${n} 回 單元測驗卷`, times: 1, skip: isSkip });
-            }
-            renderInventoryTables();
-            saveData(true);
-        }
-
-        function updateTrackRow(trackKey, phase, subKey, idx, field, value) {
-            const list = appConfig.tracks?.[trackKey]?.[phase]?.[subKey];
-            if (!list || !list[idx]) return;
-            if (field === 'name') {
-                list[idx].name = value.trim();
-            } else {
-                list[idx][field] = Math.max(0, parseInt(value) || 0);
-            }
-            renderInventoryTables();
-            saveData(true);
-        }
-
-        function removeTrackRow(trackKey, phase, subKey, idx) {
-            const list = appConfig.tracks?.[trackKey]?.[phase]?.[subKey];
-            if (!list) return;
-            list.splice(idx, 1);
-            renderInventoryTables();
-            saveData(true);
-        }
-
-        function restoreAllSkipped() {
-            let count = 0;
-            ['selfStudy', 'workbooks', 'testpapers'].forEach(tk => {
-                ['mid', 'fin'].forEach(ph => {
-                    ['ch', 'ma', 'sc', 'so'].forEach(sk => {
-                        const list = appConfig.tracks?.[tk]?.[ph]?.[sk] || [];
-                        list.forEach(item => {
-                            if (item.skip) {
-                                item.skip = false;
-                                count++;
-                            }
-                        });
-                    });
-                });
-            });
-            renderInventoryTables();
-            saveData(true);
-            showToast(count > 0 ? `已恢復 ${count} 個跳過項目納入排程！` : '目前沒有被跳過的項目');
-        }
-
-        function syncSelfStudyFromLessons(subKey = 'ch') {
-            const meta = SUBJECT_META[subKey] || SUBJECT_META.ch;
-            const midLessons = appConfig.tracks?.lessons?.mid?.[subKey] || [];
-            const finLessons = appConfig.tracks?.lessons?.fin?.[subKey] || [];
-            if (midLessons.length === 0 && finLessons.length === 0) {
-                showToast(`請先在步驟 1 填寫或上傳「${meta.name}課次」後再一鍵建立喔！`);
-                return;
-            }
-            const suffix = subKey === 'ch' ? '能力掃描' : '自修練習';
-            const formatScanName = (name) => (name.includes('能力掃描') || name.includes('自修練習')) ? name : `${name} ${suffix}`;
-            const midItems = midLessons.map(it => ({ name: formatScanName(it.name), times: 1, skip: false }));
-            const finItems = finLessons.map(it => ({ name: formatScanName(it.name), times: 1, skip: false }));
-            if (midItems.length > 0) midItems.push({ name: `${meta.name}自修期中成績考查`, times: 1, skip: false });
-            if (finItems.length > 0) finItems.push({ name: `${meta.name}自修期末成績考查`, times: 1, skip: false });
-
-            if (!appConfig.tracks.selfStudy) {
-                appConfig.tracks.selfStudy = { mid: { ch: [], ma: [], sc: [], so: [] }, fin: { ch: [], ma: [], sc: [], so: [] } };
-            }
-            appConfig.tracks.selfStudy.mid[subKey] = midItems;
-            appConfig.tracks.selfStudy.fin[subKey] = finItems;
-            renderInventoryTables();
-            saveData(true);
-            showToast(`已自動建立${meta.name}每課「${suffix}（1回）」與冊末「成績考查」！`);
-        }
-
-        function toggleSubjectSelfStudy(subKey, checked) {
-            if (!appConfig.selfStudySubjects) {
-                appConfig.selfStudySubjects = { ch: false, ma: false, sc: false, so: false };
-            }
-            appConfig.selfStudySubjects[subKey] = checked;
-            renderInventoryTables();
-            saveData(true);
-        }
-
-        function renderScopeSplitBar() {
-            const bar = document.getElementById('scope-summary-bar');
-            if (!bar) return;
-            const subs = getActiveSubjects();
-            const formatRange = (phase) => {
-                const parts = subs.map(sk => {
-                    const meta = SUBJECT_META[sk];
-                    const list = appConfig.tracks?.lessons?.[phase]?.[sk] || [];
-                    if (list.length === 0) return `<span class="text-slate-400">${meta.name}：尚未設定課次</span>`;
-                    const first = escapeHtml(list[0].name);
-                    const last = escapeHtml(list[list.length - 1].name);
-                    const rangeText = list.length === 1 ? first : `${first} ～ ${last}（共 ${list.length} 課/單元）`;
-                    return `<span class="font-bold text-slate-700">${meta.name}：</span><span class="text-slate-600">${rangeText}</span>`;
-                });
-                return parts.join('<span class="mx-2 text-slate-300">|</span>');
-            };
-
-            bar.innerHTML = `
-                <div class="bg-white rounded-2xl p-3.5 border border-sky-200/80 shadow-xs">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-black text-sky-800 flex items-center gap-1.5"><i class="fa-solid fa-bookmark"></i> 第一階段：期中考範圍總覽（第 1～${appConfig.midExamWeek} 週）</span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">第 ${appConfig.midExamWeek} 週期中考</span>
-                    </div>
-                    <div class="text-xs leading-relaxed">${formatRange('mid')}</div>
-                </div>
-                <div class="bg-white rounded-2xl p-3.5 border border-indigo-200/80 shadow-xs">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-xs font-black text-indigo-800 flex items-center gap-1.5"><i class="fa-solid fa-bookmark"></i> 第二階段：期末考範圍總覽（第 ${appConfig.midExamWeek + 1}～${appConfig.finExamWeek} 週）</span>
-                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">第 ${appConfig.finExamWeek} 週期末考</span>
-                    </div>
-                    <div class="text-xs leading-relaxed">${formatRange('fin')}</div>
-                </div>
-            `;
-        }
-
-        function renderInventoryTables() {
-            renderScopeSplitBar();
-            const subs = getActiveSubjects();
-            if (!appConfig.selfStudySubjects) {
-                appConfig.selfStudySubjects = { ch: false, ma: false, sc: false, so: false };
-            }
-
-            // 步驟 1：各科課次與期中/期末範圍區隔
-            const lessonsContainer = document.getElementById('track-lessons-container');
-            if (lessonsContainer) {
-                lessonsContainer.innerHTML = subs.map(subKey => {
-                    const meta = SUBJECT_META[subKey];
-                    const items = getTrackItemsForView('lessons', subKey);
-                    const midList = appConfig.tracks.lessons?.mid?.[subKey] || [];
-                    const finList = appConfig.tracks.lessons?.fin?.[subKey] || [];
-                    const allLessons = [...midList, ...finList];
-
-                    let splitSelectHtml = '';
-                    if (currentInvTab === 'all' && allLessons.length > 0) {
-                        const opts = allLessons.map((u, idx) => `<option value="${idx + 1}" ${idx + 1 === midList.length ? 'selected' : ''}>至「${escapeHtml(u.name)}」止（期中 ${idx + 1} 課）</option>`).join('');
-                        splitSelectHtml = `
-                            <div class="flex items-center gap-1.5 mb-2 p-1.5 rounded-lg bg-amber-50/80 border border-amber-200/80">
-                                <span class="text-[10px] font-bold text-amber-900 shrink-0">期中範圍分界：</span>
-                                <select onchange="applyTrackMidSplit('lessons', '${subKey}', this.value)" class="flex-1 min-w-0 px-1.5 py-0.5 rounded border border-amber-200 bg-white text-[11px] font-bold text-slate-700 focus:outline-none">
-                                    <option value="0" ${midList.length === 0 ? 'selected' : ''}>（全部歸入期末）</option>
-                                    ${opts}
-                                </select>
-                            </div>
-                        `;
-                    }
-
-                    const rowsHtml = items.length === 0
-                        ? `<div class="text-center py-3 text-xs text-slate-400 bg-slate-50 rounded-lg border border-dashed border-slate-200">尚未設定${meta.name}課次（可拍照上傳目錄或下方手動新增）</div>`
-                        : items.map(item => `
-                            <div class="flex items-center gap-1.5 mb-1.5">
-                                ${renderPhaseBadgeBtn('lessons', subKey, item)}
-                                <input type="text" value="${escapeHtml(item.name)}" onchange="updateTrackRow('lessons', '${item._phase}', '${subKey}', ${item._idx}, 'name', this.value)" placeholder="輸入課次或單元名稱" class="flex-1 min-w-0 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:border-amber-500">
-                                <button type="button" onclick="removeTrackRow('lessons', '${item._phase}', '${subKey}', ${item._idx})" class="text-slate-400 hover:text-rose-500 px-1 py-1 text-xs" title="刪除">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
-                        `).join('');
-
-                    return `
-                        <div class="p-3 rounded-xl border-2 ${meta.border} bg-white">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="px-2 py-0.5 rounded-md text-xs font-black ${meta.badge}"><i class="fa-solid ${meta.icon} mr-1"></i>${meta.name}課次範圍</span>
-                                <span class="text-[11px] font-bold text-slate-500">期中 ${midList.length} 課 ／ 期末 ${finList.length} 課</span>
-                            </div>
-                            ${splitSelectHtml}
-                            <div class="max-h-56 overflow-y-auto pr-0.5">${rowsHtml}</div>
-                            <div class="flex items-center gap-1.5 mt-2 pt-2 border-t border-slate-100">
-                                <button type="button" onclick="addTrackRow('lessons', 'mid', '${subKey}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 hover:bg-sky-100">＋ 期中課次</button>
-                                <button type="button" onclick="addTrackRow('lessons', 'fin', '${subKey}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">＋ 期末課次</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            // 步驟 2A：渲染各科自修開關列
-            const togglesBar = document.getElementById('selfstudy-toggles-bar');
-            if (togglesBar) {
-                togglesBar.innerHTML = subs.map(subKey => {
-                    const meta = SUBJECT_META[subKey];
-                    const isChecked = !!appConfig.selfStudySubjects[subKey];
-                    return `
-                        <label class="inline-flex items-center gap-1 cursor-pointer text-[11px] font-bold px-2 py-1 rounded-lg border transition ${isChecked ? `${meta.badge} ${meta.border}` : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}">
-                            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectSelfStudy('${subKey}', this.checked)" class="w-3.5 h-3.5 accent-blue-600">
-                            <span>${meta.name}自修</span>
-                        </label>
-                    `;
-                }).join('');
-            }
-
-            // 步驟 2B：全科自修獨立清點區
-            const ssContainer = document.getElementById('track-selfstudy-container');
-            if (ssContainer) {
-                const activeSsSubs = subs.filter(subKey => !!appConfig.selfStudySubjects[subKey]);
-                if (activeSsSubs.length === 0) {
-                    ssContainer.innerHTML = '';
-                    ssContainer.classList.add('hidden');
-                } else {
-                    ssContainer.classList.remove('hidden');
-                    ssContainer.innerHTML = activeSsSubs.map(subKey => {
-                        const meta = SUBJECT_META[subKey];
-                        const items = getTrackItemsForView('selfStudy', subKey);
-                        const activeItems = items.filter(it => !it.skip);
-                        const totalTimes = activeItems.reduce((s, it) => s + (parseInt(it.times) || 0), 0);
-                        const midList = appConfig.tracks.selfStudy?.mid?.[subKey] || [];
-                        const finList = appConfig.tracks.selfStudy?.fin?.[subKey] || [];
-                        const allSs = [...midList, ...finList];
-
-                        let splitSelectHtml = '';
-                        if (currentInvTab === 'all' && allSs.length > 0) {
-                            const opts = allSs.map((u, idx) => `<option value="${idx + 1}" ${idx + 1 === midList.length ? 'selected' : ''}>至「${escapeHtml(u.name)}」止（前 ${idx + 1} 項）</option>`).join('');
-                            splitSelectHtml = `
-                                <div class="flex items-center gap-1.5 mb-2 p-1.5 rounded-lg bg-slate-50 border border-slate-200/80">
-                                    <span class="text-[10px] font-bold text-slate-600 shrink-0">期中分界：</span>
-                                    <select onchange="applyTrackMidSplit('selfStudy', '${subKey}', this.value)" class="flex-1 min-w-0 px-1.5 py-0.5 rounded border border-slate-200 bg-white text-[11px] font-bold text-slate-700 focus:outline-none">
-                                        ${opts}
-                                    </select>
-                                </div>
-                            `;
-                        }
-
-                        const renderSsItem = (item) => `
-                            <div class="flex items-center gap-1.5 mb-1.5 ${item.skip ? 'opacity-55' : ''}">
-                                ${renderPhaseBadgeBtn('selfStudy', subKey, item)}
-                                <input type="text" value="${escapeHtml(item.name)}" onchange="updateTrackRow('selfStudy', '${item._phase}', '${subKey}', ${item._idx}, 'name', this.value)" placeholder="${meta.name}自修項目" class="flex-1 min-w-0 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-medium ${item.skip ? 'line-through text-slate-400' : 'text-slate-700'} focus:outline-none focus:border-blue-500">
-                                <div class="flex items-center gap-1 shrink-0">
-                                    <input type="number" min="0" max="20" value="${parseInt(item.times) || 0}" onchange="updateTrackRow('selfStudy', '${item._phase}', '${subKey}', ${item._idx}, 'times', this.value)" class="w-11 px-1 py-1 rounded-lg border border-slate-200 bg-white text-center text-xs font-bold text-slate-700">
-                                    <span class="text-[11px] text-slate-500">回</span>
-                                </div>
-                                <button type="button" onclick="removeTrackRow('selfStudy', '${item._phase}', '${subKey}', ${item._idx})" class="text-slate-400 hover:text-rose-500 px-1 py-1 text-xs" title="刪除">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
-                        `;
-
-                        let groupedHtml = '';
-                        if (items.length === 0) {
-                            groupedHtml = `<div class="text-center py-3 text-xs text-slate-400 bg-slate-50 rounded-lg border border-dashed border-slate-200">尚無${meta.name}自修清單，可點下方「從步驟 1 一鍵建立」或上傳自修目錄照片</div>`;
-                        } else if (currentInvTab === 'all') {
-                            const midItems = items.filter(it => it._phase === 'mid');
-                            const finItems = items.filter(it => it._phase === 'fin');
-                            const midTimes = midItems.filter(it => !it.skip).reduce((s, it) => s + (parseInt(it.times) || 0), 0);
-                            const finTimes = finItems.filter(it => !it.skip).reduce((s, it) => s + (parseInt(it.times) || 0), 0);
-                            groupedHtml = `
-                                <div class="space-y-2">
-                                    <div>
-                                        <div class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-1 rounded-md mb-1 flex justify-between">
-                                            <span>📘 期中考範圍（自修）</span><span>排入 ${midTimes} 回</span>
-                                        </div>
-                                        ${midItems.map(renderSsItem).join('') || '<div class="text-[11px] text-slate-400 px-2 py-0.5">（無期中自修項）</div>'}
-                                    </div>
-                                    <div>
-                                        <div class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md mb-1 flex justify-between">
-                                            <span>📙 期末考範圍（自修）</span><span>排入 ${finTimes} 回</span>
-                                        </div>
-                                        ${finItems.map(renderSsItem).join('') || '<div class="text-[11px] text-slate-400 px-2 py-0.5">（無期末自修項）</div>'}
-                                    </div>
-                                </div>
-                            `;
-                        } else {
-                            groupedHtml = items.map(renderSsItem).join('');
-                        }
-
-                        const unitLabel = subKey === 'ch' ? '能力掃描' : '自修練習';
-
-                        return `
-                            <div class="p-3 rounded-xl border-2 ${meta.border} bg-white">
-                                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
-                                    <span class="px-2 py-0.5 rounded-md text-xs font-black ${meta.badge}">📖 ${meta.name}自修（${unitLabel}＋成績考查）</span>
-                                    <span class="text-[11px] font-bold text-slate-600">排入 ${totalTimes} 回（${activeItems.length} 項）</span>
-                                </div>
-                                ${splitSelectHtml}
-                                <div class="max-h-60 overflow-y-auto pr-0.5">
-                                    ${groupedHtml}
-                                </div>
-                                <div class="flex flex-wrap items-center gap-1.5 mt-2 pt-2 border-t border-slate-100">
-                                    <button type="button" onclick="syncSelfStudyFromLessons('${subKey}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-white hover:bg-slate-700 shadow-xs">
-                                        <i class="fa-solid fa-rotate mr-1"></i>從步驟 1「${meta.name}課次」一鍵建立
-                                    </button>
-                                    <button type="button" onclick="addTrackRow('selfStudy', 'mid', '${subKey}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 hover:bg-sky-100">＋ 期中項</button>
-                                    <button type="button" onclick="addTrackRow('selfStudy', 'fin', '${subKey}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">＋ 期末項</button>
-                                    <button type="button" onclick="addTrackRow('selfStudy', 'fin', '${subKey}', true)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">＋ 跳過項</button>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-
-            // 步驟 2C：各科評量目錄排序與頁數清點
-            const wbContainer = document.getElementById('track-workbook-container');
-            if (wbContainer) {
-                wbContainer.innerHTML = subs.map(subKey => {
-                    const meta = SUBJECT_META[subKey];
-                    const items = getTrackItemsForView('workbooks', subKey);
-                    const activeItems = items.filter(it => !it.skip);
-                    const totalPages = activeItems.reduce((s, it) => s + (parseInt(it.pages) || 0), 0);
-                    const midList = appConfig.tracks.workbooks?.mid?.[subKey] || [];
-                    const finList = appConfig.tracks.workbooks?.fin?.[subKey] || [];
-                    const allWb = [...midList, ...finList];
-
-                    let splitSelectHtml = '';
-                    if (currentInvTab === 'all' && allWb.length > 0) {
-                        const opts = allWb.map((u, idx) => `<option value="${idx + 1}" ${idx + 1 === midList.length ? 'selected' : ''}>至「${escapeHtml(u.name)}」止（前 ${idx + 1} 項）</option>`).join('');
-                        splitSelectHtml = `
-                            <div class="flex items-center gap-1.5 mb-2 p-1.5 rounded-lg bg-slate-50 border border-slate-200/80">
-                                <span class="text-[10px] font-bold text-slate-600 shrink-0">期中分界：</span>
-                                <select onchange="applyTrackMidSplit('workbooks', '${subKey}', this.value)" class="flex-1 min-w-0 px-1.5 py-0.5 rounded border border-slate-200 bg-white text-[11px] font-bold text-slate-700 focus:outline-none">
-                                    ${opts}
-                                </select>
-                            </div>
-                        `;
-                    }
-
-                    const renderWbItem = (item) => `
-                        <div class="flex items-center gap-1.5 mb-1.5 ${item.skip ? 'opacity-55' : ''}">
-                            ${renderPhaseBadgeBtn('workbooks', subKey, item)}
-                            <input type="text" value="${escapeHtml(item.name)}" onchange="updateTrackRow('workbooks', '${item._phase}', '${subKey}', ${item._idx}, 'name', this.value)" placeholder="評量目錄單元" class="flex-1 min-w-0 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-medium ${item.skip ? 'line-through text-slate-400' : 'text-slate-700'} focus:outline-none focus:border-sky-500">
-                            <div class="flex items-center gap-1 shrink-0">
-                                <input type="number" min="0" max="100" value="${parseInt(item.pages) || 0}" onchange="updateTrackRow('workbooks', '${item._phase}', '${subKey}', ${item._idx}, 'pages', this.value)" class="w-12 px-1 py-1 rounded-lg border border-slate-200 bg-white text-center text-xs font-bold text-slate-700">
-                                <span class="text-[11px] text-slate-500">頁</span>
-                            </div>
-                            <button type="button" onclick="removeTrackRow('workbooks', '${item._phase}', '${subKey}', ${item._idx})" class="text-slate-400 hover:text-rose-500 px-1 py-1 text-xs" title="刪除">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
-                    `;
-
-                    let groupedHtml = '';
-                    if (items.length === 0) {
-                        groupedHtml = `<div class="text-center py-3 text-xs text-slate-400 bg-slate-50 rounded-lg border border-dashed border-slate-200">尚未建立${meta.name}評量目錄（可拍照上傳目錄或下方新增）</div>`;
-                    } else if (currentInvTab === 'all') {
-                        const midItems = items.filter(it => it._phase === 'mid');
-                        const finItems = items.filter(it => it._phase === 'fin');
-                        const midPages = midItems.filter(it => !it.skip).reduce((s, it) => s + (parseInt(it.pages) || 0), 0);
-                        const finPages = finItems.filter(it => !it.skip).reduce((s, it) => s + (parseInt(it.pages) || 0), 0);
-                        groupedHtml = `
-                            <div class="space-y-2">
-                                <div>
-                                    <div class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-1 rounded-md mb-1 flex justify-between">
-                                        <span>📘 期中考範圍（評量）</span><span>排入 ${midPages} 頁</span>
-                                    </div>
-                                    ${midItems.map(renderWbItem).join('') || '<div class="text-[11px] text-slate-400 px-2 py-0.5">（無期中評量項）</div>'}
-                                </div>
-                                <div>
-                                    <div class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md mb-1 flex justify-between">
-                                        <span>📙 期末考範圍（評量）</span><span>排入 ${finPages} 頁</span>
-                                    </div>
-                                    ${finItems.map(renderWbItem).join('') || '<div class="text-[11px] text-slate-400 px-2 py-0.5">（無期末評量項）</div>'}
-                                </div>
-                            </div>
-                        `;
-                    } else {
-                        groupedHtml = items.map(renderWbItem).join('');
-                    }
-
-                    return `
-                        <div class="p-3 rounded-xl border-2 ${meta.border} bg-white">
-                            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
-                                <span class="px-2 py-0.5 rounded-md text-xs font-black ${meta.badge}">📒 ${meta.name}評量目錄</span>
-                                <span class="text-[11px] font-bold text-slate-600">排入共 ${totalPages} 頁（${activeItems.length} 項）</span>
-                            </div>
-                            ${splitSelectHtml}
-                            <div class="max-h-64 overflow-y-auto pr-0.5">${groupedHtml}</div>
-                            <div class="flex flex-wrap items-center gap-1.5 mt-2 pt-2 border-t border-slate-100">
-                                <button type="button" onclick="addTrackRow('workbooks', 'mid', '${subKey}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 hover:bg-sky-100">＋ 期中評量</button>
-                                <button type="button" onclick="addTrackRow('workbooks', 'fin', '${subKey}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">＋ 期末評量</button>
-                                <button type="button" onclick="addTrackRow('workbooks', 'fin', '${subKey}', true)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">＋ 跳過項</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            // 步驟 3：考卷目錄排序與回數清點
-            const tpContainer = document.getElementById('track-testpaper-container');
-            if (tpContainer) {
-                tpContainer.innerHTML = subs.map(subKey => {
-                    const meta = SUBJECT_META[subKey];
-                    const items = getTrackItemsForView('testpapers', subKey);
-                    const activeItems = items.filter(it => !it.skip);
-                    const totalTimes = activeItems.reduce((s, it) => s + (parseInt(it.times) || 0), 0);
-                    const midList = appConfig.tracks.testpapers?.mid?.[subKey] || [];
-                    const finList = appConfig.tracks.testpapers?.fin?.[subKey] || [];
-                    const allTp = [...midList, ...finList];
-
-                    let splitSelectHtml = '';
-                    if (currentInvTab === 'all' && allTp.length > 0) {
-                        const opts = allTp.map((u, idx) => `<option value="${idx + 1}" ${idx + 1 === midList.length ? 'selected' : ''}>至「${escapeHtml(u.name)}」止（前 ${idx + 1} 項）</option>`).join('');
-                        splitSelectHtml = `
-                            <div class="flex items-center gap-1.5 mb-2 p-1.5 rounded-lg bg-slate-50 border border-slate-200/80">
-                                <span class="text-[10px] font-bold text-slate-600 shrink-0">期中分界：</span>
-                                <select onchange="applyTrackMidSplit('testpapers', '${subKey}', this.value)" class="flex-1 min-w-0 px-1.5 py-0.5 rounded border border-slate-200 bg-white text-[11px] font-bold text-slate-700 focus:outline-none">
-                                    ${opts}
-                                </select>
-                            </div>
-                        `;
-                    }
-
-                    const renderTpItem = (item) => `
-                        <div class="flex items-center gap-1.5 mb-1.5 ${item.skip ? 'opacity-55' : ''}">
-                            ${renderPhaseBadgeBtn('testpapers', subKey, item)}
-                            <input type="text" value="${escapeHtml(item.name)}" onchange="updateTrackRow('testpapers', '${item._phase}', '${subKey}', ${item._idx}, 'name', this.value)" placeholder="考卷回次與範圍" class="flex-1 min-w-0 px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-medium ${item.skip ? 'line-through text-slate-400' : 'text-slate-700'} focus:outline-none focus:border-indigo-500">
-                            <div class="flex items-center gap-1 shrink-0">
-                                <input type="number" min="0" max="30" value="${parseInt(item.times) || 0}" onchange="updateTrackRow('testpapers', '${item._phase}', '${subKey}', ${item._idx}, 'times', this.value)" class="w-11 px-1 py-1 rounded-lg border border-slate-200 bg-white text-center text-xs font-bold text-slate-700">
-                                <span class="text-[11px] text-slate-500">回</span>
-                            </div>
-                            <button type="button" onclick="removeTrackRow('testpapers', '${item._phase}', '${subKey}', ${item._idx})" class="text-slate-400 hover:text-rose-500 px-1 py-1 text-xs" title="刪除">
-                                <i class="fa-solid fa-trash-can"></i>
-                            </button>
-                        </div>
-                    `;
-
-                    let groupedHtml = '';
-                    if (items.length === 0) {
-                        groupedHtml = `<div class="text-center py-3 text-xs text-slate-400 bg-slate-50 rounded-lg border border-dashed border-slate-200">尚未建立${meta.name}考卷目錄（可拍照上傳目錄或下方新增）</div>`;
-                    } else if (currentInvTab === 'all') {
-                        const midItems = items.filter(it => it._phase === 'mid');
-                        const finItems = items.filter(it => it._phase === 'fin');
-                        const midTimes = midItems.filter(it => !it.skip).reduce((s, it) => s + (parseInt(it.times) || 0), 0);
-                        const finTimes = finItems.filter(it => !it.skip).reduce((s, it) => s + (parseInt(it.times) || 0), 0);
-                        groupedHtml = `
-                            <div class="space-y-2">
-                                <div>
-                                    <div class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-1 rounded-md mb-1 flex justify-between">
-                                        <span>📘 期中考範圍（考卷）</span><span>排入 ${midTimes} 回</span>
-                                    </div>
-                                    ${midItems.map(renderTpItem).join('') || '<div class="text-[11px] text-slate-400 px-2 py-0.5">（無期中考卷項）</div>'}
-                                </div>
-                                <div>
-                                    <div class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-1 rounded-md mb-1 flex justify-between">
-                                        <span>📙 期末考範圍（考卷）</span><span>排入 ${finTimes} 回</span>
-                                    </div>
-                                    ${finItems.map(renderTpItem).join('') || '<div class="text-[11px] text-slate-400 px-2 py-0.5">（無期末考卷項）</div>'}
-                                </div>
-                            </div>
-                        `;
-                    } else {
-                        groupedHtml = items.map(renderTpItem).join('');
-                    }
-
-                    return `
-                        <div class="p-3 rounded-xl border-2 ${meta.border} bg-white">
-                            <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
-                                <span class="px-2 py-0.5 rounded-md text-xs font-black ${meta.badge}">📝 ${meta.name}考卷目錄</span>
-                                <span class="text-[11px] font-bold text-slate-600">排入共 ${totalTimes} 回（${activeItems.length} 項）</span>
-                            </div>
-                            ${splitSelectHtml}
-                            <div class="max-h-64 overflow-y-auto pr-0.5">${groupedHtml}</div>
-                            <div class="flex flex-wrap items-center gap-1.5 mt-2 pt-2 border-t border-slate-100">
-                                <button type="button" onclick="addTrackRow('testpapers', 'mid', '${subKey}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-sky-50 text-sky-700 hover:bg-sky-100">＋ 期中考卷</button>
-                                <button type="button" onclick="addTrackRow('testpapers', 'fin', '${subKey}')" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100">＋ 期末考卷</button>
-                                <button type="button" onclick="addTrackRow('testpapers', 'fin', '${subKey}', true)" class="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-slate-200">＋ 跳過項</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-        }
-
-        function compressImageToBase64(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        const maxDim = 1600;
-                        let w = img.width;
-                        let h = img.height;
-                        if (w > maxDim || h > maxDim) {
-                            if (w > h) {
-                                h = Math.round((h * maxDim) / w);
-                                w = maxDim;
-                            } else {
-                                w = Math.round((w * maxDim) / h);
-                                h = maxDim;
-                            }
-                        }
-                        canvas.width = w;
-                        canvas.height = h;
-                        const ctx = canvas.getContext('2d');
-                        ctx.drawImage(img, 0, 0, w, h);
-                        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-                        resolve({
-                            mimeType: 'image/jpeg',
-                            data: dataUrl.split(',')[1]
-                        });
-                    };
-                    img.onerror = reject;
-                    img.src = e.target.result;
-                };
-                reader.onerror = reject;
-                reader.readAsDataURL(file);
-            });
-        }
-
-        async function handleTocImageUpload(event) {
-            const files = Array.from(event.target.files || []);
-            if (files.length === 0) return;
-
-            const userApiKey = getGeminiApiKey();
-            const isExternalHost = window.location.hostname.includes('github.io') || (window.location.protocol.startsWith('http') && !window.location.hostname.includes('googleusercontent') && !window.location.hostname.includes('localhost'));
-
-            if (!userApiKey && isExternalHost) {
-                const apiBox = document.getElementById('api-key-box');
-                if (apiBox) apiBox.classList.remove('hidden');
-                const statusBox = document.getElementById('ocr-status-box');
-                const statusIcon = document.getElementById('ocr-status-icon');
-                const statusText = document.getElementById('ocr-status-text');
-                if (statusBox && statusText) {
-                    statusBox.classList.remove('hidden');
-                    if (statusIcon) statusIcon.className = 'fa-solid fa-key text-amber-600 text-base';
-                    statusText.innerText = '⚠️ 在 GitHub Pages 等外部網站使用拍照辨識，請先在上方「Gemini API 金鑰設定」貼上免費金鑰並儲存！';
-                }
-                showToast('請先設定 Gemini API 金鑰後再上傳照片');
-                event.target.value = '';
-                return;
-            }
-
-            const statusBox = document.getElementById('ocr-status-box');
-            const statusIcon = document.getElementById('ocr-status-icon');
-            const statusText = document.getElementById('ocr-status-text');
-            if (statusBox && statusText) {
-                statusBox.classList.remove('hidden');
-                if (statusIcon) statusIcon.className = 'fa-solid fa-spinner fa-spin text-indigo-600 text-base';
-                statusText.innerText = `正在讀取並壓縮 ${files.length} 張目錄照片，準備進行 AI 辨識...`;
-            }
-
-            try {
-                const imageParts = [];
-                for (const file of files) {
-                    const compressed = await compressImageToBase64(file);
-                    imageParts.push({ inlineData: compressed });
-                }
-
-                if (statusText) {
-                    statusText.innerText = 'AI 正在解析各科課次、自修、評量頁數與考卷回數（請稍候約 5～10 秒）...';
-                }
-
-                const prompt = `請仔細辨識這些台灣國小參考書「各科自修目錄」、「評量目錄」與「測驗卷（考卷）目錄」的照片，並嚴格分成以下四個區塊，每個區塊都要區分「mid（期中考範圍）」與「fin（期末考範圍）」：
-
-1. lessons（步驟 1：各科純粹課次／單元清單）：
-   - 僅列出純粹的課次或單元名稱（例如：「第 1 課 新學年新希望」、「第 1 單元 200以內的數」），用來確認期中與期末考試範圍分界。
-
-2. selfStudy（各科自修練習目錄，支援國語 ch、數學 ma、自然 sc、社會 so）：
-   - 若照片中有任一科的「自修」目錄（通常只列各課起始頁碼、未單獨列練習題頁數），請依照自修目錄順序列出該科各課名稱並加上練習標註（國語加「能力掃描」、數自社加「自修練習」，過濾掉大單元標題），times 預設填 1；並在該科期中最後一項自動補上「（科名）自修期中成績考查（times: 1）」、期末最後一項自動補上「（科名）自修期末成績考查（times: 1）」；若無該科自修目錄則留空陣列 []。
-
-3. workbooks（步驟 2：對照「評量目錄」排序與頁數）：
-   - 嚴格依照「評量目錄」的實際編排順序列出每一項（如「第 1 課 爸爸的相簿」、「第 1～3 課複習」等），並計算該項在評量本中的實際頁數（pages，通常是下一項起始頁碼減去本項起始頁碼；若只有單一頁碼則合理估算 4～6 頁）。
-   - skip 欄位規則：期中範圍內的總複習（如 1～6 課範圍內的 1～3 課總複習）請設為 false；只有「真正跨越期中與期末分界的複習」或「純附錄單元（如統整活動、語文天地、學習加油站、查字典）」才設為 true。
-
-4. testpapers（步驟 3：對照「測驗卷／考卷目錄」排序與回數）：
-   - 嚴格依照「考卷目錄」的實際回次順序列出每一項（例如：「第 1 回 第 1 課」、「第 2 回 第 1～2 課複習」、「第 10 回 期中成績考查」），times 預設為 1（若同一課合併列出多回則填實際回數）。
-   - skip 欄位規則同上：範圍內的複習卷請設為 false；只有真正跨期中期末分界或非課文附錄卷才設為 true。
-
-若無法確定期中期末分界，請將前半學期（約前一半課次/單元）放入 mid，後半學期放入 fin。無資料的科目請回傳空陣列 []。`;
-
-                const lessonSubSchema = {
-                    type: 'OBJECT',
-                    properties: {
-                        ch: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' } }, required: ['name'] } },
-                        ma: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' } }, required: ['name'] } },
-                        sc: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' } }, required: ['name'] } },
-                        so: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' } }, required: ['name'] } }
-                    },
-                    required: ['ch', 'ma', 'sc', 'so']
-                };
-
-                const ssSubSchema = {
-                    type: 'OBJECT',
-                    properties: {
-                        ch: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, times: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'times'] } },
-                        ma: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, times: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'times'] } },
-                        sc: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, times: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'times'] } },
-                        so: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, times: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'times'] } }
-                    },
-                    required: ['ch', 'ma', 'sc', 'so']
-                };
-
-                const wbSubSchema = {
-                    type: 'OBJECT',
-                    properties: {
-                        ch: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, pages: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'pages'] } },
-                        ma: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, pages: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'pages'] } },
-                        sc: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, pages: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'pages'] } },
-                        so: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, pages: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'pages'] } }
-                    },
-                    required: ['ch', 'ma', 'sc', 'so']
-                };
-
-                const tpSubSchema = {
-                    type: 'OBJECT',
-                    properties: {
-                        ch: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, times: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'times'] } },
-                        ma: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, times: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'times'] } },
-                        sc: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, times: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'times'] } },
-                        so: { type: 'ARRAY', items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, times: { type: 'INTEGER' }, skip: { type: 'BOOLEAN' } }, required: ['name', 'times'] } }
-                    },
-                    required: ['ch', 'ma', 'sc', 'so']
-                };
-
-                const payload = {
-                    contents: [{
-                        role: 'user',
-                        parts: [{ text: prompt }, ...imageParts]
-                    }],
-                    generationConfig: {
-                        responseMimeType: 'application/json',
-                        responseSchema: {
-                            type: 'OBJECT',
-                            properties: {
-                                lessons: { type: 'OBJECT', properties: { mid: lessonSubSchema, fin: lessonSubSchema }, required: ['mid', 'fin'] },
-                                selfStudy: { type: 'OBJECT', properties: { mid: ssSubSchema, fin: ssSubSchema }, required: ['mid', 'fin'] },
-                                workbooks: { type: 'OBJECT', properties: { mid: wbSubSchema, fin: wbSubSchema }, required: ['mid', 'fin'] },
-                                testpapers: { type: 'OBJECT', properties: { mid: tpSubSchema, fin: tpSubSchema }, required: ['mid', 'fin'] }
-                            },
-                            required: ['lessons', 'selfStudy', 'workbooks', 'testpapers']
-                        }
-                    }
-                };
-
-                const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite'];
-                let json = null;
-                let lastErrMsg = '';
-
-                for (const modelName of candidateModels) {
-                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(userApiKey)}`;
-                    const res = await fetch(url, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    const resJson = await res.json();
-                    if (res.ok && !resJson.error) {
-                        json = resJson;
-                        break;
-                    }
-                    lastErrMsg = resJson?.error?.message || `HTTP ${res.status}`;
-                    if (lastErrMsg.toLowerCase().includes('api key not valid') || res.status === 403) {
-                        break;
-                    }
-                }
-
-                if (!json) {
-                    throw new Error(lastErrMsg || 'AI 模型呼叫失敗');
-                }
-                const rawText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!rawText) throw new Error('AI 未回傳有效辨識結果');
-
-                const parsed = JSON.parse(rawText);
-                const subNames = { ch: '國語', ma: '數學', sc: '自然', so: '社會' };
-                const updatedSubjects = new Set();
-
-                if (!appConfig.tracks.selfStudy) {
-                    appConfig.tracks.selfStudy = { mid: { ch: [], ma: [], sc: [], so: [] }, fin: { ch: [], ma: [], sc: [], so: [] } };
-                }
-                if (!appConfig.selfStudySubjects) {
-                    appConfig.selfStudySubjects = { ch: false, ma: false, sc: false, so: false };
-                }
-
-                ['ch', 'ma', 'sc', 'so'].forEach(subKey => {
-                    ['mid', 'fin'].forEach(phase => {
-                        if (parsed.lessons?.[phase]?.[subKey]?.length > 0) {
-                            appConfig.tracks.lessons[phase][subKey] = parsed.lessons[phase][subKey];
-                            updatedSubjects.add(subNames[subKey]);
-                        }
-                        if (parsed.workbooks?.[phase]?.[subKey]?.length > 0) {
-                            appConfig.tracks.workbooks[phase][subKey] = parsed.workbooks[phase][subKey];
-                            updatedSubjects.add(subNames[subKey]);
-                        }
-                        if (parsed.testpapers?.[phase]?.[subKey]?.length > 0) {
-                            appConfig.tracks.testpapers[phase][subKey] = parsed.testpapers[phase][subKey];
-                            updatedSubjects.add(subNames[subKey]);
-                        }
-                    });
-
-                    const ssMid = parsed.selfStudy?.mid?.[subKey] || [];
-                    const ssFin = parsed.selfStudy?.fin?.[subKey] || [];
-                    if (ssMid.length > 0 || ssFin.length > 0) {
-                        if (ssMid.length > 0) appConfig.tracks.selfStudy.mid[subKey] = ssMid;
-                        if (ssFin.length > 0) appConfig.tracks.selfStudy.fin[subKey] = ssFin;
-                        appConfig.selfStudySubjects[subKey] = true;
-                        updatedSubjects.add(`${subNames[subKey]}(含自修)`);
-                    }
-                });
-
-                const hasScOrSo = (
-                    parsed.lessons?.mid?.sc?.length > 0 || parsed.lessons?.mid?.so?.length > 0 ||
-                    parsed.workbooks?.mid?.sc?.length > 0 || parsed.workbooks?.mid?.so?.length > 0 ||
-                    parsed.selfStudy?.mid?.sc?.length > 0 || parsed.selfStudy?.mid?.so?.length > 0
-                );
-                if (hasScOrSo && parseInt(appConfig.subjectCount) === 2) {
-                    appConfig.subjectCount = 4;
-                    const selSub = document.getElementById('cfg-subjects');
-                    if (selSub) selSub.value = '4';
-                }
-
-                renderInventoryTables();
-                saveData(true);
-
-                const subListStr = updatedSubjects.size > 0 ? Array.from(updatedSubjects).join('、') : '目錄內容';
-                if (statusIcon) statusIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-base';
-                if (statusText) {
-                    statusText.innerText = `✅ 辨識完成！已填入【${subListStr}】至教材設定區。請核對期中/期末分界與數量後，點擊下方綠色「依教材設定生成每週進度表」按鈕！`;
-                }
-                showToast('目錄照片已填入教材設定區，請先核對確認再生成進度表！');
-            } catch (err) {
-                console.error(err);
-                const isKeyErr = String(err.message || '').toLowerCase().includes('api key') || String(err.message || '').includes('400') || String(err.message || '').includes('403');
-                if (isKeyErr) {
-                    const apiBox = document.getElementById('api-key-box');
-                    if (apiBox) apiBox.classList.remove('hidden');
-                }
-                if (statusIcon) statusIcon.className = 'fa-solid fa-circle-exclamation text-rose-600 text-base';
-                if (statusText) {
-                    statusText.innerText = isKeyErr
-                        ? '❌ API 金鑰無效或未設定：請點擊上方「設定 AI 金鑰」，貼上從 Google AI Studio 取得的免費 Gemini API Key 後再試一次！'
-                        : `❌ 目錄辨識失敗（${err.message || '連線異常'}），請確認照片清晰度後再試一次，或直接在下方表格手動新增。`;
-                }
-                showToast('目錄辨識發生錯誤，請檢查金鑰或再試一次');
-            } finally {
-                event.target.value = '';
-            }
-        }
-
-        function allocateTwoTracks(wbListRaw, tpListRaw, studyWeeksCount, ssListRaw = []) {
-            const wbList = (wbListRaw || []).filter(it => !it.skip && (parseInt(it.pages) || 0) > 0);
-            const tpList = (tpListRaw || []).filter(it => !it.skip && (parseInt(it.times) || 0) > 0);
-            const ssList = (ssListRaw || []).filter(it => !it.skip && (parseInt(it.times) || 0) > 0);
-
-            const weeklyTasks = Array.from({ length: studyWeeksCount }, () => []);
-            const reviewTasks = [];
-
-            const regularSs = [];
-            ssList.forEach(item => {
-                const times = Math.max(1, parseInt(item.times) || 1);
-                if (item.name.includes('成績考查') || item.name.includes('總複習')) {
-                    reviewTasks.push(`📖 自修總複習：${item.name}（${times} 回）`);
-                } else {
-                    for (let i = 0; i < times; i++) {
-                        regularSs.push(times > 1 ? `${item.name}（第 ${i + 1} 回）` : item.name);
-                    }
-                }
-            });
-
-            if (regularSs.length > 0) {
-                regularSs.forEach((ssName, idx) => {
-                    const wIdx = Math.min(studyWeeksCount - 1, Math.floor((idx * studyWeeksCount) / regularSs.length));
-                    weeklyTasks[wIdx].push(`📖 自修練習：${ssName}`);
-                });
-            }
-
-            const totalPages = wbList.reduce((sum, it) => sum + (parseInt(it.pages) || 0), 0);
-            if (totalPages > 0) {
-                let pageCursor = 0;
-                const pagesPerWeek = totalPages / studyWeeksCount;
-
-                wbList.forEach(item => {
-                    const itemPages = parseInt(item.pages) || 0;
-                    let remaining = itemPages;
-                    while (remaining > 0) {
-                        const wIdx = Math.min(studyWeeksCount - 1, Math.floor(pageCursor / pagesPerWeek));
-                        const weekEndTarget = (wIdx + 1) * pagesPerWeek;
-                        const roomInWeek = Math.max(1, Math.round(weekEndTarget - pageCursor));
-                        const take = (wIdx === studyWeeksCount - 1) ? remaining : Math.min(remaining, roomInWeek);
-
-                        if (take === itemPages) {
-                            weeklyTasks[wIdx].push(`📒 評量：${item.name}（完成 ${take} 頁）`);
-                        } else {
-                            weeklyTasks[wIdx].push(`📒 評量：${item.name}（寫 ${take} 頁）`);
-                        }
-                        remaining -= take;
-                        pageCursor += take;
-                    }
-                });
-            }
-
-            const regularPapers = [];
-            tpList.forEach(item => {
-                const times = Math.max(1, parseInt(item.times) || 1);
-                if (item.name.includes('模擬') || item.name.includes('成績考查')) {
-                    reviewTasks.push(`📝 考前衝刺卷：${item.name}（${times} 回，計時模擬＋訂正）`);
-                } else {
-                    for (let i = 0; i < times; i++) {
-                        regularPapers.push(times > 1 ? `${item.name}（第 ${i + 1} 回）` : item.name);
-                    }
-                }
-            });
-
-            if (regularPapers.length > 0) {
-                regularPapers.forEach((tpName, idx) => {
-                    const wIdx = Math.min(studyWeeksCount - 1, Math.floor((idx * studyWeeksCount) / regularPapers.length));
-                    weeklyTasks[wIdx].push(`📝 週末測驗：${tpName}`);
-                });
-            }
-
-            weeklyTasks.forEach((arr, idx) => {
-                if (arr.length === 0) {
-                    arr.push(idx === 0 ? '預習新單元重點，建立每日練習節奏' : '複習本週課堂重點與整理錯題');
-                }
-            });
-
-            if (reviewTasks.length === 0) {
-                reviewTasks.push('寫考前模擬卷 1～2 回，集中重算錯題本');
-            }
-
-            return { weeklyTasks, reviewTasks };
-        }
-
-        function buildTemplateSchedule(cfg) {
-            const list = [];
-            const midStudyWeeks = Math.max(1, cfg.midExamWeek - 3);
-            const finStartWeek = cfg.midExamWeek + 1;
-            const finStudyWeeks = Math.max(1, (cfg.finExamWeek - 2) - finStartWeek + 1);
-
-            const ssEnabled = cfg.selfStudySubjects || { ch: false, ma: false, sc: false, so: false };
-            const getSsMid = (sub) => (ssEnabled[sub] && cfg.tracks?.selfStudy?.mid?.[sub]) ? cfg.tracks.selfStudy.mid[sub] : [];
-            const getSsFin = (sub) => (ssEnabled[sub] && cfg.tracks?.selfStudy?.fin?.[sub]) ? cfg.tracks.selfStudy.fin[sub] : [];
-
-            const trWbMid = cfg.tracks?.workbooks?.mid || defaultConfig.tracks.workbooks.mid;
-            const trWbFin = cfg.tracks?.workbooks?.fin || defaultConfig.tracks.workbooks.fin;
-            const trTpMid = cfg.tracks?.testpapers?.mid || defaultConfig.tracks.testpapers.mid;
-            const trTpFin = cfg.tracks?.testpapers?.fin || defaultConfig.tracks.testpapers.fin;
-
-            const chMidPlan = allocateTwoTracks(trWbMid.ch, trTpMid.ch, midStudyWeeks, getSsMid('ch'));
-            const maMidPlan = allocateTwoTracks(trWbMid.ma, trTpMid.ma, midStudyWeeks, getSsMid('ma'));
-            const scMidPlan = allocateTwoTracks(trWbMid.sc, trTpMid.sc, midStudyWeeks, getSsMid('sc'));
-            const soMidPlan = allocateTwoTracks(trWbMid.so, trTpMid.so, midStudyWeeks, getSsMid('so'));
-
-            const chFinPlan = allocateTwoTracks(trWbFin.ch, trTpFin.ch, finStudyWeeks, getSsFin('ch'));
-            const maFinPlan = allocateTwoTracks(trWbFin.ma, trTpFin.ma, finStudyWeeks, getSsFin('ma'));
-            const scFinPlan = allocateTwoTracks(trWbFin.sc, trTpFin.sc, finStudyWeeks, getSsFin('sc'));
-            const soFinPlan = allocateTwoTracks(trWbFin.so, trTpFin.so, finStudyWeeks, getSsFin('so'));
-
-            for (let w = 1; w <= cfg.totalWeeks; w++) {
-                const isMidPhase = w <= cfg.midExamWeek;
-                const phase = isMidPhase ? 'mid' : 'fin';
-                let goal = '穩定跟上學校進度';
-                let tag = '';
-                let ch = [];
-                let ma = [];
-                let sc = [];
-                let so = [];
-
-                if (w === cfg.midExamWeek) {
-                    goal = '🏆 期中考週';
-                    tag = 'mid-exam';
-                    ch = ['考前翻閱錯題本與生字詞重點，輕鬆應考'];
-                    ma = ['考前重算 5 題代表性錯題維持手感，輕鬆應考'];
-                    sc = ['考前瀏覽實驗重點與筆記圖表'];
-                    so = ['考前快速瀏覽課本大事記與重點表格'];
-                } else if (w === cfg.midExamWeek - 1) {
-                    goal = '🔥 期中考總複習週';
-                    tag = 'mid-review';
-                    ch = [...chMidPlan.reviewTasks];
-                    ma = [...maMidPlan.reviewTasks];
-                    sc = [...scMidPlan.reviewTasks];
-                    so = [...soMidPlan.reviewTasks];
-                } else if (w === cfg.finExamWeek) {
-                    goal = '🏆 期末考週';
-                    tag = 'fin-exam';
-                    ch = ['考前翻閱錯題與成語重點，準備迎接假期！'];
-                    ma = ['考前複習公式與易錯題型，準備迎接假期！'];
-                    sc = ['考前總檢視自然概念與實驗結論'];
-                    so = ['考前總檢視社會單元架構與重點'];
-                } else if (w === cfg.finExamWeek - 1) {
-                    goal = '🔥 期末考總複習週';
-                    tag = 'fin-review';
-                    ch = [...chFinPlan.reviewTasks];
-                    ma = [...maFinPlan.reviewTasks];
-                    sc = [...scFinPlan.reviewTasks];
-                    so = [...soFinPlan.reviewTasks];
-                } else if (w > cfg.finExamWeek) {
-                    goal = '🌱 學期總結與延伸閱讀';
-                    ch = ['完成學期錯題總整理，進行課外閱讀'];
-                    ma = ['進行趣味邏輯數學遊戲，預習下學期概念'];
-                    sc = ['閱讀自然科普讀物或參觀科學館'];
-                    so = ['整理本學期生活觀察筆記'];
-                } else if (isMidPhase) {
-                    const idx = Math.min(midStudyWeeks - 1, Math.max(0, w - 1));
-                    if (w === 1) goal = '開學收心、建立每日寫題習慣';
-                    if (w === cfg.midQuizWeek) {
-                        goal = '⭐ 期中平時考週';
-                        tag = 'quiz';
-                    }
-                    ch = [...(chMidPlan.weeklyTasks[idx] || [])];
-                    ma = [...(maMidPlan.weeklyTasks[idx] || [])];
-                    sc = [...(scMidPlan.weeklyTasks[idx] || [])];
-                    so = [...(soMidPlan.weeklyTasks[idx] || [])];
-                } else {
-                    const idx = Math.min(finStudyWeeks - 1, Math.max(0, w - finStartWeek));
-                    if (w === finStartWeek) goal = '訂正期中考卷、開啟後半學期進度';
-                    if (w === cfg.finQuizWeek) {
-                        goal = '⭐ 期末平時考週';
-                        tag = 'quiz';
-                    }
-                    ch = [...(chFinPlan.weeklyTasks[idx] || [])];
-                    ma = [...(maFinPlan.weeklyTasks[idx] || [])];
-                    sc = [...(scFinPlan.weeklyTasks[idx] || [])];
-                    so = [...(soFinPlan.weeklyTasks[idx] || [])];
-                }
-
-                list.push({
-                    week: w,
-                    phase,
-                    goal,
-                    tag,
-                    completed: false,
-                    tasks: {
-                        ch: ch.map(t => ({ text: t, done: false })),
-                        ma: ma.map(t => ({ text: t, done: false })),
-                        sc: sc.map(t => ({ text: t, done: false })),
-                        so: so.map(t => ({ text: t, done: false }))
-                    }
-                });
-            }
-            return list;
-        }
-
-        function generateCustomSchedule() {
-            syncBasicConfig();
-            scheduleData = buildTemplateSchedule(appConfig);
-            renderSchedule();
-            saveData(true);
-            showToast('已依教材設定生成最新每週進度表！');
-            const container = document.getElementById('schedule-container');
-            if (container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
-        function filterWeeks(filter) {
-            currentFilter = filter;
-            ['all', 'mid', 'fin', 'uncompleted'].forEach(f => {
-                const btn = document.getElementById(`filter-${f}`);
-                if (!btn) return;
-                if (f === filter) {
-                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-black bg-slate-900 text-white transition';
-                } else {
-                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
-                }
-            });
-            renderSchedule();
-        }
-
-        function toggleTaskCheck(weekIdx, subKey, taskIdx) {
-            const weekObj = scheduleData[weekIdx];
-            if (!weekObj || !weekObj.tasks?.[subKey]?.[taskIdx]) return;
-            weekObj.tasks[subKey][taskIdx].done = !weekObj.tasks[subKey][taskIdx].done;
-
-            const activeSubs = getActiveSubjects();
-            const allTasksDone = activeSubs.every(sk => (weekObj.tasks[sk] || []).every(t => t.done));
-            weekObj.completed = allTasksDone;
-
-            renderSchedule();
-            saveData(true);
-        }
-
-        function toggleWeekComplete(weekIdx) {
-            const weekObj = scheduleData[weekIdx];
-            if (!weekObj) return;
-            const nextState = !weekObj.completed;
-            weekObj.completed = nextState;
-            getActiveSubjects().forEach(sk => {
-                (weekObj.tasks[sk] || []).forEach(t => { t.done = nextState; });
-            });
-            renderSchedule();
-            saveData(true);
-        }
-
-        function editTaskText(weekIdx, subKey, taskIdx, newText) {
-            const weekObj = scheduleData[weekIdx];
-            if (!weekObj || !weekObj.tasks?.[subKey]?.[taskIdx]) return;
-            const trimmed = newText.trim();
-            if (trimmed) {
-                weekObj.tasks[subKey][taskIdx].text = trimmed;
-                saveData(true);
-            }
-        }
-
-        function updateOverallStats() {
-            const total = scheduleData.length;
-            const done = scheduleData.filter(w => w.completed).length;
-            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-
-            const pctEl = document.getElementById('overall-percent');
-            const fracEl = document.getElementById('overall-fraction');
-            const barEl = document.getElementById('overall-bar');
-            if (pctEl) pctEl.innerText = `${pct}%`;
-            if (fracEl) fracEl.innerText = `(${done}/${total} 週)`;
-            if (barEl) barEl.style.width = `${pct}%`;
-        }
-
-        function renderWeekCard(weekObj, realIdx) {
-            const activeSubs = getActiveSubjects();
-            const gridCols = 'grid-cols-1 md:grid-cols-2';
-
-            let badgeClass = 'bg-slate-100 text-slate-700';
-            let cardBorder = weekObj.completed ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200/90 bg-white';
-            if (weekObj.tag === 'mid-exam' || weekObj.tag === 'fin-exam') {
-                badgeClass = 'bg-rose-100 text-rose-800 border border-rose-200';
-                if (!weekObj.completed) cardBorder = 'border-rose-200 bg-rose-50/15';
-            } else if (weekObj.tag === 'mid-review' || weekObj.tag === 'fin-review') {
-                badgeClass = 'bg-amber-100 text-amber-800 border border-amber-200';
-                if (!weekObj.completed) cardBorder = 'border-amber-200 bg-amber-50/15';
-            } else if (weekObj.tag === 'quiz') {
-                badgeClass = 'bg-purple-100 text-purple-800 border border-purple-200';
-            }
-
-            const subjectsHtml = activeSubs.map(subKey => {
-                const meta = SUBJECT_META[subKey];
-                const taskList = weekObj.tasks?.[subKey] || [];
-                const tasksHtml = taskList.map((task, tIdx) => `
-                    <li class="flex items-start gap-2 text-xs sm:text-[13px] leading-relaxed py-1 border-b border-slate-100/80 last:border-none">
-                        <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTaskCheck(${realIdx}, '${subKey}', ${tIdx})" class="mt-1 w-4 h-4 rounded accent-emerald-600 cursor-pointer shrink-0">
-                        <span contenteditable="true" onblur="editTaskText(${realIdx}, '${subKey}', ${tIdx}, this.innerText)" title="點擊可直接修改任務文字" class="flex-1 outline-none focus:bg-amber-50 focus:px-1 rounded ${task.done ? 'task-checked' : 'text-slate-700 font-medium'}">${escapeHtml(task.text)}</span>
-                    </li>
-                `).join('');
-
-                return `
-                    <div class="rounded-2xl border ${meta.border} overflow-hidden bg-white">
-                        <div class="px-3 py-1.5 ${meta.headerBg} border-b ${meta.border} flex items-center justify-between">
-                            <span class="text-xs font-black ${meta.badge} px-2 py-0.5 rounded-md"><i class="fa-solid ${meta.icon} mr-1"></i>${meta.name}</span>
-                            <span class="text-[11px] font-bold text-slate-500">${taskList.filter(t => t.done).length}/${taskList.length} 完成</span>
-                        </div>
-                        <ul class="p-2.5">${tasksHtml}</ul>
-                    </div>
-                `;
-            }).join('');
-
-            return `
-                <article class="week-card rounded-3xl border-2 ${cardBorder} p-4 sm:p-5 shadow-xs">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-3 py-1 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-black">第 ${weekObj.week} 週</span>
-                            <span class="px-2.5 py-1 rounded-xl text-xs font-bold ${badgeClass}">${escapeHtml(weekObj.goal)}</span>
-                        </div>
-                        <button type="button" onclick="toggleWeekComplete(${realIdx})" class="px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 no-print ${weekObj.completed ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'}">
-                            <i class="fa-solid ${weekObj.completed ? 'fa-circle-check' : 'fa-check'}"></i>
-                            <span>${weekObj.completed ? '本週已全部完成' : '標記本週完成'}</span>
-                        </button>
-                    </div>
-                    <div class="grid ${gridCols} gap-3">${subjectsHtml}</div>
-                </article>
-            `;
-        }
-
-        function renderSchedule() {
-            updateOverallStats();
-            const container = document.getElementById('schedule-container');
-            if (!container) return;
-
-            const filteredWithIdx = scheduleData
-                .map((w, idx) => ({ w, idx }))
-                .filter(({ w }) => {
-                    if (currentFilter === 'mid') return w.phase === 'mid';
-                    if (currentFilter === 'fin') return w.phase === 'fin';
-                    if (currentFilter === 'uncompleted') return !w.completed;
-                    return true;
-                });
-
-            if (filteredWithIdx.length === 0) {
-                container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-slate-200 text-slate-500 text-sm font-bold">目前篩選條件下沒有符合的週次進度。</div>`;
-                return;
-            }
-
-            if (currentFilter === 'all') {
-                const midItems = filteredWithIdx.filter(({ w }) => w.phase === 'mid');
-                const finItems = filteredWithIdx.filter(({ w }) => w.phase === 'fin');
-                const midDone = midItems.filter(({ w }) => w.completed).length;
-                const finDone = finItems.filter(({ w }) => w.completed).length;
-
-                let html = '';
-                if (midItems.length > 0) {
-                    html += `
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-700 to-blue-800 text-white shadow-xs">
-                                <span class="text-xs sm:text-sm font-black flex items-center gap-2"><i class="fa-solid fa-flag"></i> 第一階段：期中考範圍（第 1 ～ ${appConfig.midExamWeek} 週）</span>
-                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15">已完成 ${midDone} / ${midItems.length} 週</span>
-                            </div>
-                            ${midItems.map(({ w, idx }) => renderWeekCard(w, idx)).join('')}
-                        </div>
-                    `;
-                }
-                if (finItems.length > 0) {
-                    html += `
-                        <div class="space-y-3 pt-2">
-                            <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-700 to-purple-800 text-white shadow-xs">
-                                <span class="text-xs sm:text-sm font-black flex items-center gap-2"><i class="fa-solid fa-flag-checkered"></i> 第二階段：期末考範圍（第 ${appConfig.midExamWeek + 1} ～ ${appConfig.totalWeeks} 週）</span>
-                                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/15">已完成 ${finDone} / ${finItems.length} 週</span>
-                            </div>
-                            ${finItems.map(({ w, idx }) => renderWeekCard(w, idx)).join('')}
-                        </div>
-                    `;
-                }
-                container.innerHTML = html;
-            } else {
-                container.innerHTML = filteredWithIdx.map(({ w, idx }) => renderWeekCard(w, idx)).join('');
-            }
-        }
-
-        function saveData(silent = false) {
-            try {
-                const titleEl = document.getElementById('student-title');
-                if (titleEl) localStorage.setItem(TITLE_KEY, titleEl.innerText.trim());
-                localStorage.setItem(CONFIG_KEY, JSON.stringify(appConfig));
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(scheduleData));
-                if (!silent) showToast('進度與設定已自動儲存！');
-            } catch (e) {
-                console.error('儲存失敗', e);
-            }
-        }
-
-        function exportData() {
-            const titleEl = document.getElementById('student-title');
-            const backup = {
-                version: 'v20',
-                exportedAt: new Date().toISOString(),
-                title: titleEl ? titleEl.innerText.trim() : '學期互動式學習進度表',
-                config: appConfig,
-                schedule: scheduleData
-            };
-            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `學習進度表備份_${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('已匯出 JSON 備份檔案！');
-        }
-
-        function importData(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (parsed.title) {
-                        const titleEl = document.getElementById('student-title');
-                        if (titleEl) titleEl.innerText = parsed.title;
-                    }
-                    if (parsed.config) {
-                        appConfig = { ...JSON.parse(JSON.stringify(defaultConfig)), ...parsed.config };
-                    }
-                    if (Array.isArray(parsed.schedule)) {
-                        scheduleData = parsed.schedule;
-                    }
-                    applyConfigToInputs();
-                    renderInventoryTables();
-                    renderSchedule();
-                    saveData(true);
-                    showToast('已成功匯入備份進度表！');
-                } catch (err) {
-                    showToast('匯入失敗：檔案格式不正確');
-                } finally {
-                    event.target.value = '';
-                }
-            };
-            reader.readAsText(file);
-        }
-
-        function askResetAll() {
-            const modal = document.getElementById('confirm-modal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
-        function closeConfirmModal() {
-            const modal = document.getElementById('confirm-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function confirmResetAll() {
-            closeConfirmModal();
-            localStorage.removeItem(STORAGE_KEY);
-            localStorage.removeItem(CONFIG_KEY);
-            localStorage.removeItem(TITLE_KEY);
-            const titleEl = document.getElementById('student-title');
-            if (titleEl) titleEl.innerText = '學期互動式學習進度表';
-            appConfig = JSON.parse(JSON.stringify(defaultConfig));
-            scheduleData = buildTemplateSchedule(appConfig);
-            applyConfigToInputs();
-            renderInventoryTables();
-            renderSchedule();
-            showToast('已清空並恢復為預設空白狀態！');
-        }
-
-        function applyConfigToInputs() {
-            const subEl = document.getElementById('cfg-subjects');
-            if (subEl) subEl.value = appConfig.subjectCount;
-            const twEl = document.getElementById('cfg-total-weeks');
-            if (twEl) twEl.value = appConfig.totalWeeks;
-            const mqEl = document.getElementById('cfg-mid-quiz');
-            if (mqEl) mqEl.value = appConfig.midQuizWeek;
-            const mwEl = document.getElementById('cfg-mid-week');
-            if (mwEl) mwEl.value = appConfig.midExamWeek;
-            const fqEl = document.getElementById('cfg-fin-quiz');
-            if (fqEl) fqEl.value = appConfig.finQuizWeek;
-            const fwEl = document.getElementById('cfg-fin-week');
-            if (fwEl) fwEl.value = appConfig.finExamWeek;
-        }
-
-        function initApp() {
-            updateApiKeyUiStatus();
-            const savedTitle = localStorage.getItem(TITLE_KEY);
-            const titleEl = document.getElementById('student-title');
-            if (titleEl) {
-                if (savedTitle) titleEl.innerText = savedTitle;
-                titleEl.addEventListener('blur', () => saveData(true));
-            }
-
-            const savedCfg = localStorage.getItem(CONFIG_KEY);
-            if (savedCfg) {
-                try {
-                    const parsedCfg = JSON.parse(savedCfg);
-                    appConfig = { ...JSON.parse(JSON.stringify(defaultConfig)), ...parsedCfg };
-                    if (!appConfig.tracks) {
-                        appConfig.tracks = JSON.parse(JSON.stringify(defaultConfig.tracks));
-                    }
-                    if (!appConfig.tracks.selfStudy) {
-                        appConfig.tracks.selfStudy = { mid: { ch: [], ma: [], sc: [], so: [] }, fin: { ch: [], ma: [], sc: [], so: [] } };
-                    }
-                    if (!appConfig.selfStudySubjects) {
-                        appConfig.selfStudySubjects = { ch: false, ma: false, sc: false, so: false };
-                    }
-                } catch (e) {
-                    appConfig = JSON.parse(JSON.stringify(defaultConfig));
-                }
-            }
-
-            const savedSchedule = localStorage.getItem(STORAGE_KEY);
-            if (savedSchedule) {
-                try {
-                    scheduleData = JSON.parse(savedSchedule);
-                } catch (e) {
-                    scheduleData = buildTemplateSchedule(appConfig);
-                }
-            } else {
-                scheduleData = buildTemplateSchedule(appConfig);
-            }
-
-            applyConfigToInputs();
-            renderInventoryTables();
-            renderSchedule();
-        }
-
-        window.addEventListener('DOMContentLoaded', initApp);
-    </script>
-
-</body></html>
+      }
+      if (!appState || !appState.config) {
+        appState = getDefaultState();
+      }
+      if (!appState.weeks || appState.weeks.length === 0) {
+        buildSchedule();
+      }
+      renderSchedule();
+    })();
+  </script>
+</body>
+</html>
