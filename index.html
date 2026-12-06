@@ -526,17 +526,23 @@
         const finLessons = activeLessons.filter(l => l.num > cutoff);
         const lessonWeekMap = {};
 
-        midLessons.forEach((lesson, idx) => {
-          const span = midTeachEndIdx + 1;
-          const wIdx = Math.min(midTeachEndIdx, Math.floor((idx * span) / Math.max(1, midLessons.length)));
-          lessonWeekMap[lesson.num] = wIdx;
-        });
+        // 連續不跳週分配課次：若週數 >= 課數，則從起始週起每週連續推進 1 課（多餘週數集中留作考前總複習緩衝，絕不在中間產生空白週）；
+        // 若週數 < 課數，則均勻分配（部分週次 2 課）。
+        function mapLessonsContiguously(lessonsList, startIdx, endIdx) {
+          const count = lessonsList.length;
+          if (count === 0) return;
+          const span = Math.max(1, endIdx - startIdx + 1);
+          lessonsList.forEach((lesson, idx) => {
+            if (span >= count) {
+              lessonWeekMap[lesson.num] = startIdx + idx;
+            } else {
+              lessonWeekMap[lesson.num] = Math.min(endIdx, startIdx + Math.floor((idx * span) / count));
+            }
+          });
+        }
 
-        finLessons.forEach((lesson, idx) => {
-          const span = Math.max(1, finTeachEndIdx - finTeachStartIdx + 1);
-          const wIdx = Math.min(finTeachEndIdx, finTeachStartIdx + Math.floor((idx * span) / Math.max(1, finLessons.length)));
-          lessonWeekMap[lesson.num] = wIdx;
-        });
+        mapLessonsContiguously(midLessons, 0, midTeachEndIdx);
+        mapLessonsContiguously(finLessons, finTeachStartIdx, finTeachEndIdx);
 
         function getReadyWeekIdx(startL, endL, isMid) {
           const targetEnd = Number(endL || startL || 1);
