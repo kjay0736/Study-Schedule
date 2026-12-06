@@ -860,9 +860,12 @@
         ` : ''}
 
         <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <h4 class="text-sm font-black text-slate-800">步驟 2-3｜評量練習（平日排程，教完對應課次後安排）</h4>
-            <button type="button" onclick="addWorkbookRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">＋ 新增評量</button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="unskipAllItems('${currentTab}', 'workbooks')" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">👁️ 全部納入</button>
+              <button type="button" onclick="addWorkbookRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">＋ 新增評量</button>
+            </div>
           </div>
           <div class="space-y-1.5">
             ${subj.workbooks.map((wb, idx) => `
@@ -885,7 +888,10 @@
               <h4 class="text-sm font-black text-amber-950">步驟 3｜考卷與模擬卷（自動排入週六、週日，總複習卷從考前倒推）</h4>
               <p class="text-[11px] text-amber-800">請確認「範圍課次（起～迄）」：例如第 7～12 課卷會嚴格鎖定在<strong>第 12 課教完後</strong>，再從期末考前一週往回倒推。</p>
             </div>
-            <button type="button" onclick="addPaperRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">＋ 新增考卷</button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="unskipAllItems('${currentTab}', 'papers')" class="px-2.5 py-1 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-bold">👁️ 全部納入</button>
+              <button type="button" onclick="addPaperRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">＋ 新增考卷</button>
+            </div>
           </div>
           <div class="space-y-1.5">
             ${subj.papers.map((p, idx) => `
@@ -1072,6 +1078,14 @@
       renderConfigEditor();
     }
 
+    function unskipAllItems(subjKey, listName) {
+      appState.subjects[subjKey][listName].forEach(item => {
+        item.skip = false;
+      });
+      saveState();
+      renderConfigEditor();
+    }
+
     function removeItemRow(subjKey, listName, idx) {
       appState.subjects[subjKey][listName].splice(idx, 1);
       saveState();
@@ -1122,11 +1136,12 @@
         const cutoff = appState.subjects[currentTab].midtermCutoffLesson;
 
         const prompt = `你是台灣國小教材目錄辨識助理。請辨識這張「${subjMeta.name}」教材（課本、自修、評量或測驗卷）目錄照片，回傳純 JSON（不要 markdown 標記）。
-期中考截止課次為第 ${cutoff} 課。
-規則：
-1. 若是「課本或自修目次」，請列出 lessons（每課課號 num 與課名 title）。純附錄如統整活動、學習加油站、查字典請設 skip: true。
-2. 若是「評量目錄」，請列出 workbooks（title、起訖課次 startLesson、endLesson、估算練習頁數 pages）。若該回跨越第 ${cutoff} 課（期中跨期末），請設 skip: true；若完全在期中範圍內（如第1~3課總複習），skip 必須為 false。
-3. 若是「測驗卷/考卷目錄」，請列出 papers（title、startLesson、endLesson、isReview: 若為階段複習或總複習卷則為 true）。跨越期中期末分界者設 skip: true。
+期中考截止課次為第 ${cutoff} 課，第 ${cutoff + 1} 課起為期末考範圍。
+重要規則（請務必遵守）：
+1. 這是一整學期的目錄，請完整列出「期中（1～${cutoff}課）」與「期末（${cutoff + 1}課以後）」的所有課次、評量與考卷！絕對不可以把第 ${cutoff + 1} 課以後的期末內容設為 skip: true！
+2. 若是「課本或自修目次」，請列出 lessons（每課課號 num 與課名 title）。僅純附錄如統整活動、學習加油站、查字典設 skip: true。
+3. 若是「評量目錄」，請列出 workbooks（title、起訖課次 startLesson、endLesson、估算練習頁數 pages），期中與期末的所有回次皆設 skip: false。
+4. 若是「測驗卷/考卷目錄」，請列出 papers（title、startLesson、endLesson、isReview: 若為階段複習、總複習或模擬卷則為 true）。所有期中卷（1～${cutoff}課）與所有期末卷（${cutoff + 1}課以後）皆必須設為 skip: false！只有單張考卷同時橫跨期中與期末（即 startLesson <= ${cutoff} 且 endLesson > ${cutoff}）才設為 skip: true。
 
 JSON 格式：
 {
