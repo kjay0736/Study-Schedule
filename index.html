@@ -513,7 +513,13 @@
       const midTeachEndIdx = Math.max(0, midtermWeekIdx - 1);
       const finTeachStartIdx = Math.min(totalWeeks - 1, midtermWeekIdx + 1);
       const finTeachEndIdx = Math.max(finTeachStartIdx, finalWeekIdx - 1);
-      const weekendMaxPerSubj = Number(cfg.weekendMaxPapers || 2);
+
+      // 追蹤全科跨科在每一週的「週六 / 週日」已排考卷數，確保週六與週日均衡分配
+      const globalSatCount = new Array(totalWeeks).fill(0);
+      const globalSunCount = new Array(totalWeeks).fill(0);
+      const allMidPapersPool = [];
+      const allFinPapersPool = [];
+      const subjLessonReadyMap = {};
 
       Object.keys(SUBJECT_META).forEach(subjKey => {
         const subj = appState.subjects[subjKey];
@@ -526,23 +532,25 @@
         const finLessons = activeLessons.filter(l => l.num > cutoff);
         const lessonWeekMap = {};
 
-        // 連續不跳週分配課次：若週數 >= 課數，則從起始週起每週連續推進 1 課（多餘週數集中留作考前總複習緩衝，絕不在中間產生空白週）；
-        // 若週數 < 課數，則均勻分配（部分週次 2 課）。
-        function mapLessonsContiguously(lessonsList, startIdx, endIdx) {
+        // 連續不跳週推進分配課次：從起始週一週一課連續排下去（絕不中間留空週），多餘週數留到考前當總複習週
+        function mapLessonsContinuously(lessonsList, startIdx, endIdx) {
           const count = lessonsList.length;
           if (count === 0) return;
           const span = Math.max(1, endIdx - startIdx + 1);
-          lessonsList.forEach((lesson, idx) => {
-            if (span >= count) {
-              lessonWeekMap[lesson.num] = startIdx + idx;
-            } else {
+          if (span >= count) {
+            lessonsList.forEach((lesson, idx) => {
+              lessonWeekMap[lesson.num] = Math.min(endIdx, startIdx + idx);
+            });
+          } else {
+            lessonsList.forEach((lesson, idx) => {
               lessonWeekMap[lesson.num] = Math.min(endIdx, startIdx + Math.floor((idx * span) / count));
-            }
-          });
+            });
+          }
         }
 
-        mapLessonsContiguously(midLessons, 0, midTeachEndIdx);
-        mapLessonsContiguously(finLessons, finTeachStartIdx, finTeachEndIdx);
+        mapLessonsContinuously(midLessons, 0, midTeachEndIdx);
+        mapLessonsContinuously(finLessons, finTeachStartIdx, finTeachEndIdx);
+        subjLessonReadyMap[subjKey] = { lessonWeekMap, finTeachStartIdx };
 
         function getReadyWeekIdx(startL, endL, isMid) {
           const targetEnd = Number(endL || startL || 1);
@@ -582,66 +590,63 @@
           });
         });
 
-        // 4. 全考卷統一倒推排程：
-        // 所有考卷（含單課隨堂卷、階段複習卷、總複習卷）皆從期中/期末考前一週「往回倒推」，
-        // 依範圍結束課次（eL）由後往前排入週六、週日，且嚴格鎖定在該卷範圍教完（readyIdx）之後！
-        const activePapers = (subj.papers || []).filter(p => !p.skip).map((p, origIdx) => {
+        // 收集該科所有考卷，標記最可開始寫的最早週次（readyIdx）
+        (subj.papers || []).filter(p => !p.skip).forEach((p, origIdx) => {
           const sL = Number(p.startLesson || 1);
           const eL = Number(p.endLesson || sL);
           const isMid = eL <= cutoff;
           const isReview = p.isReview || eL > sL || /總複習|階段|模擬|考查/.test(p.title);
-          return { ...p, sL, eL, isMid, isReview, origIdx };
+          const readyIdx = getReadyWeekIdx(sL, eL, isMid);
+          const item = { ...p, subjKey, sL, eL, isMid, isReview, origIdx, readyIdx };
+          if (isMid) allMidPapersPool.push(item);
+          else allFinPapersPool.push(item);
         });
+      });
 
-        const subjWeekPaperCount = new Array(totalWeeks).fill(0);
-
-        const sortReversePapers = (a, b) => {
+      // 跨科統一將考卷「從考前一週往回倒推」並「均勻鋪平到週六、週日」
+      function schedulePapersAcrossWeekend(pool, earliestFloorIdx, latestCeilIdx) {
+        // 依照範圍結束課次由大到小排序（越接近總複習越優先排在考前最近週次）
+        pool.sort((a, b) => {
           if (b.eL !== a.eL) return b.eL - a.eL;
           if (a.isReview !== b.isReview) return a.isReview ? -1 : 1;
           return b.origIdx - a.origIdx;
-        };
+        });
 
-        const midAllPapers = activePapers.filter(p => p.isMid).sort(sortReversePapers);
-        const finAllPapers = activePapers.filter(p => !p.isMid).sort(sortReversePapers);
+        pool.forEach(p => {
+          const floor = Math.max(earliestFloorIdx, p.readyIdx);
+          let bestWeek = -1;
+          let minTotalWeekendLoad = Infinity;
 
-        function placeAllPapersReverse(list, earliestFloorIdx, latestCeilIdx) {
-          list.forEach(p => {
-            const readyIdx = Math.max(earliestFloorIdx, getReadyWeekIdx(p.sL, p.eL, p.isMid));
-            let placedIdx = -1;
-
-            for (let w = latestCeilIdx; w >= readyIdx; w--) {
-              if (subjWeekPaperCount[w] < weekendMaxPerSubj) {
-                placedIdx = w;
-                break;
-              }
+          // 從考前一週（latestCeilIdx）往回倒推至該卷教完週（floor），找全科週末總張數最少的週次
+          for (let w = latestCeilIdx; w >= floor; w--) {
+            const load = globalSatCount[w] + globalSunCount[w];
+            if (load < minTotalWeekendLoad) {
+              minTotalWeekendLoad = load;
+              bestWeek = w;
             }
-            if (placedIdx === -1) {
-              for (let w = readyIdx; w <= latestCeilIdx; w++) {
-                if (subjWeekPaperCount[w] < weekendMaxPerSubj) {
-                  placedIdx = w;
-                  break;
-                }
-              }
-            }
-            if (placedIdx === -1) {
-              placedIdx = Math.max(readyIdx, latestCeilIdx);
-            }
+          }
 
-            const slotDay = subjWeekPaperCount[placedIdx] % 2 === 0 ? 'sun' : 'sat';
-            subjWeekPaperCount[placedIdx]++;
-            weeks[placedIdx].weekendPapers.push({
-              id: `${subjKey}_${p.id}`,
-              subject: subjKey,
-              slotDay,
-              isReview: p.isReview,
-              text: `${p.isReview ? '【總複習卷】' : '【考卷】'}${p.title}`
-            });
+          if (bestWeek === -1) {
+            bestWeek = Math.max(floor, latestCeilIdx);
+          }
+
+          // 週六與週日平衡分配：哪一天張數較少就排哪一天（張數相同時優先排週六，讓週六、週日都有進度）
+          const slotDay = globalSatCount[bestWeek] <= globalSunCount[bestWeek] ? 'sat' : 'sun';
+          if (slotDay === 'sat') globalSatCount[bestWeek]++;
+          else globalSunCount[bestWeek]++;
+
+          weeks[bestWeek].weekendPapers.push({
+            id: `${p.subjKey}_${p.id}`,
+            subject: p.subjKey,
+            slotDay,
+            isReview: p.isReview,
+            text: `${p.isReview ? '【總複習卷】' : '【考卷】'}${p.title}`
           });
-        }
+        });
+      }
 
-        placeAllPapersReverse(midAllPapers, 0, midTeachEndIdx);
-        placeAllPapersReverse(finAllPapers, finTeachStartIdx, finTeachEndIdx);
-      });
+      schedulePapersAcrossWeekend(allMidPapersPool, 0, midTeachEndIdx);
+      schedulePapersAcrossWeekend(allFinPapersPool, finTeachStartIdx, finTeachEndIdx);
 
       const subjOrder = { chinese: 1, math: 2, science: 3, social: 4 };
       weeks.forEach(w => {
@@ -836,6 +841,10 @@
                 <button type="button" onclick="toggleSkipItem('${currentTab}', 'lessons', ${idx})" class="px-1.5 py-1 rounded-lg text-[11px] font-bold ${l.skip ? 'bg-slate-300 text-slate-700' : 'bg-blue-100 text-blue-700'}">
                   ${l.skip ? '跳過' : (l.num <= subj.midtermCutoffLesson ? '期中' : '期末')}
                 </button>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" title="上移" ${idx === 0 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'lessons', ${idx}, -1)" class="px-1.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑</button>
+                  <button type="button" title="下移" ${idx === subj.lessons.length - 1 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'lessons', ${idx}, 1)" class="px-1.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓</button>
+                </div>
                 <button type="button" onclick="removeItemRow('${currentTab}', 'lessons', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
               </div>
             `).join('')}
@@ -858,6 +867,10 @@
                   <span class="text-xs text-slate-500">對應第</span>
                   <input type="number" min="1" value="${ss.endLesson || ss.startLesson || 1}" onchange="updateItemField('${currentTab}', 'selfStudies', ${idx}, 'endLesson', Number(this.value))" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 text-center" />
                   <span class="text-xs text-slate-500">課後</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" title="上移" ${idx === 0 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'selfStudies', ${idx}, -1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑</button>
+                    <button type="button" title="下移" ${idx === subj.selfStudies.length - 1 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'selfStudies', ${idx}, 1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓</button>
+                  </div>
                   <button type="button" onclick="removeItemRow('${currentTab}', 'selfStudies', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
                 </div>
               `).join('')}
@@ -882,6 +895,10 @@
                 <span class="text-xs text-slate-500">課後｜頁數</span>
                 <input type="number" min="1" value="${wb.pages || 4}" onchange="updateItemField('${currentTab}', 'workbooks', ${idx}, 'pages', Number(this.value))" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white text-center" />
                 <button type="button" onclick="toggleSkipItem('${currentTab}', 'workbooks', ${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold ${wb.skip ? 'bg-slate-300 text-slate-700' : 'bg-white border border-slate-300 text-slate-600'}">${wb.skip ? '已跳過' : '納入'}</button>
+                <div class="flex items-center gap-1">
+                  <button type="button" title="上移" ${idx === 0 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'workbooks', ${idx}, -1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑</button>
+                  <button type="button" title="下移" ${idx === subj.workbooks.length - 1 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'workbooks', ${idx}, 1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓</button>
+                </div>
                 <button type="button" onclick="removeItemRow('${currentTab}', 'workbooks', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
               </div>
             `).join('')}
@@ -913,6 +930,10 @@
                   <span>考前倒推卷</span>
                 </label>
                 <button type="button" onclick="toggleSkipItem('${currentTab}', 'papers', ${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold ${p.skip ? 'bg-slate-300 text-slate-700' : 'bg-slate-100 text-slate-600'}">${p.skip ? '已跳過' : '納入'}</button>
+                <div class="flex items-center gap-1">
+                  <button type="button" title="上移" ${idx === 0 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'papers', ${idx}, -1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑</button>
+                  <button type="button" title="下移" ${idx === subj.papers.length - 1 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'papers', ${idx}, 1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓</button>
+                </div>
                 <button type="button" onclick="removeItemRow('${currentTab}', 'papers', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
               </div>
             `).join('')}
@@ -1098,11 +1119,15 @@
       renderConfigEditor();
     }
 
-    function generateScheduleAndClose() {
-      updateDateConfig();
-      buildSchedule();
-      renderSchedule();
-      document.getElementById('configPanel').classList.add('hidden');
+    function moveItemRow(subjKey, listName, idx, direction) {
+      const list = appState.subjects[subjKey][listName];
+      const targetIdx = idx + direction;
+      if (!list || targetIdx < 0 || targetIdx >= list.length) return;
+      const temp = list[idx];
+      list[idx] = list[targetIdx];
+      list[targetIdx] = temp;
+      saveState();
+      renderConfigEditor();
     }
 
     function scrollToCurrentWeek() {
