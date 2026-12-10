@@ -666,13 +666,22 @@
       </div>
 
       <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
-        <!-- 下次考試日期 -->
-        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- 期中、期末考試日期 -->
+        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 space-y-2.5">
           <div>
-            <label class="block text-xs font-black text-rose-900">🔥 下次段考日期（自動顯示剩餘幾週可準備）</label>
-            <p class="text-[11px] text-rose-700">例如設定期中考或期末考第一天</p>
+            <span class="block text-xs font-black text-rose-900">🔥 期中／期末段考日期（開學一次填好，系統自動依序倒數剩餘週數）</span>
+            <p class="text-[11px] text-rose-700">期中考結束後會自動切換顯示期末考倒數</p>
           </div>
-          <input type="date" id="cfgExamDate" class="px-3 py-1.5 rounded-lg border border-rose-300 bg-white text-sm font-bold">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="flex items-center justify-between gap-2 bg-white/80 px-3 py-2 rounded-lg border border-rose-200">
+              <label for="cfgMidtermDate" class="text-xs font-black text-indigo-900 shrink-0">📘 期中考日期</label>
+              <input type="date" id="cfgMidtermDate" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs sm:text-sm font-bold">
+            </div>
+            <div class="flex items-center justify-between gap-2 bg-white/80 px-3 py-2 rounded-lg border border-rose-200">
+              <label for="cfgFinalDate" class="text-xs font-black text-purple-900 shrink-0">📙 期末考日期</label>
+              <input type="date" id="cfgFinalDate" class="px-2 py-1 rounded border border-slate-300 bg-white text-xs sm:text-sm font-bold">
+            </div>
+          </div>
         </div>
 
         <!-- 各科課數與考卷張數 -->
@@ -790,7 +799,8 @@
 
     function getDefaultState() {
       const defaultState = {
-        examDate: '',
+        midtermDate: '',
+        finalDate: '',
         configs: {
           chinese: {
             enabled: false,
@@ -1041,22 +1051,43 @@
       document.getElementById('overallProgressBar').style.width = `${pct}%`;
 
       const badge = document.getElementById('examCountdownBadge');
-      if (state.examDate) {
-        const [y, m, d] = state.examDate.split('-').map(Number);
-        const target = new Date(y, m - 1, d);
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const diffDays = Math.round((target - today) / 86400000);
+      const midDateStr = state.midtermDate || state.examDate || '';
+      const finDateStr = state.finalDate || '';
+
+      const parseLocal = (str) => {
+        if (!str) return null;
+        const [y, m, d] = str.split('-').map(Number);
+        return { date: new Date(y, m - 1, d), m, d };
+      };
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const mid = parseLocal(midDateStr);
+      const fin = parseLocal(finDateStr);
+
+      if (mid && Math.round((mid.date - today) / 86400000) >= 0) {
+        const diffDays = Math.round((mid.date - today) / 86400000);
         if (diffDays > 0) {
           const weeksLeft = (diffDays / 7).toFixed(1);
-          badge.textContent = `🔥 距離段考（${m}/${d}）還有 ${diffDays} 天（約 ${weeksLeft} 週）`;
-        } else if (diffDays === 0) {
-          badge.textContent = `🔥 今天就是段考日（${m}/${d}），加油！`;
+          badge.textContent = `🔥 距離期中考（${mid.m}/${mid.d}）還有 ${diffDays} 天（約 ${weeksLeft} 週）` + (fin ? ` ｜ 期末考 ${fin.m}/${fin.d}` : '');
         } else {
-          badge.textContent = `📅 段考日（${m}/${d}）已結束，可至設定更新下次段考日`;
+          badge.textContent = `🔥 今天就是期中考日（${mid.m}/${mid.d}），加油！` + (fin ? ` ｜ 期末考 ${fin.m}/${fin.d}` : '');
         }
+      } else if (fin) {
+        const diffDays = Math.round((fin.date - today) / 86400000);
+        if (diffDays > 0) {
+          const weeksLeft = (diffDays / 7).toFixed(1);
+          badge.textContent = `🔥 距離期末考（${fin.m}/${fin.d}）還有 ${diffDays} 天（約 ${weeksLeft} 週）`;
+        } else if (diffDays === 0) {
+          badge.textContent = `🔥 今天就是期末考日（${fin.m}/${fin.d}），加油！`;
+        } else {
+          badge.textContent = `📅 本學期段考（期中 ${mid ? `${mid.m}/${mid.d}` : '-'}、期末 ${fin.m}/${fin.d}）皆已結束`;
+        }
+      } else if (mid) {
+        badge.textContent = `📅 期中考（${mid.m}/${mid.d}）已結束，可設定期末考日期`;
       } else {
-        badge.textContent = '🔥 尚未設定下次段考日期';
+        badge.textContent = '🔥 尚未設定期中／期末段考日期';
       }
     }
 
@@ -1530,7 +1561,8 @@
     }
 
     function renderSetupModal() {
-      document.getElementById('cfgExamDate').value = state.examDate || '';
+      document.getElementById('cfgMidtermDate').value = state.midtermDate || state.examDate || '';
+      document.getElementById('cfgFinalDate').value = state.finalDate || '';
       const cardsEl = document.getElementById('subjectSetupCards');
       cardsEl.innerHTML = Object.keys(SUBJECTS).map(k => {
         const meta = SUBJECTS[k];
@@ -1787,7 +1819,9 @@
 
     function applySetupAndRebuildCatalog() {
       syncTempSetupInputs();
-      state.examDate = document.getElementById('cfgExamDate').value;
+      state.midtermDate = document.getElementById('cfgMidtermDate').value;
+      state.finalDate = document.getElementById('cfgFinalDate').value;
+      delete state.examDate;
       const oldStateMap = {};
       state.items.forEach(x => {
         oldStateMap[x.id] = { done: x.done, completedUpToPage: x.completedUpToPage };
