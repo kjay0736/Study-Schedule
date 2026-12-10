@@ -1,59 +1,47 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>學期互動式學習進度表</title>
+<html lang="zh-TW"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>彈性學習進度板</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #f8fafc;
     }
-    .task-done {
-      text-decoration: line-through;
-      color: #94a3b8;
-    }
     @media print {
       .no-print { display: none !important; }
       body { background-color: #ffffff; }
-      .week-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #cbd5e1 !important; box-shadow: none !important; }
     }
   </style>
-</head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-4{height:1rem}.max-h-\[75vh\]{max-height:75vh}.min-h-\[72px\]{min-height:72px}.w-full{width:100%}.w-4{width:1rem}.min-w-\[180px\]{min-width:180px}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.cursor-text{cursor:text}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/80{background-color:rgb(238 242 255 / 0.8)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-50\/70{background-color:rgb(255 241 242 / 0.7)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-50\/50{background-color:rgb(255 251 235 / 0.5)}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2\.5{padding:0.625rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-16{padding-bottom:4rem}.pt-2{padding-top:0.5rem}.pt-6{padding-top:1.5rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-950{--tw-text-opacity:1;color:rgb(30 27 75 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-700\/70{color:rgb(180 83 9 / 0.7)}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.opacity-80{opacity:0.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:border-indigo-300:hover{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-600:hover{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-600:hover{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:text-indigo-600:hover{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:bg-indigo-50:focus{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.focus\:px-2:focus{padding-left:0.5rem;padding-right:0.5rem}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:w-64{width:16rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
 <body class="text-slate-800 pb-16">
 
   <!-- 頂部導覽列 -->
-  <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-indigo-950 text-white sticky top-0 z-30 shadow-md no-print">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-amber-300 text-xl shrink-0">
-          <i class="fa-solid fa-calendar-check"></i>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 id="pageTitle" contenteditable="true" title="點擊可直接修改標題名稱" class="text-base sm:text-xl font-black tracking-tight truncate outline-none focus:bg-white/10 focus:px-2 rounded cursor-text">學期互動式學習進度表</h1>
-            <span class="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-blue-200 font-medium">點擊標題可編輯</span>
-          </div>
-          <p id="pageSubtitle" class="text-xs text-blue-200/80 truncate">依真實日期排程・平日自修評量・考前週末（六/日）倒推寫卷</p>
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">📝</span>
+        <div>
+          <h1 id="boardTitle" contenteditable="true" title="點擊可直接修改標題名稱" class="text-lg sm:text-xl font-black text-slate-900 tracking-tight cursor-text hover:text-indigo-600 focus:bg-indigo-50 focus:px-2 rounded outline-none transition">彈性學習進度板</h1>
+          <p class="text-xs text-slate-500">依本週作業量隨時點選派工・紀錄寫到第幾頁・未寫完頁碼自動順延</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="toggleConfigPanel()" id="btnToggleConfig" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black shadow-sm transition flex items-center gap-1.5">
-          <i class="fa-solid fa-sliders"></i><span>進度與教材設定</span>
+        <button type="button" onclick="toggleSetupModal()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+          ⚙️ 教材課數設定
         </button>
-        <button type="button" onclick="exportBackup()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition">
+        <button type="button" onclick="exportBackup()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
           💾 匯出備份
         </button>
-        <label class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+        <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer">
           📂 匯入
-          <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+          <input type="file" accept=".json" class="hidden" onchange="importBackup(event)">
         </label>
-        <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold transition">
-          🖨️ 列印
+        <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+          🖨️ 列印本週
         </button>
       </div>
     </div>
@@ -61,1244 +49,1792 @@
 
   <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
 
-    <!-- 進度與教材設定面板（預設隱藏） -->
-    <section id="configPanel" class="hidden bg-white rounded-3xl border border-indigo-200 shadow-lg p-5 sm:p-6 space-y-6 no-print">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-        <div>
-          <h2 class="text-lg font-black text-indigo-950">⚙️ 進度與教材設定（三步驟完成排程）</h2>
-          <p class="text-xs text-slate-500 mt-0.5">設定開學與考試日期後，系統會自動計算真實週次，並將大範圍考卷從考前週往回倒推排入週六、週日。</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="clearAllForNewSemester()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
-            🗑️ 清空重置（新學期）
-          </button>
-          <button type="button" onclick="resetToDefaultSample()" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold">
-            🔄 載入範例資料
-          </button>
-          <button type="button" onclick="toggleConfigPanel()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold">
-            ✕ 收合設定
-          </button>
-        </div>
+    <!-- 考試倒數與學期總完成度 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <span id="examCountdownBadge" class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black">🔥 距離段考（1/12）還有 33 天（約 4.7 週）</span>
+        <span id="overallStatsText" class="text-xs sm:text-sm font-bold text-slate-600">全學期教材總進度：0 / 56 項已完成（0%）</span>
       </div>
-
-      <!-- Gemini AI 金鑰本機設定區 -->
-      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="text-sm font-bold text-slate-800">🔑 Gemini AI 目錄拍照辨識金鑰（選用，僅存於本機瀏覽器）</span>
-            <span id="apiKeyStatusBadge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold">尚未設定</span>
-          </div>
-          <p class="text-xs text-slate-500">
-            支援拍照自動辨識課本／評量／考卷目錄。金鑰僅儲存在您的裝置本機，不會上傳至 GitHub。
-            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-indigo-600 underline font-medium">前往 Google AI Studio 免費取得金鑰 ↗</a>
-          </p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <input type="password" id="geminiApiKeyInput" placeholder="貼上 AIzaSy... 金鑰" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs w-48 focus:outline-none focus:border-indigo-500" />
-          <button type="button" onclick="saveApiKey()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">儲存</button>
-          <button type="button" onclick="clearApiKey()" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-600 text-xs font-bold">清除</button>
-        </div>
+      <div class="w-full sm:w-64 bg-slate-100 rounded-full h-2.5 overflow-hidden">
+        <div id="overallProgressBar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
       </div>
+    </section>
 
-      <!-- 步驟 1：重要日期與考試範圍設定 -->
-      <div class="space-y-4">
-        <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-black flex items-center justify-center">1</span>
-          <h3 class="font-black text-slate-800 text-base">學期重要日期與考前週末寫卷規則</h3>
+    <!-- 雙欄主作業區：左＝本週彈性任務板 / 右＝全學期教材點選庫 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 左欄（5欄）：本週彈性派工板 -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border-2 border-indigo-200 shadow-sm overflow-hidden">
+        <div class="bg-indigo-50/80 px-4 py-3.5 border-b border-indigo-100 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-black text-indigo-950">📌 本週陪讀派工單</h2>
+            <p class="text-[11px] text-indigo-700">勾選「全部寫完」或輸入「本週寫到 P__」，結算時自動保留剩餘頁數</p>
+          </div>
+          <button type="button" onclick="settleCurrentWeek()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition shrink-0 no-print">
+            🔄 結算進入下週
+          </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-indigo-50/60 p-4 rounded-2xl border border-indigo-100">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">🏫 開學日（第 1 週起始）</label>
-            <input type="date" id="cfgStartDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="updateDateConfig()" />
+        <div class="p-4 space-y-5">
+          <!-- 平日練習區 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black text-slate-500 uppercase tracking-wider">📚 平日練習（週一～週五）</h3>
+              <span id="weekdayCountBadge" class="text-[11px] font-bold text-slate-400">0/0 完成</span>
+            </div>
+            <div id="weeklyWeekdayList" class="space-y-2 min-h-[72px]"><div class="text-xs text-slate-400 bg-slate-50 border border-dashed border-slate-200 rounded-xl p-4 text-center">尚未排入平日練習，請從右側點選「＋平日」加入</div></div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">🔥 期中考週（該週任一日）</label>
-            <input type="date" id="cfgMidtermDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="updateDateConfig()" />
+
+          <hr class="border-slate-100">
+
+          <!-- 週末考卷區 -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-black text-amber-800 uppercase tracking-wider">📝 週末實戰考卷（週六／週日）</h3>
+              <span id="weekendCountBadge" class="text-[11px] font-bold text-amber-700">0/0 完成</span>
+            </div>
+            <div id="weeklyWeekendList" class="space-y-2 min-h-[72px]"><div class="text-xs text-amber-700/70 bg-amber-50/50 border border-dashed border-amber-200 rounded-xl p-4 text-center">尚未排入週末考卷，請從右側點選「＋週末」加入</div></div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">🔥 期末考週（該週任一日）</label>
-            <input type="date" id="cfgFinalDate" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="updateDateConfig()" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">📌 平時考日期（點選日曆可複選）</label>
-            <input type="date" id="cfgQuizDatePicker" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium" onchange="addQuizDateFromPicker(this)" />
-            <div id="quizDatesTagList" class="flex flex-wrap gap-1.5 mt-2"></div>
+
+          <!-- 手動臨時加派小工具 -->
+          <div class="pt-2 border-t border-slate-100 flex items-center gap-2 no-print">
+            <input type="text" id="quickCustomTaskInput" placeholder="臨時補充（如：訂正國語第3課錯題）" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" onkeydown="if(event.key==='Enter') addQuickCustomTask('weekday')">
+            <button type="button" onclick="addQuickCustomTask('weekday')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">＋平日</button>
+            <button type="button" onclick="addQuickCustomTask('weekend')" class="px-2.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold shrink-0">＋週末</button>
           </div>
         </div>
+      </section>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-amber-50/70 px-4 py-3 rounded-2xl border border-amber-200 text-xs text-amber-900">
+      <!-- 右欄（7欄）：教材總進度庫 -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden no-print">
+        <div class="px-4 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5" id="subjectTabs">
+          <button type="button" onclick="switchTab('chinese')" class="px-3 py-1.5 rounded-xl text-xs font-black transition border bg-indigo-600 text-white border-indigo-600 shadow-xs">
+            國語 <span class="opacity-80 font-bold">(0/30)</span>
+          </button>
+        
+          <button type="button" onclick="switchTab('math')" class="px-3 py-1.5 rounded-xl text-xs font-black transition border bg-white text-slate-700 border-slate-200 hover:bg-slate-100">
+            數學 <span class="opacity-80 font-bold">(0/26)</span>
+          </button>
+        </div>
+
           <div class="flex items-center gap-2">
-            <span class="text-base">💡</span>
-            <span><strong>全考卷倒推記憶排程：</strong>所有考卷（含隨堂卷與總複習卷）皆鎖定在該卷範圍教完後，統一從<strong>期中／期末考前一週往回倒推</strong>，排入每週<strong>六、日各寫 1 張</strong>（每科週末上限）。</span>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <label class="font-bold">每週末每科最多安排：</label>
-            <select id="cfgWeekendMaxPapers" class="px-2.5 py-1 rounded-xl border border-amber-300 bg-white font-bold" onchange="updateDateConfig()">
-              <option value="2" selected>週六 1 張＋週日 1 張（共 2 張）</option>
-              <option value="1">週末合計 1 張</option>
+            <select id="termFilter" onchange="renderCatalog()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold">
+              <option value="all">全學期範圍</option>
+              <option value="midterm">期中考範圍</option>
+              <option value="final">期末考範圍</option>
             </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- 科目切換頁籤 -->
-      <div class="space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
-          <div class="flex flex-wrap gap-2" id="subjectTabs"></div>
-          <div class="flex items-center gap-2">
-            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-sm">
-              <span>📷 拍照／上傳目錄自動辨識</span>
-              <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+            <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer select-none">
+              <input type="checkbox" id="hideDoneToggle" onchange="renderCatalog()" class="rounded text-indigo-600">
+              <span>隱藏已完成</span>
             </label>
           </div>
         </div>
 
-        <div id="aiLoadingBanner" class="hidden bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-3 rounded-2xl text-xs font-bold flex items-center gap-2">
-          <span class="animate-spin">⏳</span>
-          <span id="aiLoadingText">正在使用 Gemini AI 辨識目錄內容並計算課次與頁數...</span>
-        </div>
+        <div class="p-4 space-y-5 max-h-[75vh] overflow-y-auto" id="catalogContainer">
+        <div class="space-y-2">
+          <h3 class="text-xs font-black text-slate-500 uppercase tracking-wider">📖 評量練習清單</h3>
+          <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_1')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第1課 評量練習</span>
+          </label>
 
-        <!-- 步驟 2 & 3 當前科目詳細設定 -->
-        <div id="subjectEditorContainer" class="space-y-5"></div>
-      </div>
-
-      <!-- 底部生成按鈕 -->
-      <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-xs text-slate-500">調整完課次、頁數或考卷後，點擊右側按鈕重新計算整學期每週進度表。</p>
-        <button type="button" onclick="generateScheduleAndClose()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-md transition">
-          ✨ 套用設定並更新每週進度表
-        </button>
-      </div>
-    </section>
-
-    <!-- 頂部總覽與篩選列 -->
-    <section class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="summaryDateRange" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100"></span>
-            <span id="summaryMidtermBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-100"></span>
-            <span id="summaryFinalBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100"></span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_1', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_1', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
           </div>
-          <p id="summaryProgressText" class="text-xs text-slate-500 pt-0.5">整體完成進度計算中...</p>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_2')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第2課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_2', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_2', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_3')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第3課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_3', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_3', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_4')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第4課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_4', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_4', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_5')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第5課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_5', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_5', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_6')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第6課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_6', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_6', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_7')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第7課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_7', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_7', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_8')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第8課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_8', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_8', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_9')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第9課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_9', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_9', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_10')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第10課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_10', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_10', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_11')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第11課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_11', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_11', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_wb_12')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第12課 評量練習</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_wb_12', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_wb_12', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      </div>
         </div>
 
-        <!-- 篩選器 -->
-        <div class="flex flex-wrap items-center gap-2 no-print">
-          <select id="filterTerm" onchange="renderSchedule()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-            <option value="all">全部週次</option>
-            <option value="midterm">僅看期中進度</option>
-            <option value="final">僅看期末進度</option>
-          </select>
-          <select id="filterSubject" onchange="renderSchedule()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-white">
-            <option value="all">全部科目</option>
-            <option value="chinese">國語</option>
-            <option value="math">數學</option>
-            <option value="science">自然</option>
-            <option value="social">社會</option>
-          </select>
-          <button type="button" onclick="scrollToCurrentWeek()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
-            📍 跳至本週
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-black text-amber-800 uppercase tracking-wider">📄 隨堂卷與段考複習卷</h3>
+          <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_1')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第1課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_1', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_1', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_2')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第2課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_2', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_2', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_3')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第3課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_3', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_3', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_4')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第4課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_4', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_4', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_5')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第5課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_5', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_5', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_6')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第6課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_6', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_6', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_7')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第7課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_7', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_7', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_8')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第8課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_8', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_8', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_9')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第9課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_9', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_9', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_10')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第10課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_10', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_10', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_11')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第11課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_11', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_11', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_u_12')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">第12課 隨堂卷</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_12', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_u_12', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_midrev_1')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">期中複習卷（第1~6課）</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_midrev_1', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_midrev_1', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_midrev_2')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">期中複習卷（第1~6課）</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_midrev_2', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_midrev_2', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_midrev_3')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700">
+              期中
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">期中複習卷（第1~6課）</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_midrev_3', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_midrev_3', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_finrev_1')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">期末複習卷（第7~12課）</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_finrev_1', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_finrev_1', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_finrev_2')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">期末複習卷（第7~12課）</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_finrev_2', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_finrev_2', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border bg-white border-slate-200 hover:border-indigo-300 transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" onchange="toggleCatalogItemDone('chinese_paper_finrev_3')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer">
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-50 text-purple-700">
+              期末
+            </span>
+            <span class="text-xs sm:text-sm font-medium text-slate-800">期末複習卷（第7~12課）</span>
+          </label>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            
+                  <button type="button" onclick="assignToWeek('chinese_paper_finrev_3', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('chinese_paper_finrev_3', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 教材課數極簡設定彈窗 -->
+  <div id="setupModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-black text-slate-900 text-base">⚙️ 學期教材課數快速設定</h3>
+        <button type="button" onclick="toggleSetupModal()" class="text-slate-400 hover:text-slate-700 font-bold text-sm px-2 py-1">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+        <!-- 下次考試日期 -->
+        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <label class="block text-xs font-black text-rose-900">🔥 下次段考日期（自動顯示剩餘幾週可準備）</label>
+            <p class="text-[11px] text-rose-700">例如設定期中考或期末考第一天</p>
+          </div>
+          <input type="date" id="cfgExamDate" class="px-3 py-1.5 rounded-lg border border-rose-300 bg-white text-sm font-bold">
+        </div>
+
+        <!-- 各科課數與考卷張數 -->
+        <div id="subjectSetupCards" class="space-y-3"></div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="confirmResetNewSemester()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">
+          🗑️ 清空重置（新學期）
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleSetupModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs font-bold">取消</button>
+          <button type="button" onclick="applySetupAndRebuildCatalog()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shadow-sm">
+            ✨ 產生教材清單
           </button>
         </div>
       </div>
+    </div>
+  </div>
 
-      <!-- 總進度條 -->
-      <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-        <div id="overallProgressBar" class="bg-gradient-to-r from-indigo-600 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-      </div>
-    </section>
-
-    <!-- 每週進度表列表 -->
-    <section id="scheduleList" class="space-y-4"></section>
-
-  </main>
-
-  <!-- 自訂提示與確認對話框（不使用 alert / confirm） -->
-  <div id="modalOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+  <!-- 自訂無阻擋訊息與確認對話框 -->
+  <div id="customDialog" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
       <div class="flex items-center gap-2.5">
-        <span id="modalIcon" class="text-xl">💡</span>
-        <h3 id="modalTitle" class="font-black text-base text-slate-900">系統提示</h3>
+        <span id="dialogIcon" class="text-xl">💡</span>
+        <h3 id="dialogTitle" class="font-black text-base text-slate-900">系統提示</h3>
       </div>
-      <p id="modalBody" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-      <div id="modalActions" class="flex justify-end gap-2"></div>
+      <p id="dialogMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+      <div id="dialogButtons" class="flex justify-end gap-2"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'semester_study_schedule_v3_date_reverse';
-    const API_KEY_STORAGE = 'semester_study_gemini_api_key';
-    const TITLE_STORAGE = 'semester_study_title_v3';
+    const STORAGE_KEY = 'muna_flexible_study_board_v2';
+    const TITLE_KEY = 'muna_flexible_study_title_v1';
 
-    const SUBJECT_META = {
-      chinese: { name: '國語', color: 'rose', badge: 'bg-rose-100 text-rose-800 border-rose-200' },
-      math:    { name: '數學', color: 'sky', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
-      science: { name: '自然', color: 'emerald', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
-      social:  { name: '社會', color: 'amber', badge: 'bg-amber-100 text-amber-800 border-amber-200' }
+    const SUBJECTS = {
+      chinese: { name: '國語', badge: 'bg-rose-100 text-rose-800 border-rose-200' },
+      math:    { name: '數學', badge: 'bg-sky-100 text-sky-800 border-sky-200' },
+      science: { name: '自然', badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      social:  { name: '社會', badge: 'bg-amber-100 text-amber-800 border-amber-200' }
     };
 
     let currentTab = 'chinese';
-    let appState = null;
+    let state = null;
+    let expandedRangeSubj = null;
 
-    function showDialog({ title, body, icon = '💡', confirmText = '確定', cancelText = null, onConfirm = null }) {
-      const overlay = document.getElementById('modalOverlay');
-      document.getElementById('modalIcon').textContent = icon;
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').textContent = body;
-      const actions = document.getElementById('modalActions');
-      actions.innerHTML = '';
+    // 自訂訊息/確認對話框
+    function showCustomDialog({ icon = '💡', title = '系統提示', message = '', confirmText = '確定', cancelText = null, onConfirm = null }) {
+      const overlay = document.getElementById('customDialog');
+      document.getElementById('dialogIcon').textContent = icon;
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMessage').textContent = message;
+
+      const btnWrap = document.getElementById('dialogButtons');
+      btnWrap.innerHTML = '';
 
       if (cancelText) {
         const cancelBtn = document.createElement('button');
         cancelBtn.type = 'button';
-        cancelBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        cancelBtn.className = 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold';
         cancelBtn.textContent = cancelText;
         cancelBtn.onclick = () => {
           overlay.classList.add('hidden');
           overlay.classList.remove('flex');
         };
-        actions.appendChild(cancelBtn);
+        btnWrap.appendChild(cancelBtn);
       }
 
       const okBtn = document.createElement('button');
       okBtn.type = 'button';
-      okBtn.className = 'px-4 py-2 rounded-xl text-xs font-black bg-indigo-600 text-white hover:bg-indigo-500';
+      okBtn.className = 'px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black';
       okBtn.textContent = confirmText;
       okBtn.onclick = () => {
         overlay.classList.add('hidden');
         overlay.classList.remove('flex');
         if (typeof onConfirm === 'function') onConfirm();
       };
-      actions.appendChild(okBtn);
+      btnWrap.appendChild(okBtn);
 
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
     }
 
+    // 解析頁碼區間字串（例如 "P10~P16" 或 "10-16" -> { startPage: 10, endPage: 16 }）
+    function parsePageRange(rangeStr) {
+      const clean = String(rangeStr || '').trim();
+      if (!clean) return { startPage: null, endPage: null };
+      const nums = clean.match(/\d+/g);
+      if (!nums || nums.length === 0) return { startPage: null, endPage: null };
+      const s = Number(nums[0]);
+      const e = nums.length >= 2 ? Number(nums[1]) : s;
+      return { startPage: Math.min(s, e), endPage: Math.max(s, e) };
+    }
+
+    // 計算項目顯示文字（showRemaining: true 時於教材總庫顯示「剩 P__~P__」，派工單則直接顯示當週待寫區間「P__~P__」）
+    function getItemDisplayTitle(item, showRemaining = true) {
+      if (item.startPage !== null && item.endPage !== null) {
+        const currentStart = item.completedUpToPage !== null && item.completedUpToPage !== undefined
+          ? item.completedUpToPage + 1
+          : item.startPage;
+
+        if (item.done || currentStart > item.endPage) {
+          return `${item.baseTitle}（P${item.startPage}~P${item.endPage} 已完成）`;
+        }
+        if (item.completedUpToPage !== null && item.completedUpToPage >= item.startPage) {
+          return showRemaining
+            ? `${item.baseTitle}（剩 P${currentStart}~P${item.endPage}）`
+            : `${item.baseTitle}（P${currentStart}~P${item.endPage}）`;
+        }
+        return `${item.baseTitle}（P${item.startPage}~P${item.endPage}）`;
+      }
+      return item.baseTitle;
+    }
+
     function getDefaultState() {
-      return {
-        config: {
-          startDate: '2026-08-31',
-          midtermDate: '2026-11-03',
-          finalDate: '2027-01-12',
-          quizDates: '2026-10-08, 2026-12-10',
-          weekendMaxPapers: 2
-        },
-        subjects: {
+      const defaultState = {
+        examDate: '',
+        configs: {
           chinese: {
-            enabled: true,
+            enabled: false,
             selfStudyEnabled: false,
-            midtermCutoffLesson: 6,
-            lessons: [
-              { id: 'c_l1', num: 1, title: '第1課 新學年新希望', skip: false },
-              { id: 'c_l2', num: 2, title: '第2課 一起做早餐', skip: false },
-              { id: 'c_l3', num: 3, title: '第3課 走過小巷', skip: false },
-              { id: 'c_l4', num: 4, title: '第4課 運動會', skip: false },
-              { id: 'c_l5', num: 5, title: '第5課 坐竹籃船', skip: false },
-              { id: 'c_l6', num: 6, title: '第6課 小鎮的柿餅節', skip: false },
-              { id: 'c_l7', num: 7, title: '第7課 國王的新衣裳', skip: false },
-              { id: 'c_l8', num: 8, title: '第8課 「聰明」的小熊', skip: false },
-              { id: 'c_l9', num: 9, title: '第9課 大象有多重？', skip: false },
-              { id: 'c_l10', num: 10, title: '第10課 新年快樂', skip: false },
-              { id: 'c_l11', num: 11, title: '第11課 遠方來的黑皮', skip: false },
-              { id: 'c_l12', num: 12, title: '第12課 我愛冬天', skip: false }
-            ],
-            selfStudies: [],
-            workbooks: Array.from({ length: 12 }, (_, i) => ({
-              id: `c_w${i + 1}`,
-              title: `第${i + 1}課 評量練習`,
-              startLesson: i + 1,
-              endLesson: i + 1,
-              pages: 6,
-              skip: false
-            })),
-            papers: [
-              { id: 'c_p1', title: '第1課 隨堂卷', startLesson: 1, endLesson: 1, isReview: false, skip: false },
-              { id: 'c_p2', title: '第2課 隨堂卷', startLesson: 2, endLesson: 2, isReview: false, skip: false },
-              { id: 'c_p3', title: '第3課 隨堂卷', startLesson: 3, endLesson: 3, isReview: false, skip: false },
-              { id: 'c_p4', title: '第1～3課 階段複習卷', startLesson: 1, endLesson: 3, isReview: true, skip: false },
-              { id: 'c_p5', title: '第4課 隨堂卷', startLesson: 4, endLesson: 4, isReview: false, skip: false },
-              { id: 'c_p6', title: '第5課 隨堂卷', startLesson: 5, endLesson: 5, isReview: false, skip: false },
-              { id: 'c_p7', title: '第6課 隨堂卷', startLesson: 6, endLesson: 6, isReview: false, skip: false },
-              { id: 'c_p8', title: '期中總複習卷（第1～6課）①', startLesson: 1, endLesson: 6, isReview: true, skip: false },
-              { id: 'c_p9', title: '期中總複習卷（第1～6課）②', startLesson: 1, endLesson: 6, isReview: true, skip: false },
-              { id: 'c_p10', title: '第7課 隨堂卷', startLesson: 7, endLesson: 7, isReview: false, skip: false },
-              { id: 'c_p11', title: '第8課 隨堂卷', startLesson: 8, endLesson: 8, isReview: false, skip: false },
-              { id: 'c_p12', title: '第9課 隨堂卷', startLesson: 9, endLesson: 9, isReview: false, skip: false },
-              { id: 'c_p13', title: '第7～9課 階段複習卷', startLesson: 7, endLesson: 9, isReview: true, skip: false },
-              { id: 'c_p14', title: '第10課 隨堂卷', startLesson: 10, endLesson: 10, isReview: false, skip: false },
-              { id: 'c_p15', title: '第11課 隨堂卷', startLesson: 11, endLesson: 11, isReview: false, skip: false },
-              { id: 'c_p16', title: '第12課 隨堂卷', startLesson: 12, endLesson: 12, isReview: false, skip: false },
-              { id: 'c_p17', title: '期末總複習卷（第7～12課）①', startLesson: 7, endLesson: 12, isReview: true, skip: false },
-              { id: 'c_p18', title: '期末總複習卷（第7～12課）②', startLesson: 7, endLesson: 12, isReview: true, skip: false }
-            ]
+            totalLessons: '',
+            midtermCutoff: '',
+            unitPapers: false,
+            midReviewPapers: '',
+            finReviewPapers: '',
+            lessonRanges: {}
           },
           math: {
-            enabled: true,
+            enabled: false,
             selfStudyEnabled: false,
-            midtermCutoffLesson: 5,
-            lessons: [
-              { id: 'm_l1', num: 1, title: '第1單元 200以內的數', skip: false },
-              { id: 'm_l2', num: 2, title: '第2單元 二位數的直式加減', skip: false },
-              { id: 'm_l3', num: 3, title: '第3單元 量長度', skip: false },
-              { id: 'm_l4', num: 4, title: '第4單元 加減關係與應用', skip: false },
-              { id: 'm_l5', num: 5, title: '第5單元 面積的大小比較', skip: false },
-              { id: 'm_l6', num: 6, title: '第6單元 兩步驟的加減', skip: false },
-              { id: 'm_l7', num: 7, title: '第7單元 2、5、4、8的乘法', skip: false },
-              { id: 'm_l8', num: 8, title: '第8單元 幾時幾分', skip: false },
-              { id: 'm_l9', num: 9, title: '第9單元 3、6、9、7的乘法', skip: false },
-              { id: 'm_l10', num: 10, title: '第10單元 容量與重量', skip: false }
-            ],
-            selfStudies: [],
-            workbooks: Array.from({ length: 10 }, (_, i) => ({
-              id: `m_w${i + 1}`,
-              title: `第${i + 1}單元 評量練習`,
-              startLesson: i + 1,
-              endLesson: i + 1,
-              pages: 6,
-              skip: false
-            })),
-            papers: [
-              ...Array.from({ length: 5 }, (_, i) => ({
-                id: `m_p${i + 1}`,
-                title: `第${i + 1}單元 隨堂卷`,
-                startLesson: i + 1,
-                endLesson: i + 1,
-                isReview: false,
-                skip: false
-              })),
-              { id: 'm_pmid1', title: '期中總複習卷（第1～5單元）①', startLesson: 1, endLesson: 5, isReview: true, skip: false },
-              { id: 'm_pmid2', title: '期中總複習卷（第1～5單元）②', startLesson: 1, endLesson: 5, isReview: true, skip: false },
-              ...Array.from({ length: 5 }, (_, i) => ({
-                id: `m_p${i + 6}`,
-                title: `第${i + 6}單元 隨堂卷`,
-                startLesson: i + 6,
-                endLesson: i + 6,
-                isReview: false,
-                skip: false
-              })),
-              { id: 'm_pfin1', title: '期末總複習卷（第6～10單元）①', startLesson: 6, endLesson: 10, isReview: true, skip: false },
-              { id: 'm_pfin2', title: '期末總複習卷（第6～10單元）②', startLesson: 6, endLesson: 10, isReview: true, skip: false }
-            ]
+            totalLessons: '',
+            midtermCutoff: '',
+            unitPapers: false,
+            midReviewPapers: '',
+            finReviewPapers: '',
+            lessonRanges: {}
           },
           science: {
             enabled: false,
             selfStudyEnabled: false,
-            midtermCutoffLesson: 2,
-            lessons: [
-              { id: 's_l1', num: 1, title: '第1單元', skip: false },
-              { id: 's_l2', num: 2, title: '第2單元', skip: false },
-              { id: 's_l3', num: 3, title: '第3單元', skip: false },
-              { id: 's_l4', num: 4, title: '第4單元', skip: false }
-            ],
-            selfStudies: [],
-            workbooks: [],
-            papers: []
+            totalLessons: '',
+            midtermCutoff: '',
+            unitPapers: false,
+            midReviewPapers: '',
+            finReviewPapers: '',
+            lessonRanges: {}
           },
           social: {
             enabled: false,
             selfStudyEnabled: false,
-            midtermCutoffLesson: 3,
-            lessons: [
-              { id: 'so_l1', num: 1, title: '第1單元', skip: false },
-              { id: 'so_l2', num: 2, title: '第2單元', skip: false },
-              { id: 'so_l3', num: 3, title: '第3單元', skip: false },
-              { id: 'so_l4', num: 4, title: '第4單元', skip: false },
-              { id: 'so_l5', num: 5, title: '第5單元', skip: false },
-              { id: 'so_l6', num: 6, title: '第6單元', skip: false }
-            ],
-            selfStudies: [],
-            workbooks: [],
-            papers: []
+            totalLessons: '',
+            midtermCutoff: '',
+            unitPapers: false,
+            midReviewPapers: '',
+            finReviewPapers: '',
+            lessonRanges: {}
           }
         },
-        weeks: [],
-        completedTaskIds: {}
+        items: [],
+        weeklyTasks: []
       };
+      defaultState.items = generateCatalogItems(defaultState.configs, {});
+      return defaultState;
     }
 
-    function parseLocalDate(str) {
-      if (!str) return new Date();
-      const [y, m, d] = str.split('-').map(Number);
-      return new Date(y, m - 1, d);
-    }
+    function generateCatalogItems(configs, oldStateMap) {
+      const items = [];
+      Object.keys(SUBJECTS).forEach(subjKey => {
+        const cfg = configs[subjKey];
+        if (!cfg || !cfg.enabled) return;
 
-    function getMondayOfWeek(dateObj) {
-      const d = new Date(dateObj);
-      const day = d.getDay();
-      const diff = day === 0 ? -6 : 1 - day;
-      d.setDate(d.getDate() + diff);
-      d.setHours(0, 0, 0, 0);
-      return d;
-    }
+        const total = Math.max(0, Number(cfg.totalLessons || 0));
+        const cutoff = total > 0
+          ? Math.min(total, Math.max(1, Number(cfg.midtermCutoff || Math.ceil(total / 2))))
+          : 0;
+        const unitLabel = subjKey === 'chinese' ? '課' : '單元';
+        const ranges = cfg.lessonRanges || {};
 
-    function addDays(dateObj, days) {
-      const d = new Date(dateObj);
-      d.setDate(d.getDate() + days);
-      return d;
-    }
-
-    function formatMMDD(dateObj) {
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${m}/${d}`;
-    }
-
-    function formatYYYYMMDD(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function buildSchedule() {
-      const cfg = appState.config;
-      const startMon = getMondayOfWeek(parseLocalDate(cfg.startDate || '2026-08-31'));
-      const midMon = getMondayOfWeek(parseLocalDate(cfg.midtermDate || '2026-11-03'));
-      const finMon = getMondayOfWeek(parseLocalDate(cfg.finalDate || '2027-01-12'));
-
-      const quizMonSet = new Set();
-      const quizDateList = Array.isArray(cfg.quizDates)
-        ? cfg.quizDates
-        : String(cfg.quizDates || '').split(/[,，\s]+/).filter(Boolean);
-
-      quizDateList.forEach(ds => {
-        const parsed = parseLocalDate(ds.trim());
-        if (!isNaN(parsed.getTime())) {
-          quizMonSet.add(formatYYYYMMDD(getMondayOfWeek(parsed)));
-        }
-      });
-
-      const totalWeeks = Math.max(4, Math.min(26, Math.round((finMon - startMon) / (7 * 86400000)) + 1));
-      const weeks = [];
-      let midtermWeekIdx = -1;
-      let finalWeekIdx = totalWeeks - 1;
-
-      for (let i = 0; i < totalWeeks; i++) {
-        const mon = addDays(startMon, i * 7);
-        const sat = addDays(mon, 5);
-        const sun = addDays(mon, 6);
-        const monStr = formatYYYYMMDD(mon);
-        const isMidtermWeek = monStr === formatYYYYMMDD(midMon);
-        const isFinalWeek = monStr === formatYYYYMMDD(finMon);
-        if (isMidtermWeek) midtermWeekIdx = i;
-        if (isFinalWeek) finalWeekIdx = i;
-
-        weeks.push({
-          weekNum: i + 1,
-          monStr,
-          dateRange: `${formatMMDD(mon)} (一) ~ ${formatMMDD(sun)} (日)`,
-          satLabel: `週六 ${formatMMDD(sat)}`,
-          sunLabel: `週日 ${formatMMDD(sun)}`,
-          isMidtermWeek,
-          isFinalWeek,
-          isQuizWeek: quizMonSet.has(monStr),
-          term: 'midterm',
-          weekdayTasks: [],
-          weekendPapers: []
-        });
-      }
-
-      if (midtermWeekIdx === -1) {
-        midtermWeekIdx = Math.max(1, Math.floor(totalWeeks / 2) - 1);
-        weeks[midtermWeekIdx].isMidtermWeek = true;
-      }
-
-      weeks.forEach((w, idx) => {
-        w.term = idx <= midtermWeekIdx ? 'midterm' : 'final';
-      });
-
-      const midTeachEndIdx = Math.max(0, midtermWeekIdx - 1);
-      const finTeachStartIdx = Math.min(totalWeeks - 1, midtermWeekIdx + 1);
-      const finTeachEndIdx = Math.max(finTeachStartIdx, finalWeekIdx - 1);
-
-      // 追蹤全科跨科在每一週的「週六 / 週日」已排考卷數，確保週六與週日均衡分配
-      const globalSatCount = new Array(totalWeeks).fill(0);
-      const globalSunCount = new Array(totalWeeks).fill(0);
-      const allMidPapersPool = [];
-      const allFinPapersPool = [];
-      const subjLessonReadyMap = {};
-
-      Object.keys(SUBJECT_META).forEach(subjKey => {
-        const subj = appState.subjects[subjKey];
-        if (!subj || !subj.enabled) return;
-
-        const activeLessons = (subj.lessons || []).filter(l => !l.skip);
-        const cutoff = Number(subj.midtermCutoffLesson || 6);
-
-        const midLessons = activeLessons.filter(l => l.num <= cutoff);
-        const finLessons = activeLessons.filter(l => l.num > cutoff);
-        const lessonWeekMap = {};
-
-        // 連續不跳週推進分配課次：從起始週一週一課連續排下去（絕不中間留空週），多餘週數留到考前當總複習週
-        function mapLessonsContinuously(lessonsList, startIdx, endIdx) {
-          const count = lessonsList.length;
-          if (count === 0) return;
-          const span = Math.max(1, endIdx - startIdx + 1);
-          if (span >= count) {
-            lessonsList.forEach((lesson, idx) => {
-              lessonWeekMap[lesson.num] = Math.min(endIdx, startIdx + idx);
-            });
-          } else {
-            lessonsList.forEach((lesson, idx) => {
-              lessonWeekMap[lesson.num] = Math.min(endIdx, startIdx + Math.floor((idx * span) / count));
-            });
+        const formatScope = (rawScope, fallbackText = '') => {
+          const s = (rawScope || '').trim();
+          if (!s) return fallbackText;
+          let normalized = s.replace(/[-－—]/g, '~');
+          if (/^\d/.test(normalized)) {
+            normalized = `第${normalized}`;
           }
-        }
+          if (!/[課單元]/.test(normalized)) {
+            normalized = `${normalized}${unitLabel}`;
+          }
+          return normalized;
+        };
 
-        mapLessonsContinuously(midLessons, 0, midTeachEndIdx);
-        mapLessonsContinuously(finLessons, finTeachStartIdx, finTeachEndIdx);
-        subjLessonReadyMap[subjKey] = { lessonWeekMap, finTeachStartIdx };
+        // 1. 自修練習（若啟用）：先排各課自修，再排自修複習單元
+        if (cfg.selfStudyEnabled) {
+          for (let i = 1; i <= total; i++) {
+            const term = i <= cutoff ? 'midterm' : 'final';
+            const idSs = `${subjKey}_ss_${i}`;
+            const parsed = parsePageRange(ranges[i]?.ss || '');
+            const prev = oldStateMap[idSs] || {};
+            const completedUpToPage = prev.completedUpToPage !== undefined ? prev.completedUpToPage : null;
+            const isDone = prev.done || (parsed.endPage !== null && completedUpToPage !== null && completedUpToPage >= parsed.endPage);
 
-        function getReadyWeekIdx(startL, endL, isMid) {
-          const targetEnd = Number(endL || startL || 1);
-          if (lessonWeekMap[targetEnd] !== undefined) return lessonWeekMap[targetEnd];
-          const keys = Object.keys(lessonWeekMap).map(Number).filter(n => n <= targetEnd).sort((a, b) => b - a);
-          if (keys.length > 0) return lessonWeekMap[keys[0]];
-          return isMid ? 0 : finTeachStartIdx;
-        }
-
-        if (subj.selfStudyEnabled) {
-          (subj.selfStudies || []).filter(s => !s.skip).forEach(ss => {
-            const isMid = (ss.endLesson || ss.startLesson || 1) <= cutoff;
-            const isExamReview = /成績考查|總複習/.test(ss.title);
-            const targetIdx = isExamReview
-              ? (isMid ? midTeachEndIdx : finTeachEndIdx)
-              : getReadyWeekIdx(ss.startLesson, ss.endLesson, isMid);
-
-            weeks[targetIdx].weekdayTasks.push({
-              id: `${subjKey}_${ss.id}`,
+            items.push({
+              id: idSs,
               subject: subjKey,
-              type: 'self',
-              order: 1,
-              text: `【自修】${ss.title}（${ss.count || 1}回）`
+              term,
+              category: 'ss',
+              baseTitle: `第${i}${unitLabel} 自修練習`,
+              startPage: parsed.startPage,
+              endPage: parsed.endPage,
+              completedUpToPage,
+              done: !!isDone
+            });
+          }
+
+          const ssReviewUnits = Array.isArray(cfg.ssReviewUnits) ? cfg.ssReviewUnits : [];
+          ssReviewUnits.forEach((eu, idx) => {
+            const uName = (eu.name || '').trim() || `複習單元 ${idx + 1}`;
+            const uTerm = eu.term === 'final' ? 'final' : 'midterm';
+            const uid = eu.id || `ss_eu_${idx + 1}`;
+            const scopeStr = formatScope(eu.scope);
+            const formattedScope = scopeStr ? `（${scopeStr}）` : '';
+            const idEuSs = `${subjKey}_eu_ss_${uid}`;
+            const parsedSs = parsePageRange(eu.pages || eu.ss || '');
+            const prevSs = oldStateMap[idEuSs] || {};
+            const compSs = prevSs.completedUpToPage !== undefined ? prevSs.completedUpToPage : null;
+            const doneSs = prevSs.done || (parsedSs.endPage !== null && compSs !== null && compSs >= parsedSs.endPage);
+            items.push({
+              id: idEuSs,
+              subject: subjKey,
+              term: uTerm,
+              category: 'ss',
+              baseTitle: `${uName}${formattedScope}（自修）`,
+              startPage: parsedSs.startPage,
+              endPage: parsedSs.endPage,
+              completedUpToPage: compSs,
+              done: !!doneSs
             });
           });
         }
 
-        (subj.workbooks || []).filter(wb => !wb.skip).forEach(wb => {
-          const isMid = (wb.endLesson || wb.startLesson || 1) <= cutoff;
-          const targetIdx = getReadyWeekIdx(wb.startLesson, wb.endLesson, isMid);
-          weeks[targetIdx].weekdayTasks.push({
-            id: `${subjKey}_${wb.id}`,
+        // 2. 評量練習：先排各課評量，再排評量複習單元
+        for (let i = 1; i <= total; i++) {
+          const term = i <= cutoff ? 'midterm' : 'final';
+          const idWb = `${subjKey}_wb_${i}`;
+          const parsed = parsePageRange(ranges[i]?.wb || '');
+          const prev = oldStateMap[idWb] || {};
+          const completedUpToPage = prev.completedUpToPage !== undefined ? prev.completedUpToPage : null;
+          const isDone = prev.done || (parsed.endPage !== null && completedUpToPage !== null && completedUpToPage >= parsed.endPage);
+
+          items.push({
+            id: idWb,
             subject: subjKey,
-            type: 'wb',
-            order: 2,
-            text: `【評量】${wb.title}（${wb.pages || 4}頁）`
+            term,
+            category: 'wb',
+            baseTitle: `第${i}${unitLabel} 評量練習`,
+            startPage: parsed.startPage,
+            endPage: parsed.endPage,
+            completedUpToPage,
+            done: !!isDone
+          });
+        }
+
+        const wbReviewUnits = Array.isArray(cfg.wbReviewUnits)
+          ? cfg.wbReviewUnits
+          : (Array.isArray(cfg.extraReviewUnits) ? cfg.extraReviewUnits : []);
+        wbReviewUnits.forEach((eu, idx) => {
+          const uName = (eu.name || '').trim() || `複習單元 ${idx + 1}`;
+          const uTerm = eu.term === 'final' ? 'final' : 'midterm';
+          const uid = eu.id || `wb_eu_${idx + 1}`;
+          const scopeStr = formatScope(eu.scope);
+          const formattedScope = scopeStr ? `（${scopeStr}）` : '';
+          const idEuWb = `${subjKey}_eu_wb_${uid}`;
+          const parsedWb = parsePageRange(eu.pages || eu.wb || '');
+          const prevWb = oldStateMap[idEuWb] || {};
+          const compWb = prevWb.completedUpToPage !== undefined ? prevWb.completedUpToPage : null;
+          const doneWb = prevWb.done || (parsedWb.endPage !== null && compWb !== null && compWb >= parsedWb.endPage);
+          items.push({
+            id: idEuWb,
+            subject: subjKey,
+            term: uTerm,
+            category: 'wb',
+            baseTitle: `${uName}${formattedScope}（評量）`,
+            startPage: parsedWb.startPage,
+            endPage: parsedWb.endPage,
+            completedUpToPage: compWb,
+            done: !!doneWb
           });
         });
 
-        // 收集該科所有考卷，標記最可開始寫的最早週次（readyIdx）
-        (subj.papers || []).filter(p => !p.skip).forEach((p, origIdx) => {
-          const sL = Number(p.startLesson || 1);
-          const eL = Number(p.endLesson || sL);
-          const isMid = eL <= cutoff;
-          const isReview = p.isReview || eL > sL || /總複習|階段|模擬|考查/.test(p.title);
-          const readyIdx = getReadyWeekIdx(sL, eL, isMid);
-          const item = { ...p, subjKey, sL, eL, isMid, isReview, origIdx, readyIdx };
-          if (isMid) allMidPapersPool.push(item);
-          else allFinPapersPool.push(item);
-        });
-      });
-
-      // 跨科統一將考卷「從考前一週往回倒推」並「均勻鋪平到週六、週日」
-      function schedulePapersAcrossWeekend(pool, earliestFloorIdx, latestCeilIdx) {
-        // 依照範圍結束課次由大到小排序（越接近總複習越優先排在考前最近週次）
-        pool.sort((a, b) => {
-          if (b.eL !== a.eL) return b.eL - a.eL;
-          if (a.isReview !== b.isReview) return a.isReview ? -1 : 1;
-          return b.origIdx - a.origIdx;
-        });
-
-        pool.forEach(p => {
-          const floor = Math.max(earliestFloorIdx, p.readyIdx);
-          let bestWeek = -1;
-          let minTotalWeekendLoad = Infinity;
-
-          // 從考前一週（latestCeilIdx）往回倒推至該卷教完週（floor），找全科週末總張數最少的週次
-          for (let w = latestCeilIdx; w >= floor; w--) {
-            const load = globalSatCount[w] + globalSunCount[w];
-            if (load < minTotalWeekendLoad) {
-              minTotalWeekendLoad = load;
-              bestWeek = w;
-            }
+        // 3. 隨堂考卷
+        if (cfg.unitPapers) {
+          for (let i = 1; i <= total; i++) {
+            const term = i <= cutoff ? 'midterm' : 'final';
+            const idP = `${subjKey}_paper_u_${i}`;
+            const prev = oldStateMap[idP] || {};
+            items.push({
+              id: idP,
+              subject: subjKey,
+              term,
+              category: 'paper',
+              baseTitle: `第${i}${unitLabel} 隨堂卷`,
+              startPage: null,
+              endPage: null,
+              completedUpToPage: null,
+              done: !!prev.done
+            });
           }
+        }
 
-          if (bestWeek === -1) {
-            bestWeek = Math.max(floor, latestCeilIdx);
-          }
-
-          // 週六與週日平衡分配：哪一天張數較少就排哪一天（張數相同時優先排週六，讓週六、週日都有進度）
-          const slotDay = globalSatCount[bestWeek] <= globalSunCount[bestWeek] ? 'sat' : 'sun';
-          if (slotDay === 'sat') globalSatCount[bestWeek]++;
-          else globalSunCount[bestWeek]++;
-
-          weeks[bestWeek].weekendPapers.push({
-            id: `${p.subjKey}_${p.id}`,
-            subject: p.subjKey,
-            slotDay,
-            isReview: p.isReview,
-            text: `${p.isReview ? '【總複習卷】' : '【考卷】'}${p.title}`
+        // 4. 期中／期末複習卷（自動補上「第」與單位，並統一使用「~」）
+        const midRev = Math.max(0, Number(cfg.midReviewPapers || 0));
+        const midRanges = cfg.midReviewRanges || {};
+        for (let r = 1; r <= midRev; r++) {
+          const idR = `${subjKey}_paper_midrev_${r}`;
+          const prev = oldStateMap[idR] || {};
+          const scopeLabel = formatScope(midRanges[r], `第1~${cutoff}${unitLabel}`);
+          items.push({
+            id: idR,
+            subject: subjKey,
+            term: 'midterm',
+            category: 'paper',
+            baseTitle: `期中複習卷（${scopeLabel}）`,
+            startPage: null,
+            endPage: null,
+            completedUpToPage: null,
+            done: !!prev.done
           });
-        });
-      }
+        }
 
-      schedulePapersAcrossWeekend(allMidPapersPool, 0, midTeachEndIdx);
-      schedulePapersAcrossWeekend(allFinPapersPool, finTeachStartIdx, finTeachEndIdx);
-
-      const subjOrder = { chinese: 1, math: 2, science: 3, social: 4 };
-      weeks.forEach(w => {
-        w.weekdayTasks.sort((a, b) => (subjOrder[a.subject] - subjOrder[b.subject]) || (a.order - b.order));
-        w.weekendPapers.sort((a, b) => {
-          if (a.slotDay !== b.slotDay) return a.slotDay === 'sat' ? -1 : 1;
-          return subjOrder[a.subject] - subjOrder[b.subject];
-        });
+        const finRev = Math.max(0, Number(cfg.finReviewPapers || 0));
+        const finRanges = cfg.finReviewRanges || {};
+        for (let r = 1; r <= finRev; r++) {
+          const idR = `${subjKey}_paper_finrev_${r}`;
+          const prev = oldStateMap[idR] || {};
+          const scopeLabel = formatScope(finRanges[r], `第${cutoff + 1}~${total}${unitLabel}`);
+          items.push({
+            id: idR,
+            subject: subjKey,
+            term: 'final',
+            category: 'paper',
+            baseTitle: `期末複習卷（${scopeLabel}）`,
+            startPage: null,
+            endPage: null,
+            completedUpToPage: null,
+            done: !!prev.done
+          });
+        }
       });
-
-      appState.weeks = weeks;
-      saveState();
+      return items;
     }
 
-    function renderSchedule() {
-      const listEl = document.getElementById('scheduleList');
-      const termFilter = document.getElementById('filterTerm').value;
-      const subjFilter = document.getElementById('filterSubject').value;
+    function renderAll() {
+      renderHeaderStats();
+      renderWeeklyBoard();
+      renderSubjectTabs();
+      renderCatalog();
+    }
 
-      const todayStr = formatYYYYMMDD(new Date());
-      let totalTasks = 0;
-      let doneTasks = 0;
-
-      appState.weeks.forEach(w => {
-        [...w.weekdayTasks, ...w.weekendPapers].forEach(t => {
-          totalTasks++;
-          if (appState.completedTaskIds[t.id]) doneTasks++;
-        });
-      });
-
-      const pct = totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
+    function renderHeaderStats() {
+      const total = state.items.length;
+      const done = state.items.filter(x => x.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('overallStatsText').textContent = `全學期教材總進度：${done} / ${total} 項已完成（${pct}%）`;
       document.getElementById('overallProgressBar').style.width = `${pct}%`;
-      document.getElementById('summaryProgressText').textContent = `全學期已完成 ${doneTasks} / ${totalTasks} 項任務（${pct}%）`;
 
-      if (appState.weeks.length > 0) {
-        const firstW = appState.weeks[0];
-        const lastW = appState.weeks[appState.weeks.length - 1];
-        const midW = appState.weeks.find(w => w.isMidtermWeek);
-        const finW = appState.weeks.find(w => w.isFinalWeek);
-        document.getElementById('summaryDateRange').textContent = `📅 學期區間：${firstW.dateRange.split('~')[0]} ~ ${lastW.dateRange.split('~')[1]}（共 ${appState.weeks.length} 週）`;
-        document.getElementById('summaryMidtermBadge').textContent = midW ? `🔥 期中考：第 ${midW.weekNum} 週（${midW.dateRange}）` : '';
-        document.getElementById('summaryFinalBadge').textContent = finW ? `🔥 期末考：第 ${finW.weekNum} 週（${finW.dateRange}）` : '';
+      const badge = document.getElementById('examCountdownBadge');
+      if (state.examDate) {
+        const [y, m, d] = state.examDate.split('-').map(Number);
+        const target = new Date(y, m - 1, d);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const diffDays = Math.round((target - today) / 86400000);
+        if (diffDays > 0) {
+          const weeksLeft = (diffDays / 7).toFixed(1);
+          badge.textContent = `🔥 距離段考（${m}/${d}）還有 ${diffDays} 天（約 ${weeksLeft} 週）`;
+        } else if (diffDays === 0) {
+          badge.textContent = `🔥 今天就是段考日（${m}/${d}），加油！`;
+        } else {
+          badge.textContent = `📅 段考日（${m}/${d}）已結束，可至設定更新下次段考日`;
+        }
+      } else {
+        badge.textContent = '🔥 尚未設定下次段考日期';
       }
-
-      const filteredWeeks = appState.weeks.filter(w => termFilter === 'all' || w.term === termFilter);
-
-      listEl.innerHTML = filteredWeeks.map(w => {
-        const wTasks = w.weekdayTasks.filter(t => subjFilter === 'all' || t.subject === subjFilter);
-        const pTasks = w.weekendPapers.filter(t => subjFilter === 'all' || t.subject === subjFilter);
-
-        const nextMonStr = formatYYYYMMDD(addDays(parseLocalDate(w.monStr), 7));
-        const isCurrentWeek = todayStr >= w.monStr && todayStr < nextMonStr;
-
-        const satPapers = pTasks.filter(p => p.slotDay === 'sat');
-        const sunPapers = pTasks.filter(p => p.slotDay === 'sun');
-
-        return `
-          <article id="week-card-${w.weekNum}" class="week-card bg-white rounded-3xl border ${isCurrentWeek ? 'border-indigo-500 ring-2 ring-indigo-200' : 'border-slate-200'} shadow-sm overflow-hidden">
-            <div class="px-4 sm:px-5 py-3 ${w.isMidtermWeek || w.isFinalWeek ? 'bg-rose-50/80 border-b border-rose-200' : 'bg-slate-50 border-b border-slate-200'} flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-xl bg-slate-900 text-white text-xs font-black">第 ${w.weekNum} 週</span>
-                <span class="text-sm sm:text-base font-black text-slate-800">${w.dateRange}</span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg ${w.term === 'midterm' ? 'bg-indigo-100 text-indigo-700' : 'bg-purple-100 text-purple-700'}">
-                  ${w.term === 'midterm' ? '期中範圍' : '期末範圍'}
-                </span>
-                ${isCurrentWeek ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-indigo-600 text-white">📍 本週進度</span>' : ''}
-                ${w.isQuizWeek ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 border border-amber-300">📌 平時考週</span>' : ''}
-                ${w.isMidtermWeek ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-rose-600 text-white">🔥 期中考週（考前總整理）</span>' : ''}
-                ${w.isFinalWeek ? '<span class="text-[11px] font-black px-2 py-0.5 rounded-lg bg-rose-600 text-white">🔥 期末考週（考前總整理）</span>' : ''}
-              </div>
-              <span class="text-xs text-slate-500 font-medium">
-                本週共 ${wTasks.length + pTasks.length} 項
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
-              <div class="lg:col-span-7 p-4 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <h4 class="text-xs font-black text-slate-500 uppercase tracking-wider">📚 平日進度（週一～週五｜先自修、再評量）</h4>
-                </div>
-                ${wTasks.length === 0
-                  ? `<p class="text-xs text-slate-400 py-3">${w.isMidtermWeek || w.isFinalWeek ? '本週為正式考試週，無新增評量進度，請專心複習錯題。' : '本週無排定平日評量進度。'}</p>`
-                  : `<ul class="space-y-2">${wTasks.map(t => renderTaskItem(t)).join('')}</ul>`
-                }
-              </div>
-
-              <div class="lg:col-span-5 p-4 bg-amber-50/30 space-y-3">
-                <h4 class="text-xs font-black text-amber-900 uppercase tracking-wider">📝 週末實戰寫卷（保留考試記憶）</h4>
-                
-                <div class="space-y-2">
-                  <div class="bg-white rounded-2xl p-2.5 border border-amber-200/80">
-                    <div class="text-[11px] font-black text-amber-800 mb-1.5">🗓️ ${w.satLabel}</div>
-                    ${satPapers.length === 0
-                      ? '<p class="text-xs text-slate-400">無排定考卷</p>'
-                      : `<ul class="space-y-1.5">${satPapers.map(t => renderTaskItem(t)).join('')}</ul>`
-                    }
-                  </div>
-
-                  <div class="bg-white rounded-2xl p-2.5 border border-amber-200/80">
-                    <div class="text-[11px] font-black text-amber-800 mb-1.5">🗓️ ${w.sunLabel}</div>
-                    ${sunPapers.length === 0
-                      ? '<p class="text-xs text-slate-400">無排定考卷</p>'
-                      : `<ul class="space-y-1.5">${sunPapers.map(t => renderTaskItem(t)).join('')}</ul>`
-                    }
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
     }
 
-    function renderTaskItem(t) {
-      const done = !!appState.completedTaskIds[t.id];
-      const meta = SUBJECT_META[t.subject];
+    function renderWeeklyBoard() {
+      const weekdayTasks = state.weeklyTasks.filter(t => t.slot === 'weekday');
+      const weekendTasks = state.weeklyTasks.filter(t => t.slot === 'weekend');
+
+      document.getElementById('weekdayCountBadge').textContent = `${weekdayTasks.filter(t => t.done).length}/${weekdayTasks.length} 完成`;
+      document.getElementById('weekendCountBadge').textContent = `${weekendTasks.filter(t => t.done).length}/${weekendTasks.length} 完成`;
+
+      document.getElementById('weeklyWeekdayList').innerHTML = weekdayTasks.length === 0
+        ? `<div class="text-xs text-slate-400 bg-slate-50 border border-dashed border-slate-200 rounded-xl p-4 text-center">尚未排入平日練習，請從右側點選「＋平日」加入</div>`
+        : weekdayTasks.map(t => renderWeeklyTaskRow(t)).join('');
+
+      document.getElementById('weeklyWeekendList').innerHTML = weekendTasks.length === 0
+        ? `<div class="text-xs text-amber-700/70 bg-amber-50/50 border border-dashed border-amber-200 rounded-xl p-4 text-center">尚未排入週末考卷，請從右側點選「＋週末」加入</div>`
+        : weekendTasks.map(t => renderWeeklyTaskRow(t)).join('');
+    }
+
+    function renderWeeklyTaskRow(t) {
+      const meta = SUBJECTS[t.subject] || { name: '補充', badge: 'bg-slate-100 text-slate-700 border-slate-200' };
+      const catalogItem = t.itemId ? state.items.find(x => x.id === t.itemId) : null;
+      let displayTitle = catalogItem ? getItemDisplayTitle(catalogItem, false) : t.title;
+      if (catalogItem && t.weekDoneStart !== undefined && t.weekDoneEnd !== undefined && t.recordedThisWeek) {
+        displayTitle = `${catalogItem.baseTitle}（本週完成 P${t.weekDoneStart}~P${t.weekDoneEnd}）`;
+      }
+
+      let pageTrackerHtml = '';
+      if (catalogItem && catalogItem.startPage !== null && catalogItem.endPage !== null && !catalogItem.done && !t.recordedThisWeek) {
+        const startP = catalogItem.completedUpToPage !== null && catalogItem.completedUpToPage >= catalogItem.startPage
+          ? Math.min(catalogItem.endPage, catalogItem.completedUpToPage + 1)
+          : catalogItem.startPage;
+
+        pageTrackerHtml = `
+          <div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
+            <span class="text-slate-500 font-medium">本週範圍：<strong>P${startP} ~ P${catalogItem.endPage}</strong></span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-indigo-700 font-bold">本週寫到 P</span>
+              <input type="number" min="${startP}" max="${catalogItem.endPage}" placeholder="${catalogItem.endPage}" onchange="updateWrittenUpToPage('${catalogItem.id}', this.value)" class="w-14 px-1.5 py-0.5 rounded border border-indigo-300 bg-indigo-50/50 text-center font-black text-indigo-900 focus:outline-none focus:border-indigo-600" />
+              <span class="text-slate-400">/ P${catalogItem.endPage}</span>
+            </div>
+          </div>
+        `;
+      }
+
       return `
-        <li class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition border border-transparent hover:border-slate-200">
-          <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-          <span class="text-[11px] font-black px-1.5 py-0.5 rounded-md border shrink-0 ${meta.badge}">${meta.name}</span>
-          <span class="text-xs sm:text-sm font-medium leading-snug ${done ? 'task-done' : 'text-slate-800'}">${escapeHtml(t.text)}</span>
-        </li>
+        <div class="p-2.5 rounded-xl border ${t.done ? 'bg-slate-50 border-slate-200' : t.recordedThisWeek ? 'bg-amber-50/40 border-amber-200' : 'bg-white border-slate-200 shadow-2xs'}">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleWeeklyTask('${t.id}')" class="w-4 h-4 rounded text-indigo-600 cursor-pointer shrink-0" />
+              <span class="text-[11px] font-black px-1.5 py-0.5 rounded border shrink-0 ${meta.badge}">${meta.name}</span>
+              <span class="text-xs sm:text-sm font-medium leading-snug ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(displayTitle)}</span>
+            </label>
+            <button type="button" onclick="removeWeeklyTask('${t.id}')" title="移出本週清單" class="text-slate-400 hover:text-rose-600 text-xs px-1.5 py-1 rounded no-print shrink-0">✕</button>
+          </div>
+          ${pageTrackerHtml}
+        </div>
       `;
     }
 
-    function toggleTaskDone(taskId) {
-      if (appState.completedTaskIds[taskId]) {
-        delete appState.completedTaskIds[taskId];
-      } else {
-        appState.completedTaskIds[taskId] = true;
-      }
-      saveState();
-      renderSchedule();
-    }
-
-    function renderConfigEditor() {
-      const cfg = appState.config;
-      document.getElementById('cfgStartDate').value = cfg.startDate || '';
-      document.getElementById('cfgMidtermDate').value = cfg.midtermDate || '';
-      document.getElementById('cfgFinalDate').value = cfg.finalDate || '';
-      document.getElementById('cfgWeekendMaxPapers').value = String(cfg.weekendMaxPapers || 2);
-      renderQuizDateTags();
-
+    function renderSubjectTabs() {
       const tabsEl = document.getElementById('subjectTabs');
-      tabsEl.innerHTML = Object.keys(SUBJECT_META).map(key => {
-        const meta = SUBJECT_META[key];
-        const active = key === currentTab;
-        const enabled = appState.subjects[key].enabled;
+      const enabledKeys = Object.keys(SUBJECTS).filter(k => state.configs[k]?.enabled);
+      if (!enabledKeys.includes(currentTab) && enabledKeys.length > 0) {
+        currentTab = enabledKeys[0];
+      }
+
+      tabsEl.innerHTML = enabledKeys.map(k => {
+        const active = k === currentTab;
+        const subjItems = state.items.filter(x => x.subject === k);
+        const doneCount = subjItems.filter(x => x.done).length;
         return `
-          <button type="button" onclick="switchSubjectTab('${key}')" class="px-3.5 py-2 rounded-xl text-xs font-black transition flex items-center gap-1.5 border ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-            <span>${meta.name}</span>
-            <span class="w-2 h-2 rounded-full ${enabled ? 'bg-emerald-400' : 'bg-slate-300'}"></span>
+          <button type="button" onclick="switchTab('${k}')" class="px-3 py-1.5 rounded-xl text-xs font-black transition border ${active ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+            ${SUBJECTS[k].name} <span class="opacity-80 font-bold">(${doneCount}/${subjItems.length})</span>
           </button>
         `;
       }).join('');
+    }
 
-      const subj = appState.subjects[currentTab];
-      const meta = SUBJECT_META[currentTab];
-      const container = document.getElementById('subjectEditorContainer');
+    function renderCatalog() {
+      const container = document.getElementById('catalogContainer');
+      const termFilter = document.getElementById('termFilter').value;
+      const hideDone = document.getElementById('hideDoneToggle').checked;
 
-      container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-          <div class="flex flex-wrap items-center gap-4">
-            <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" ${subj.enabled ? 'checked' : ''} onchange="toggleSubjectEnabled('${currentTab}', this.checked)" class="w-4 h-4 rounded text-indigo-600" />
-              <span class="text-sm font-black text-slate-800">啟用「${meta.name}」排程</span>
-            </label>
-            <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" ${subj.selfStudyEnabled ? 'checked' : ''} onchange="toggleSelfStudyEnabled('${currentTab}', this.checked)" class="w-4 h-4 rounded text-indigo-600" />
-              <span class="text-sm font-bold text-slate-700">啟用「${meta.name}自修」（自動排在評量之前）</span>
-            </label>
+      const weeklyItemIds = new Set(state.weeklyTasks.map(t => t.itemId).filter(Boolean));
+
+      const filtered = state.items.filter(item => {
+        if (item.subject !== currentTab) return false;
+        if (termFilter !== 'all' && item.term !== termFilter) return false;
+        if (hideDone && item.done) return false;
+        return true;
+      });
+
+      const ssItems = filtered.filter(x => x.category === 'ss');
+      const wbItems = filtered.filter(x => x.category === 'wb');
+      const paperItems = filtered.filter(x => x.category === 'paper');
+
+      let html = '';
+
+      if (state.configs[currentTab]?.selfStudyEnabled) {
+        html += `
+          <div class="space-y-2">
+            <h3 class="text-xs font-black text-emerald-800 uppercase tracking-wider">📘 自修練習清單</h3>
+            ${ssItems.length === 0
+              ? '<p class="text-xs text-slate-400 py-2">無符合條件的自修項目</p>'
+              : `<div class="space-y-1.5">${ssItems.map(item => renderCatalogRow(item, weeklyItemIds.has(item.id))).join('')}</div>`
+            }
           </div>
+          <hr class="border-slate-100" />
+        `;
+      }
 
-          <div class="flex items-center gap-2">
-            <label class="text-xs font-bold text-slate-600">期中考範圍截止課次：</label>
-            <select onchange="updateCutoffLesson('${currentTab}', this.value)" class="px-2.5 py-1 rounded-xl border border-slate-300 bg-white text-xs font-black">
-              ${subj.lessons.map(l => `<option value="${l.num}" ${Number(subj.midtermCutoffLesson) === Number(l.num) ? 'selected' : ''}>第 ${l.num} 課/單元止</option>`).join('')}
-            </select>
-          </div>
+      html += `
+        <div class="space-y-2">
+          <h3 class="text-xs font-black text-slate-500 uppercase tracking-wider">📖 評量練習清單</h3>
+          ${wbItems.length === 0
+            ? '<p class="text-xs text-slate-400 py-2">無符合條件的評量項目</p>'
+            : `<div class="space-y-1.5">${wbItems.map(item => renderCatalogRow(item, weeklyItemIds.has(item.id))).join('')}</div>`
+          }
         </div>
 
-        <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h4 class="text-sm font-black text-slate-800">步驟 2-1｜課次／單元目錄（決定每課教學週次）</h4>
-            <button type="button" onclick="addLessonRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">＋ 新增課次</button>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-            ${subj.lessons.map((l, idx) => `
-              <div class="flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border ${l.skip ? 'opacity-50' : 'border-slate-200'}">
-                <span class="text-xs font-black text-slate-500 w-7">#${l.num}</span>
-                <input type="text" value="${escapeHtml(l.title)}" onchange="updateItemField('${currentTab}', 'lessons', ${idx}, 'title', this.value)" class="flex-1 min-w-0 px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white" />
-                <button type="button" onclick="toggleSkipItem('${currentTab}', 'lessons', ${idx})" class="px-1.5 py-1 rounded-lg text-[11px] font-bold ${l.skip ? 'bg-slate-300 text-slate-700' : 'bg-blue-100 text-blue-700'}">
-                  ${l.skip ? '跳過' : (l.num <= subj.midtermCutoffLesson ? '期中' : '期末')}
-                </button>
-                <div class="flex items-center gap-0.5">
-                  <button type="button" title="上移" ${idx === 0 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'lessons', ${idx}, -1)" class="px-1.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑</button>
-                  <button type="button" title="下移" ${idx === subj.lessons.length - 1 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'lessons', ${idx}, 1)" class="px-1.5 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓</button>
-                </div>
-                <button type="button" onclick="removeItemRow('${currentTab}', 'lessons', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
-              </div>
-            `).join('')}
-          </div>
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <h3 class="text-xs font-black text-amber-800 uppercase tracking-wider">📄 隨堂卷與段考複習卷</h3>
+          ${paperItems.length === 0
+            ? '<p class="text-xs text-slate-400 py-2">無符合條件的考卷項目</p>'
+            : `<div class="space-y-1.5">${paperItems.map(item => renderCatalogRow(item, weeklyItemIds.has(item.id))).join('')}</div>`
+          }
         </div>
+      `;
+      container.innerHTML = html;
+    }
 
-        ${subj.selfStudyEnabled ? `
-          <div class="border border-emerald-200 bg-emerald-50/30 rounded-2xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-black text-emerald-950">步驟 2-2｜${meta.name}自修練習（每課能力掃描＋冊末成績考查）</h4>
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="syncSelfStudyFromLessons('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">⚡ 從課次一鍵產生</button>
-                <button type="button" onclick="addSelfStudyRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-white border border-emerald-300 text-emerald-800 text-xs font-bold">＋ 新增自修</button>
-              </div>
-            </div>
-            <div class="space-y-1.5">
-              ${subj.selfStudies.map((ss, idx) => `
-                <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-emerald-200">
-                  <input type="text" value="${escapeHtml(ss.title)}" onchange="updateItemField('${currentTab}', 'selfStudies', ${idx}, 'title', this.value)" class="flex-1 min-w-[160px] px-2 py-1 text-xs rounded-lg border border-slate-200" />
-                  <span class="text-xs text-slate-500">對應第</span>
-                  <input type="number" min="1" value="${ss.endLesson || ss.startLesson || 1}" onchange="updateItemField('${currentTab}', 'selfStudies', ${idx}, 'endLesson', Number(this.value))" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 text-center" />
-                  <span class="text-xs text-slate-500">課後</span>
-                  <div class="flex items-center gap-1">
-                    <button type="button" title="上移" ${idx === 0 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'selfStudies', ${idx}, -1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑</button>
-                    <button type="button" title="下移" ${idx === subj.selfStudies.length - 1 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'selfStudies', ${idx}, 1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓</button>
-                  </div>
-                  <button type="button" onclick="removeItemRow('${currentTab}', 'selfStudies', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        ` : ''}
+    function renderCatalogRow(item, inWeekly) {
+      const displayTitle = getItemDisplayTitle(item);
+      const isPartial = !item.done && item.completedUpToPage !== null && item.startPage !== null && item.completedUpToPage >= item.startPage;
 
-        <div class="border border-slate-200 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h4 class="text-sm font-black text-slate-800">步驟 2-3｜評量練習（平日排程，教完對應課次後安排）</h4>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="unskipAllItems('${currentTab}', 'workbooks')" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">👁️ 全部納入</button>
-              <button type="button" onclick="addWorkbookRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold">＋ 新增評量</button>
-            </div>
-          </div>
-          <div class="space-y-1.5">
-            ${subj.workbooks.map((wb, idx) => `
-              <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200 ${wb.skip ? 'opacity-50' : ''}">
-                <input type="text" value="${escapeHtml(wb.title)}" onchange="updateItemField('${currentTab}', 'workbooks', ${idx}, 'title', this.value)" class="flex-1 min-w-[160px] px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white" />
-                <span class="text-xs text-slate-500">第</span>
-                <input type="number" min="1" value="${wb.endLesson || wb.startLesson || 1}" onchange="updateItemField('${currentTab}', 'workbooks', ${idx}, 'endLesson', Number(this.value))" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white text-center" />
-                <span class="text-xs text-slate-500">課後｜頁數</span>
-                <input type="number" min="1" value="${wb.pages || 4}" onchange="updateItemField('${currentTab}', 'workbooks', ${idx}, 'pages', Number(this.value))" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 bg-white text-center" />
-                <button type="button" onclick="toggleSkipItem('${currentTab}', 'workbooks', ${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold ${wb.skip ? 'bg-slate-300 text-slate-700' : 'bg-white border border-slate-300 text-slate-600'}">${wb.skip ? '已跳過' : '納入'}</button>
-                <div class="flex items-center gap-1">
-                  <button type="button" title="上移" ${idx === 0 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'workbooks', ${idx}, -1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑</button>
-                  <button type="button" title="下移" ${idx === subj.workbooks.length - 1 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'workbooks', ${idx}, 1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓</button>
-                </div>
-                <button type="button" onclick="removeItemRow('${currentTab}', 'workbooks', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
-              </div>
-            `).join('')}
-          </div>
-        </div>
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border ${item.done ? 'bg-slate-50/70 border-slate-200' : isPartial ? 'bg-amber-50/40 border-amber-300' : 'bg-white border-slate-200 hover:border-indigo-300'} transition">
+          <label class="flex items-center gap-2.5 flex-1 min-w-[180px] cursor-pointer">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCatalogItemDone('${item.id}')" class="w-4 h-4 rounded text-emerald-600 cursor-pointer" />
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${item.term === 'midterm' ? 'bg-indigo-50 text-indigo-700' : 'bg-purple-50 text-purple-700'}">
+              ${item.term === 'midterm' ? '期中' : '期末'}
+            </span>
+            <span class="text-xs sm:text-sm font-medium ${item.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(displayTitle)}</span>
+          </label>
 
-        <div class="border border-amber-200 bg-amber-50/30 rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="text-sm font-black text-amber-950">步驟 3｜考卷與模擬卷（自動排入週六、週日，總複習卷從考前倒推）</h4>
-              <p class="text-[11px] text-amber-800">請確認「範圍課次（起～迄）」：例如第 7～12 課卷會嚴格鎖定在<strong>第 12 課教完後</strong>，再從期末考前一週往回倒推。</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="unskipAllItems('${currentTab}', 'papers')" class="px-2.5 py-1 rounded-xl bg-white border border-amber-300 hover:bg-amber-100 text-amber-900 text-xs font-bold">👁️ 全部納入</button>
-              <button type="button" onclick="addPaperRow('${currentTab}')" class="px-2.5 py-1 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold">＋ 新增考卷</button>
-            </div>
-          </div>
-          <div class="space-y-1.5">
-            ${subj.papers.map((p, idx) => `
-              <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-amber-200 ${p.skip ? 'opacity-50' : ''}">
-                <input type="text" value="${escapeHtml(p.title)}" onchange="updateItemField('${currentTab}', 'papers', ${idx}, 'title', this.value)" class="flex-1 min-w-[160px] px-2 py-1 text-xs rounded-lg border border-slate-200" />
-                <span class="text-xs text-slate-500">範圍：第</span>
-                <input type="number" min="1" value="${p.startLesson || 1}" onchange="updateItemField('${currentTab}', 'papers', ${idx}, 'startLesson', Number(this.value))" class="w-12 px-1.5 py-1 text-xs rounded-lg border border-slate-200 text-center" />
-                <span class="text-xs text-slate-500">～</span>
-                <input type="number" min="1" value="${p.endLesson || p.startLesson || 1}" onchange="updateItemField('${currentTab}', 'papers', ${idx}, 'endLesson', Number(this.value))" class="w-12 px-1.5 py-1 text-xs rounded-lg border border-slate-200 text-center" />
-                <span class="text-xs text-slate-500">課</span>
-                <label class="inline-flex items-center gap-1 text-xs font-bold text-amber-900 cursor-pointer">
-                  <input type="checkbox" ${p.isReview ? 'checked' : ''} onchange="updateItemField('${currentTab}', 'papers', ${idx}, 'isReview', this.checked)" class="rounded text-amber-600" />
-                  <span>考前倒推卷</span>
-                </label>
-                <button type="button" onclick="toggleSkipItem('${currentTab}', 'papers', ${idx})" class="px-2 py-1 rounded-lg text-[11px] font-bold ${p.skip ? 'bg-slate-300 text-slate-700' : 'bg-slate-100 text-slate-600'}">${p.skip ? '已跳過' : '納入'}</button>
-                <div class="flex items-center gap-1">
-                  <button type="button" title="上移" ${idx === 0 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'papers', ${idx}, -1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↑</button>
-                  <button type="button" title="下移" ${idx === subj.papers.length - 1 ? 'disabled' : ''} onclick="moveItemRow('${currentTab}', 'papers', ${idx}, 1)" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 disabled:opacity-30 disabled:pointer-events-none">↓</button>
-                </div>
-                <button type="button" onclick="removeItemRow('${currentTab}', 'papers', ${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1">✕</button>
-              </div>
-            `).join('')}
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${inWeekly
+              ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">已在單內</span>`
+              : item.done
+                ? `<span class="text-[11px] font-bold px-2 py-1 text-emerald-600">已完成</span>`
+                : `
+                  <button type="button" onclick="assignToWeek('${item.id}', 'weekday')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-[11px] font-bold transition">＋平日</button>
+                  <button type="button" onclick="assignToWeek('${item.id}', 'weekend')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-600 hover:text-white text-amber-900 text-[11px] font-bold transition">＋週末</button>
+                `
+            }
           </div>
         </div>
       `;
     }
 
-    function toggleConfigPanel() {
-      const panel = document.getElementById('configPanel');
-      panel.classList.toggle('hidden');
-      if (!panel.classList.contains('hidden')) {
-        renderConfigEditor();
-      }
+    // 互動操作
+    function switchTab(subjKey) {
+      currentTab = subjKey;
+      renderSubjectTabs();
+      renderCatalog();
     }
 
-    function switchSubjectTab(key) {
-      currentTab = key;
-      renderConfigEditor();
-    }
+    function assignToWeek(itemId, slot) {
+      const item = state.items.find(x => x.id === itemId);
+      if (!item) return;
+      if (state.weeklyTasks.some(t => t.itemId === itemId)) return;
 
-    function updateDateConfig() {
-      appState.config.startDate = document.getElementById('cfgStartDate').value;
-      appState.config.midtermDate = document.getElementById('cfgMidtermDate').value;
-      appState.config.finalDate = document.getElementById('cfgFinalDate').value;
-      appState.config.weekendMaxPapers = Number(document.getElementById('cfgWeekendMaxPapers').value);
-      saveState();
-    }
+      const currentStart = item.completedUpToPage !== null && item.completedUpToPage >= item.startPage
+        ? item.completedUpToPage + 1
+        : item.startPage;
 
-    function getNormalizedQuizDates() {
-      const raw = appState.config.quizDates;
-      if (Array.isArray(raw)) return raw;
-      return String(raw || '').split(/[,，\s]+/).filter(Boolean);
-    }
-
-    function renderQuizDateTags() {
-      const container = document.getElementById('quizDatesTagList');
-      if (!container) return;
-      const list = getNormalizedQuizDates();
-      if (list.length === 0) {
-        container.innerHTML = '<span class="text-[11px] text-slate-400">尚未選取平時考日期</span>';
-        return;
-      }
-      container.innerHTML = list.map((d, idx) => `
-        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold">
-          <span>${escapeHtml(d)}</span>
-          <button type="button" onclick="removeQuizDate(${idx})" class="text-amber-700 hover:text-rose-600 font-black ml-0.5">✕</button>
-        </span>
-      `).join('');
-    }
-
-    function addQuizDateFromPicker(inputEl) {
-      if (!inputEl || !inputEl.value) return;
-      const val = inputEl.value;
-      const list = getNormalizedQuizDates();
-      if (!list.includes(val)) {
-        list.push(val);
-        list.sort();
-        appState.config.quizDates = list;
-        saveState();
-      }
-      inputEl.value = '';
-      renderQuizDateTags();
-    }
-
-    function removeQuizDate(idx) {
-      const list = getNormalizedQuizDates();
-      list.splice(idx, 1);
-      appState.config.quizDates = list;
-      saveState();
-      renderQuizDateTags();
-    }
-
-    function toggleSubjectEnabled(subjKey, val) {
-      appState.subjects[subjKey].enabled = val;
-      saveState();
-      renderConfigEditor();
-    }
-
-    function toggleSelfStudyEnabled(subjKey, val) {
-      appState.subjects[subjKey].selfStudyEnabled = val;
-      if (val && appState.subjects[subjKey].selfStudies.length === 0) {
-        syncSelfStudyFromLessons(subjKey);
-        return;
-      }
-      saveState();
-      renderConfigEditor();
-    }
-
-    function updateCutoffLesson(subjKey, val) {
-      appState.subjects[subjKey].midtermCutoffLesson = Number(val);
-      saveState();
-      renderConfigEditor();
-    }
-
-    function syncSelfStudyFromLessons(subjKey) {
-      const subj = appState.subjects[subjKey];
-      const cutoff = Number(subj.midtermCutoffLesson || 6);
-      const list = [];
-      subj.lessons.filter(l => !l.skip).forEach(l => {
-        list.push({
-          id: `${subjKey}_ss_${l.num}_${Date.now()}`,
-          title: `第${l.num}課 能力掃描`,
-          startLesson: l.num,
-          endLesson: l.num,
-          count: 1,
-          skip: false
-        });
-      });
-      list.push({
-        id: `${subjKey}_ss_mid_${Date.now()}`,
-        title: '自修期中成績考查',
-        startLesson: 1,
-        endLesson: cutoff,
-        count: 1,
-        skip: false
-      });
-      const maxL = subj.lessons.length > 0 ? subj.lessons[subj.lessons.length - 1].num : cutoff + 1;
-      list.push({
-        id: `${subjKey}_ss_fin_${Date.now()}`,
-        title: '自修期末成績考查',
-        startLesson: cutoff + 1,
-        endLesson: maxL,
-        count: 1,
-        skip: false
-      });
-      subj.selfStudies = list;
-      saveState();
-      renderConfigEditor();
-    }
-
-    function addLessonRow(subjKey) {
-      const list = appState.subjects[subjKey].lessons;
-      const nextNum = list.length > 0 ? Math.max(...list.map(x => x.num)) + 1 : 1;
-      list.push({ id: `${subjKey}_l_${Date.now()}`, num: nextNum, title: `第${nextNum}課`, skip: false });
-      saveState();
-      renderConfigEditor();
-    }
-
-    function addSelfStudyRow(subjKey) {
-      const list = appState.subjects[subjKey].selfStudies;
-      list.push({ id: `${subjKey}_ss_${Date.now()}`, title: '新增自修練習', startLesson: 1, endLesson: 1, count: 1, skip: false });
-      saveState();
-      renderConfigEditor();
-    }
-
-    function addWorkbookRow(subjKey) {
-      const list = appState.subjects[subjKey].workbooks;
-      list.push({ id: `${subjKey}_w_${Date.now()}`, title: '新增評量練習', startLesson: 1, endLesson: 1, pages: 6, skip: false });
-      saveState();
-      renderConfigEditor();
-    }
-
-    function addPaperRow(subjKey) {
-      const list = appState.subjects[subjKey].papers;
-      list.push({ id: `${subjKey}_p_${Date.now()}`, title: '新增考卷', startLesson: 1, endLesson: 1, isReview: false, skip: false });
-      saveState();
-      renderConfigEditor();
-    }
-
-    function updateItemField(subjKey, listName, idx, field, val) {
-      appState.subjects[subjKey][listName][idx][field] = val;
-      saveState();
-    }
-
-    function toggleSkipItem(subjKey, listName, idx) {
-      appState.subjects[subjKey][listName][idx].skip = !appState.subjects[subjKey][listName][idx].skip;
-      saveState();
-      renderConfigEditor();
-    }
-
-    function unskipAllItems(subjKey, listName) {
-      appState.subjects[subjKey][listName].forEach(item => {
-        item.skip = false;
+      state.weeklyTasks.push({
+        id: `wt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        itemId: item.id,
+        subject: item.subject,
+        slot,
+        title: getItemDisplayTitle(item),
+        done: item.done,
+        recordedThisWeek: false,
+        weekStartPage: currentStart
       });
       saveState();
-      renderConfigEditor();
+      renderAll();
     }
 
-    function removeItemRow(subjKey, listName, idx) {
-      appState.subjects[subjKey][listName].splice(idx, 1);
-      saveState();
-      renderConfigEditor();
-    }
+    function updateWrittenUpToPage(itemId, rawVal) {
+      const item = state.items.find(x => x.id === itemId);
+      if (!item || item.startPage === null || item.endPage === null) return;
 
-    function moveItemRow(subjKey, listName, idx, direction) {
-      const list = appState.subjects[subjKey][listName];
-      const targetIdx = idx + direction;
-      if (!list || targetIdx < 0 || targetIdx >= list.length) return;
-      const temp = list[idx];
-      list[idx] = list[targetIdx];
-      list[targetIdx] = temp;
-      saveState();
-      renderConfigEditor();
-    }
+      const wt = state.weeklyTasks.find(t => t.itemId === itemId);
+      const startOfThisWeek = wt && wt.weekStartPage !== undefined
+        ? wt.weekStartPage
+        : (item.completedUpToPage !== null && item.completedUpToPage >= item.startPage ? item.completedUpToPage + 1 : item.startPage);
 
-    function scrollToCurrentWeek() {
-      const todayStr = formatYYYYMMDD(new Date());
-      const target = appState.weeks.find(w => {
-        const nextMon = formatYYYYMMDD(addDays(parseLocalDate(w.monStr), 7));
-        return todayStr >= w.monStr && todayStr < nextMon;
-      }) || appState.weeks[0];
-      if (target) {
-        const el = document.getElementById(`week-card-${target.weekNum}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    // Gemini AI 拍照辨識目錄（模型：gemini-3.5-flash-lite）
-    async function handleImageUpload(event) {
-      const file = event.target.files[0];
-      event.target.value = '';
-      if (!file) return;
-
-      const apiKey = localStorage.getItem(API_KEY_STORAGE) || '';
-      if (!apiKey) {
-        showDialog({
-          icon: '🔑',
-          title: '尚未設定 Gemini API 金鑰',
-          body: '請先在上方「Gemini AI 目錄拍照辨識金鑰」欄位貼上您的免費 API 金鑰並按儲存，即可使用拍照辨識功能！'
-        });
-        return;
-      }
-
-      const banner = document.getElementById('aiLoadingBanner');
-      banner.classList.remove('hidden');
-
-      try {
-        const base64Data = await fileToBase64(file);
-        const subjMeta = SUBJECT_META[currentTab];
-        const cutoff = appState.subjects[currentTab].midtermCutoffLesson;
-
-        const prompt = `你是台灣國小教材目錄辨識助理。請辨識這張「${subjMeta.name}」教材（課本、自修、評量或測驗卷）目錄照片，回傳純 JSON（不要 markdown 標記）。
-期中考截止課次為第 ${cutoff} 課，第 ${cutoff + 1} 課起為期末考範圍。
-重要規則（請務必遵守）：
-1. 這是一整學期的目錄，請完整列出「期中（1～${cutoff}課）」與「期末（${cutoff + 1}課以後）」的所有課次、評量與考卷！絕對不可以把第 ${cutoff + 1} 課以後的期末內容設為 skip: true！
-2. 若是「課本或自修目次」，請列出 lessons（每課課號 num 與課名 title）。僅純附錄如統整活動、學習加油站、查字典設 skip: true。
-3. 若是「評量目錄」，請列出 workbooks（title、起訖課次 startLesson、endLesson、估算練習頁數 pages），期中與期末的所有回次皆設 skip: false。
-4. 若是「測驗卷/考卷目錄」，請列出 papers（title、startLesson、endLesson、isReview: 若為階段複習、總複習或模擬卷則為 true）。所有期中卷（1～${cutoff}課）與所有期末卷（${cutoff + 1}課以後）皆必須設為 skip: false！只有單張考卷同時橫跨期中與期末（即 startLesson <= ${cutoff} 且 endLesson > ${cutoff}）才設為 skip: true。
-
-JSON 格式：
-{
-  "lessons": [{"num": 1, "title": "第1課 ...", "skip": false}],
-  "workbooks": [{"title": "第1課 評量", "startLesson": 1, "endLesson": 1, "pages": 6, "skip": false}],
-  "papers": [{"title": "第1課 隨堂卷", "startLesson": 1, "endLesson": 1, "isReview": false, "skip": false}]
-}`;
-
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: file.type || 'image/jpeg', data: base64Data } }
-              ]
-            }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
-        });
-
-        const data = await resp.json();
-        if (!resp.ok) {
-          throw new Error(data.error?.message || 'API 呼叫失敗');
-        }
-
-        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-        const parsed = JSON.parse(rawText);
-        const subj = appState.subjects[currentTab];
-
-        if (Array.isArray(parsed.lessons) && parsed.lessons.length > 0) {
-          subj.lessons = parsed.lessons.map((l, i) => ({
-            id: `${currentTab}_l_${Date.now()}_${i}`,
-            num: Number(l.num || i + 1),
-            title: l.title || `第${i + 1}課`,
-            skip: !!l.skip
-          }));
-        }
-        if (Array.isArray(parsed.workbooks) && parsed.workbooks.length > 0) {
-          subj.workbooks = parsed.workbooks.map((w, i) => ({
-            id: `${currentTab}_w_${Date.now()}_${i}`,
-            title: w.title || `評量第${i + 1}回`,
-            startLesson: Number(w.startLesson || 1),
-            endLesson: Number(w.endLesson || w.startLesson || 1),
-            pages: Number(w.pages || 6),
-            skip: !!w.skip
-          }));
-        }
-        if (Array.isArray(parsed.papers) && parsed.papers.length > 0) {
-          subj.papers = parsed.papers.map((p, i) => ({
-            id: `${currentTab}_p_${Date.now()}_${i}`,
-            title: p.title || `考卷第${i + 1}回`,
-            startLesson: Number(p.startLesson || 1),
-            endLesson: Number(p.endLesson || p.startLesson || 1),
-            isReview: !!p.isReview,
-            skip: !!p.skip
-          }));
-        }
-
-        subj.enabled = true;
-        saveState();
-        renderConfigEditor();
-        showDialog({
-          icon: '✅',
-          title: '目錄辨識成功',
-          body: `已成功辨識並填入「${subjMeta.name}」目錄資料！確認無誤後請按底部「套用設定並更新每週進度表」。`
-        });
-      } catch (err) {
-        showDialog({
-          icon: '❌',
-          title: '目錄辨識失敗',
-          body: `錯誤原因：${err.message}。請確認金鑰與照片清晰度後再試一次。`
-        });
-      } finally {
-        banner.classList.add('hidden');
-      }
-    }
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function saveApiKey() {
-      const val = document.getElementById('geminiApiKeyInput').value.trim();
-      if (!val) return;
-      localStorage.setItem(API_KEY_STORAGE, val);
-      refreshApiKeyBadge();
-      showDialog({
-        icon: '✅',
-        title: '金鑰儲存成功',
-        body: 'API 金鑰已安全儲存於您的瀏覽器本機！'
-      });
-    }
-
-    function clearApiKey() {
-      localStorage.removeItem(API_KEY_STORAGE);
-      document.getElementById('geminiApiKeyInput').value = '';
-      refreshApiKeyBadge();
-    }
-
-    function refreshApiKeyBadge() {
-      const saved = localStorage.getItem(API_KEY_STORAGE);
-      const badge = document.getElementById('apiKeyStatusBadge');
-      const input = document.getElementById('geminiApiKeyInput');
-      if (saved) {
-        badge.textContent = '已設定（本機安全儲存）';
-        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold';
-        input.value = saved;
+      const trimmed = String(rawVal || '').trim();
+      if (trimmed === '') {
+        item.completedUpToPage = startOfThisWeek > item.startPage ? startOfThisWeek - 1 : null;
+        item.done = false;
       } else {
-        badge.textContent = '尚未設定';
-        badge.className = 'text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold';
+        const num = Number(trimmed);
+        if (isNaN(num)) return;
+        const clamped = Math.max(startOfThisWeek - 1, Math.min(item.endPage, num));
+        item.completedUpToPage = clamped >= item.startPage ? clamped : null;
+        item.done = clamped >= item.endPage;
       }
+
+      if (wt) {
+        wt.done = item.done;
+        wt.title = getItemDisplayTitle(item);
+        wt.recordedThisWeek = !item.done && item.completedUpToPage !== null && item.completedUpToPage >= startOfThisWeek;
+        wt.weekDoneStart = startOfThisWeek;
+        wt.weekDoneEnd = item.completedUpToPage;
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function addQuickCustomTask(slot) {
+      const input = document.getElementById('quickCustomTaskInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.weeklyTasks.push({
+        id: `wt_custom_${Date.now()}`,
+        itemId: null,
+        subject: currentTab,
+        slot,
+        title: text,
+        done: false
+      });
+      input.value = '';
+      saveState();
+      renderWeeklyBoard();
+    }
+
+    function toggleWeeklyTask(wtId) {
+      const task = state.weeklyTasks.find(t => t.id === wtId);
+      if (!task) return;
+      task.done = !task.done;
+      if (task.itemId) {
+        const catalogItem = state.items.find(x => x.id === task.itemId);
+        if (catalogItem) {
+          catalogItem.done = task.done;
+          if (task.done && catalogItem.endPage !== null) {
+            catalogItem.completedUpToPage = catalogItem.endPage;
+            task.recordedThisWeek = false;
+          } else if (!task.done && catalogItem.endPage !== null) {
+            const restorePage = (task.weekStartPage && task.weekStartPage > catalogItem.startPage)
+              ? task.weekStartPage - 1
+              : null;
+            catalogItem.completedUpToPage = restorePage;
+            task.recordedThisWeek = false;
+          }
+          task.title = getItemDisplayTitle(catalogItem);
+        }
+      }
+      saveState();
+      renderAll();
+    }
+
+    function toggleCatalogItemDone(itemId) {
+      const item = state.items.find(x => x.id === itemId);
+      if (!item) return;
+      item.done = !item.done;
+      const weeklyTask = state.weeklyTasks.find(t => t.itemId === itemId);
+      if (item.done && item.endPage !== null) {
+        item.completedUpToPage = item.endPage;
+      } else if (!item.done && item.endPage !== null) {
+        const restorePage = (weeklyTask && weeklyTask.weekStartPage && weeklyTask.weekStartPage > item.startPage)
+          ? weeklyTask.weekStartPage - 1
+          : null;
+        item.completedUpToPage = restorePage;
+      }
+      if (weeklyTask) {
+        weeklyTask.done = item.done;
+        weeklyTask.recordedThisWeek = false;
+        weeklyTask.title = getItemDisplayTitle(item);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function removeWeeklyTask(wtId) {
+      state.weeklyTasks = state.weeklyTasks.filter(t => t.id !== wtId);
+      saveState();
+      renderAll();
+    }
+
+    // 結算本週：直接清空本週派工單，未寫完的項目會在右側教材庫保留剩餘頁數，方便下週重新自由安排
+    function settleCurrentWeek() {
+      if (state.weeklyTasks.length === 0) return;
+      state.weeklyTasks = [];
+      saveState();
+      renderAll();
+    }
+
+    // 設定視窗開啟／關閉
+    function toggleSetupModal() {
+      const modal = document.getElementById('setupModal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        modal.classList.add('flex');
+        renderSetupModal();
+      } else {
+        modal.classList.remove('flex');
+      }
+    }
+
+    function toggleRangeEditor(subjKey) {
+      syncTempSetupInputs();
+      expandedRangeSubj = expandedRangeSubj === subjKey ? null : subjKey;
+      renderSetupModal();
+    }
+
+    function syncTempSetupInputs() {
+      Object.keys(SUBJECTS).forEach(k => {
+        const cfg = state.configs[k];
+        const enEl = document.getElementById(`setup_en_${k}`);
+        if (!enEl) return;
+        cfg.enabled = enEl.checked;
+        cfg.selfStudyEnabled = document.getElementById(`setup_ss_${k}`).checked;
+        cfg.unitPapers = document.getElementById(`setup_up_${k}`).checked;
+        const rawTot = document.getElementById(`setup_tot_${k}`).value.trim();
+        const rawCut = document.getElementById(`setup_cut_${k}`).value.trim();
+        const rawMr = document.getElementById(`setup_mr_${k}`).value.trim();
+        const rawFr = document.getElementById(`setup_fr_${k}`).value.trim();
+        cfg.totalLessons = rawTot === '' ? '' : Math.max(1, Number(rawTot));
+        cfg.midtermCutoff = rawCut === '' ? '' : Math.max(1, Number(rawCut));
+        cfg.midReviewPapers = rawMr === '' ? '' : Math.max(0, Number(rawMr));
+        cfg.finReviewPapers = rawFr === '' ? '' : Math.max(0, Number(rawFr));
+
+        if (!cfg.lessonRanges) cfg.lessonRanges = {};
+        const lessonLoopCount = Number(cfg.totalLessons || 0);
+        for (let i = 1; i <= lessonLoopCount; i++) {
+          const ssInput = document.getElementById(`range_ss_${k}_${i}`);
+          const wbInput = document.getElementById(`range_wb_${k}_${i}`);
+          if (ssInput || wbInput) {
+            cfg.lessonRanges[i] = {
+              ss: ssInput ? ssInput.value.trim() : (cfg.lessonRanges[i]?.ss || ''),
+              wb: wbInput ? wbInput.value.trim() : (cfg.lessonRanges[i]?.wb || '')
+            };
+          }
+        }
+
+        if (!cfg.midReviewRanges) cfg.midReviewRanges = {};
+        const midLoopCount = Number(cfg.midReviewPapers || 0);
+        for (let r = 1; r <= midLoopCount; r++) {
+          const mrInput = document.getElementById(`range_mr_${k}_${r}`);
+          if (mrInput) {
+            cfg.midReviewRanges[r] = mrInput.value.trim();
+          }
+        }
+
+        if (!cfg.finReviewRanges) cfg.finReviewRanges = {};
+        const finLoopCount = Number(cfg.finReviewPapers || 0);
+        for (let r = 1; r <= finLoopCount; r++) {
+          const frInput = document.getElementById(`range_fr_${k}_${r}`);
+          if (frInput) {
+            cfg.finReviewRanges[r] = frInput.value.trim();
+          }
+        }
+
+        if (Array.isArray(cfg.ssReviewUnits)) {
+          cfg.ssReviewUnits.forEach((eu, idx) => {
+            const nameEl = document.getElementById(`ss_eu_name_${k}_${idx}`);
+            if (!nameEl) return;
+            eu.name = nameEl.value.trim();
+            eu.term = document.getElementById(`ss_eu_term_${k}_${idx}`).value;
+            const scopeEl = document.getElementById(`ss_eu_scope_${k}_${idx}`);
+            if (scopeEl) eu.scope = scopeEl.value.trim();
+            const pagesEl = document.getElementById(`ss_eu_pages_${k}_${idx}`);
+            if (pagesEl) eu.pages = pagesEl.value.trim();
+          });
+        }
+
+        if (!Array.isArray(cfg.wbReviewUnits) && Array.isArray(cfg.extraReviewUnits)) {
+          cfg.wbReviewUnits = cfg.extraReviewUnits.map(eu => ({
+            id: eu.id,
+            name: eu.name,
+            term: eu.term,
+            scope: eu.scope || '',
+            pages: eu.wb || ''
+          }));
+          delete cfg.extraReviewUnits;
+        }
+
+        if (Array.isArray(cfg.wbReviewUnits)) {
+          cfg.wbReviewUnits.forEach((eu, idx) => {
+            const nameEl = document.getElementById(`wb_eu_name_${k}_${idx}`);
+            if (!nameEl) return;
+            eu.name = nameEl.value.trim();
+            eu.term = document.getElementById(`wb_eu_term_${k}_${idx}`).value;
+            const scopeEl = document.getElementById(`wb_eu_scope_${k}_${idx}`);
+            if (scopeEl) eu.scope = scopeEl.value.trim();
+            const pagesEl = document.getElementById(`wb_eu_pages_${k}_${idx}`);
+            if (pagesEl) eu.pages = pagesEl.value.trim();
+          });
+        }
+      });
+    }
+
+    function addReviewUnit(subjKey, type) {
+      syncTempSetupInputs();
+      const cfg = state.configs[subjKey];
+      const listKey = type === 'ss' ? 'ssReviewUnits' : 'wbReviewUnits';
+      if (!Array.isArray(cfg[listKey])) cfg[listKey] = [];
+      const midCount = cfg[listKey].filter(u => u.term !== 'final').length;
+      const finCount = cfg[listKey].filter(u => u.term === 'final').length;
+      const defaultTerm = midCount < 3 ? 'midterm' : 'final';
+      const orderNum = defaultTerm === 'midterm' ? midCount + 1 : finCount + 1;
+      cfg[listKey].push({
+        id: `${type}_eu_${Date.now()}_${cfg[listKey].length + 1}`,
+        name: toChineseReviewUnitName(orderNum),
+        term: defaultTerm,
+        scope: '',
+        pages: ''
+      });
+      renderSetupModal();
+    }
+
+    function toChineseReviewUnitName(n) {
+      const zhNums = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+      return `複習${zhNums[n] || n}`;
+    }
+
+    function renumberReviewUnits(subjKey, type) {
+      const cfg = state.configs[subjKey];
+      const listKey = type === 'ss' ? 'ssReviewUnits' : 'wbReviewUnits';
+      if (!Array.isArray(cfg[listKey])) return;
+      let midIdx = 0;
+      let finIdx = 0;
+      cfg[listKey].forEach(eu => {
+        if (eu.term === 'final') {
+          finIdx++;
+          eu.name = toChineseReviewUnitName(finIdx);
+        } else {
+          midIdx++;
+          eu.name = toChineseReviewUnitName(midIdx);
+        }
+      });
+    }
+
+    function onReviewUnitTermChange(subjKey, type) {
+      syncTempSetupInputs();
+      renumberReviewUnits(subjKey, type);
+      renderSetupModal();
+    }
+
+    function removeReviewUnit(subjKey, type, idx) {
+      syncTempSetupInputs();
+      const cfg = state.configs[subjKey];
+      const listKey = type === 'ss' ? 'ssReviewUnits' : 'wbReviewUnits';
+      if (Array.isArray(cfg[listKey])) {
+        cfg[listKey].splice(idx, 1);
+        renumberReviewUnits(subjKey, type);
+      }
+      renderSetupModal();
+    }
+
+    function onSelfStudyToggle(subjKey) {
+      syncTempSetupInputs();
+      if (expandedRangeSubj === subjKey) {
+        renderSetupModal();
+      }
+    }
+
+    function renderSetupModal() {
+      document.getElementById('cfgExamDate').value = state.examDate || '';
+      const cardsEl = document.getElementById('subjectSetupCards');
+      cardsEl.innerHTML = Object.keys(SUBJECTS).map(k => {
+        const meta = SUBJECTS[k];
+        const cfg = state.configs[k];
+        const unitLabel = k === 'chinese' ? '課' : '單元';
+        const isExpanded = expandedRangeSubj === k;
+        const total = Math.max(0, Number(cfg.totalLessons || 0));
+        const cutoff = total > 0
+          ? Math.min(total, Math.max(1, Number(cfg.midtermCutoff || Math.ceil(total / 2))))
+          : 0;
+        const midRevCount = Math.max(0, Number(cfg.midReviewPapers || 0));
+        const finRevCount = Math.max(0, Number(cfg.finReviewPapers || 0));
+        const ranges = cfg.lessonRanges || {};
+        const midRanges = cfg.midReviewRanges || {};
+        const finRanges = cfg.finReviewRanges || {};
+        const showSsCol = !!cfg.selfStudyEnabled;
+
+        let rangeRowsHtml = '';
+        if (isExpanded) {
+          const rows = [];
+          for (let i = 1; i <= total; i++) {
+            const rSs = ranges[i]?.ss || '';
+            const rWb = ranges[i]?.wb || '';
+            rows.push(`
+              <div class="grid grid-cols-12 items-center gap-2 py-1 border-b border-slate-100 last:border-b-0 text-xs">
+                <span class="${showSsCol ? 'col-span-3' : 'col-span-4'} font-black text-slate-700">第 ${i} ${unitLabel}</span>
+                ${showSsCol ? `
+                  <div class="col-span-4">
+                    <input type="text" id="range_ss_${k}_${i}" value="${escapeHtml(rSs)}" placeholder="自修如 P10~P15" class="w-full px-2 py-1 rounded border border-emerald-200 bg-emerald-50/30 text-xs" />
+                  </div>
+                ` : ''}
+                <div class="${showSsCol ? 'col-span-5' : 'col-span-8'}">
+                  <input type="text" id="range_wb_${k}_${i}" value="${escapeHtml(rWb)}" placeholder="評量如 P10~P16" class="w-full px-2 py-1 rounded border border-slate-300 bg-white text-xs" />
+                </div>
+              </div>
+            `);
+          }
+
+          // 自修複習單元設定區塊（僅在啟用自修時顯示，獨立填寫複習課次與頁碼）
+          const ssUnits = Array.isArray(cfg.ssReviewUnits) ? cfg.ssReviewUnits : [];
+          const ssUnitsRows = ssUnits.map((eu, idx) => `
+            <div class="grid grid-cols-12 items-center gap-1.5 py-1.5 border-b border-emerald-100/70 last:border-b-0 text-xs">
+              <div class="col-span-3">
+                <input type="text" id="ss_eu_name_${k}_${idx}" value="${escapeHtml(eu.name)}" placeholder="複習一" class="w-full px-1.5 py-1 rounded border border-slate-300 bg-white font-bold text-xs" />
+              </div>
+              <div class="col-span-2">
+                <select id="ss_eu_term_${k}_${idx}" onchange="onReviewUnitTermChange('${k}', 'ss')" class="w-full px-1 py-1 rounded border border-slate-300 bg-white text-[11px] font-bold">
+                  <option value="midterm" ${eu.term !== 'final' ? 'selected' : ''}>期中</option>
+                  <option value="final" ${eu.term === 'final' ? 'selected' : ''}>期末</option>
+                </select>
+              </div>
+              <div class="col-span-3">
+                <input type="text" id="ss_eu_scope_${k}_${idx}" value="${escapeHtml(eu.scope || '')}" placeholder="如 1~3" class="w-full px-1.5 py-1 rounded border border-amber-200 bg-amber-50/30 text-xs" />
+              </div>
+              <div class="col-span-3">
+                <input type="text" id="ss_eu_pages_${k}_${idx}" value="${escapeHtml(eu.pages || '')}" placeholder="如 P40~P45" class="w-full px-1.5 py-1 rounded border border-emerald-200 bg-emerald-50/30 text-xs" />
+              </div>
+              <div class="col-span-1 text-right">
+                <button type="button" onclick="removeReviewUnit('${k}', 'ss', ${idx})" title="刪除此自修複習單元" class="text-slate-400 hover:text-rose-600 font-bold px-1">✕</button>
+              </div>
+            </div>
+          `).join('');
+
+          const ssExtraUnitsHtml = showSsCol ? `
+            <div class="pt-2.5 border-t border-slate-200 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black text-emerald-900">📘 自修複習單元（獨立填寫自修的複習${unitLabel}次與頁碼）</span>
+                <button type="button" onclick="addReviewUnit('${k}', 'ss')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
+                  ＋新增自修複習
+                </button>
+              </div>
+              ${ssUnits.length === 0
+                ? '<p class="text-[11px] text-slate-400">尚未新增自修複習單元，可點右上角依期中／期末新增（不再自動產生考查項目）。</p>'
+                : `<div>
+                    <div class="grid grid-cols-12 gap-1.5 text-[10px] font-bold text-slate-400 pb-1">
+                      <span class="col-span-3">名稱</span>
+                      <span class="col-span-2">範圍歸屬</span>
+                      <span class="col-span-3 text-amber-800">複習${unitLabel}次</span>
+                      <span class="col-span-3 text-emerald-700">自修頁碼</span>
+                      <span class="col-span-1"></span>
+                    </div>
+                    ${ssUnitsRows}
+                  </div>`
+              }
+            </div>
+          ` : '';
+
+          // 評量複習單元設定區塊（獨立填寫評量的複習課次與頁碼）
+          const wbUnits = Array.isArray(cfg.wbReviewUnits)
+            ? cfg.wbReviewUnits
+            : (Array.isArray(cfg.extraReviewUnits) ? cfg.extraReviewUnits : []);
+          const wbUnitsRows = wbUnits.map((eu, idx) => `
+            <div class="grid grid-cols-12 items-center gap-1.5 py-1.5 border-b border-indigo-100/70 last:border-b-0 text-xs">
+              <div class="col-span-3">
+                <input type="text" id="wb_eu_name_${k}_${idx}" value="${escapeHtml(eu.name)}" placeholder="複習一" class="w-full px-1.5 py-1 rounded border border-slate-300 bg-white font-bold text-xs" />
+              </div>
+              <div class="col-span-2">
+                <select id="wb_eu_term_${k}_${idx}" onchange="onReviewUnitTermChange('${k}', 'wb')" class="w-full px-1 py-1 rounded border border-slate-300 bg-white text-[11px] font-bold">
+                  <option value="midterm" ${eu.term !== 'final' ? 'selected' : ''}>期中</option>
+                  <option value="final" ${eu.term === 'final' ? 'selected' : ''}>期末</option>
+                </select>
+              </div>
+              <div class="col-span-3">
+                <input type="text" id="wb_eu_scope_${k}_${idx}" value="${escapeHtml(eu.scope || '')}" placeholder="如 1~3" class="w-full px-1.5 py-1 rounded border border-amber-200 bg-amber-50/30 text-xs" />
+              </div>
+              <div class="col-span-3">
+                <input type="text" id="wb_eu_pages_${k}_${idx}" value="${escapeHtml(eu.pages || eu.wb || '')}" placeholder="如 P42~P45" class="w-full px-1.5 py-1 rounded border border-slate-300 bg-white text-xs" />
+              </div>
+              <div class="col-span-1 text-right">
+                <button type="button" onclick="removeReviewUnit('${k}', 'wb', ${idx})" title="刪除此評量複習單元" class="text-slate-400 hover:text-rose-600 font-bold px-1">✕</button>
+              </div>
+            </div>
+          `).join('');
+
+          const wbExtraUnitsHtml = `
+            <div class="pt-2.5 border-t border-slate-200 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-black text-indigo-900">📖 評量複習單元（獨立填寫評量的複習${unitLabel}次與頁碼）</span>
+                <button type="button" onclick="addReviewUnit('${k}', 'wb')" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold">
+                  ＋新增評量複習
+                </button>
+              </div>
+              ${wbUnits.length === 0
+                ? '<p class="text-[11px] text-slate-400">若評量中有穿插「複習一、複習二」等單元，可點右上角獨立新增與填寫課次範圍。</p>'
+                : `<div>
+                    <div class="grid grid-cols-12 gap-1.5 text-[10px] font-bold text-slate-400 pb-1">
+                      <span class="col-span-3">名稱</span>
+                      <span class="col-span-2">範圍歸屬</span>
+                      <span class="col-span-3 text-amber-800">複習${unitLabel}次</span>
+                      <span class="col-span-3 text-indigo-700">評量頁碼</span>
+                      <span class="col-span-1"></span>
+                    </div>
+                    ${wbUnitsRows}
+                  </div>`
+              }
+            </div>
+          `;
+
+          let reviewRowsHtml = '';
+          if (midRevCount > 0 || finRevCount > 0) {
+            const revRows = [];
+            for (let r = 1; r <= midRevCount; r++) {
+              const val = midRanges[r] || '';
+              revRows.push(`
+                <div class="grid grid-cols-12 items-center gap-2 py-1 border-b border-amber-100/70 last:border-b-0 text-xs">
+                  <span class="col-span-5 font-bold text-indigo-800">期中複習卷 第 ${r} 回</span>
+                  <div class="col-span-7">
+                    <input type="text" id="range_mr_${k}_${r}" value="${escapeHtml(val)}" placeholder="預設 第1～${cutoff}${unitLabel}（如 1~3${unitLabel}）" class="w-full px-2 py-1 rounded border border-amber-200 bg-amber-50/30 text-xs" />
+                  </div>
+                </div>
+              `);
+            }
+            for (let r = 1; r <= finRevCount; r++) {
+              const val = finRanges[r] || '';
+              revRows.push(`
+                <div class="grid grid-cols-12 items-center gap-2 py-1 border-b border-amber-100/70 last:border-b-0 text-xs">
+                  <span class="col-span-5 font-bold text-purple-800">期末複習卷 第 ${r} 回</span>
+                  <div class="col-span-7">
+                    <input type="text" id="range_fr_${k}_${r}" value="${escapeHtml(val)}" placeholder="預設 第${cutoff + 1}～${total}${unitLabel}（如 4~6${unitLabel}）" class="w-full px-2 py-1 rounded border border-amber-200 bg-amber-50/30 text-xs" />
+                  </div>
+                </div>
+              `);
+            }
+
+            reviewRowsHtml = `
+              <div class="pt-2.5 border-t border-slate-200 space-y-1.5">
+                <span class="block text-xs font-black text-amber-900">📄 複習卷課次範圍設定（留白則帶入預設全範圍）</span>
+                <div class="max-h-40 overflow-y-auto pr-1">
+                  <div class="grid grid-cols-12 gap-2 text-[11px] font-bold text-slate-400 pb-1">
+                    <span class="col-span-5">複習卷回次</span>
+                    <span class="col-span-7 text-amber-800">測驗課次範圍（如 1~3${unitLabel}、1~6${unitLabel}）</span>
+                  </div>
+                  ${revRows.join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          rangeRowsHtml = `
+            <div class="mt-2.5 p-3 rounded-xl bg-white border border-indigo-200 space-y-2.5">
+              <div class="pb-1.5 border-b border-slate-100">
+                <span class="text-xs font-black text-indigo-950">📑 自訂各${unitLabel}頁碼與複習單元範圍</span>
+              </div>
+
+              <!-- 逐課頁碼列表 -->
+              <div class="max-h-48 overflow-y-auto pr-1">
+                ${total === 0
+                  ? '<p class="text-[11px] text-slate-400">請先在上方填入「總課/單元數」，即會出現各課頁碼填寫列。</p>'
+                  : `<div class="grid grid-cols-12 gap-2 text-[11px] font-bold text-slate-400 pb-1">
+                      <span class="${showSsCol ? 'col-span-3' : 'col-span-4'}">課次</span>
+                      ${showSsCol ? '<span class="col-span-4 text-emerald-700">自修頁碼區間</span>' : ''}
+                      <span class="${showSsCol ? 'col-span-5' : 'col-span-8'}">評量頁碼區間</span>
+                    </div>
+                    ${rows.join('')}`
+                }
+              </div>
+
+              ${ssExtraUnitsHtml}
+
+              ${wbExtraUnitsHtml}
+
+              ${reviewRowsHtml}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input type="checkbox" id="setup_en_${k}" ${cfg.enabled ? 'checked' : ''} class="w-4 h-4 rounded text-indigo-600" />
+                  <span class="text-sm font-black text-slate-900">${meta.name}</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 cursor-pointer">
+                  <input type="checkbox" id="setup_ss_${k}" ${cfg.selfStudyEnabled ? 'checked' : ''} onchange="onSelfStudyToggle('${k}')" class="rounded text-emerald-600" />
+                  <span>📘 啟用自修</span>
+                </label>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer">
+                  <input type="checkbox" id="setup_up_${k}" ${cfg.unitPapers ? 'checked' : ''} class="rounded text-indigo-600" />
+                  <span>📄 每${unitLabel}隨堂卷</span>
+                </label>
+              </div>
+
+              <button type="button" onclick="toggleRangeEditor('${k}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${isExpanded ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-indigo-700 border-indigo-200 hover:bg-indigo-50'}">
+                📏 ${isExpanded ? '收合頁碼與範圍' : `自訂各${unitLabel}頁碼與複習單元範圍`}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div>
+                <span class="block text-[11px] text-slate-500">總課/單元數</span>
+                <input type="number" min="1" max="30" id="setup_tot_${k}" value="${cfg.totalLessons ?? ''}" placeholder="" onchange="if(expandedRangeSubj==='${k}'){syncTempSetupInputs();renderSetupModal();}" class="w-full mt-0.5 px-2 py-1 rounded border border-slate-300 bg-white font-bold" />
+              </div>
+              <div>
+                <span class="block text-[11px] text-slate-500">期中截止課次</span>
+                <input type="number" min="1" max="30" id="setup_cut_${k}" value="${cfg.midtermCutoff ?? ''}" placeholder="" onchange="if(expandedRangeSubj==='${k}'){syncTempSetupInputs();renderSetupModal();}" class="w-full mt-0.5 px-2 py-1 rounded border border-slate-300 bg-white font-bold" />
+              </div>
+              <div>
+                <span class="block text-[11px] text-slate-500">期中複習卷</span>
+                <input type="number" min="0" max="10" id="setup_mr_${k}" value="${cfg.midReviewPapers ?? ''}" placeholder="" onchange="if(expandedRangeSubj==='${k}'){syncTempSetupInputs();renderSetupModal();}" class="w-full mt-0.5 px-2 py-1 rounded border border-slate-300 bg-white font-bold" />
+              </div>
+              <div>
+                <span class="block text-[11px] text-slate-500">期末複習卷</span>
+                <input type="number" min="0" max="10" id="setup_fr_${k}" value="${cfg.finReviewPapers ?? ''}" placeholder="" onchange="if(expandedRangeSubj==='${k}'){syncTempSetupInputs();renderSetupModal();}" class="w-full mt-0.5 px-2 py-1 rounded border border-slate-300 bg-white font-bold" />
+              </div>
+            </div>
+
+            ${rangeRowsHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function applySetupAndRebuildCatalog() {
+      syncTempSetupInputs();
+      state.examDate = document.getElementById('cfgExamDate').value;
+      const oldStateMap = {};
+      state.items.forEach(x => {
+        oldStateMap[x.id] = { done: x.done, completedUpToPage: x.completedUpToPage };
+      });
+
+      state.items = generateCatalogItems(state.configs, oldStateMap);
+
+      const validIds = new Set(state.items.map(x => x.id));
+      state.weeklyTasks = state.weeklyTasks.filter(t => !t.itemId || validIds.has(t.itemId));
+      state.weeklyTasks.forEach(t => {
+        if (t.itemId) {
+          const item = state.items.find(x => x.id === t.itemId);
+          if (item) {
+            t.title = getItemDisplayTitle(item);
+            t.done = item.done;
+          }
+        }
+      });
+
+      saveState();
+      toggleSetupModal();
+      renderAll();
+    }
+
+    function confirmResetNewSemester() {
+      showCustomDialog({
+        icon: '🗑️',
+        title: '清空重置（新學期）',
+        message: '確定要清空目前所有教材完成紀錄與本週派工單，恢復為新學期初始狀態嗎？',
+        confirmText: '確定清空重置',
+        cancelText: '取消',
+        onConfirm: () => {
+          state = getDefaultState();
+          expandedRangeSubj = null;
+          saveState();
+          toggleSetupModal();
+          renderAll();
+        }
+      });
     }
 
     function exportBackup() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `學期互動式學習進度表_${formatYYYYMMDD(new Date())}.json`;
+      a.download = `彈性學習進度板_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1311,92 +1847,20 @@ JSON 格式：
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
-          if (!imported.subjects || !imported.config) throw new Error('格式不符');
-          appState = imported;
-          if (!appState.weeks || appState.weeks.length === 0) buildSchedule();
+          if (!imported.items || !imported.configs) throw new Error('格式錯誤');
+          state = imported;
           saveState();
-          renderSchedule();
-          showDialog({
-            icon: '✅',
-            title: '匯入成功',
-            body: '進度表備份已成功匯入！'
-          });
+          renderAll();
+          showCustomDialog({ icon: '✅', title: '匯入成功', message: '備份進度資料已成功還原！' });
         } catch (e) {
-          showDialog({
-            icon: '❌',
-            title: '匯入失敗',
-            body: '請確認選擇的是正確的 JSON 備份檔。'
-          });
+          showCustomDialog({ icon: '❌', title: '匯入失敗', message: '請確認選擇的是正確的 JSON 備份檔案。' });
         }
       };
       reader.readAsText(file);
     }
 
-    function resetToDefaultSample() {
-      showDialog({
-        icon: '⚠️',
-        title: '確定載入預設範例資料？',
-        body: '目前的自訂設定將會被預設範例資料覆蓋，建議先匯出備份。',
-        confirmText: '確定載入',
-        cancelText: '取消',
-        onConfirm: () => {
-          appState = getDefaultState();
-          buildSchedule();
-          renderConfigEditor();
-          renderSchedule();
-        }
-      });
-    }
-
-    function clearAllForNewSemester() {
-      showDialog({
-        icon: '🗑️',
-        title: '確定要清空全部資料開啟新學期嗎？',
-        body: '這將會清除所有課次、評量、考卷、日期與打勾進度紀錄（您的 Gemini API 金鑰會自動保留）。建議先匯出舊學期備份！',
-        confirmText: '確定清空',
-        cancelText: '取消',
-        onConfirm: () => {
-          const today = formatYYYYMMDD(new Date());
-          const emptySubj = (cutoff) => ({
-            enabled: false,
-            selfStudyEnabled: false,
-            midtermCutoffLesson: cutoff,
-            lessons: [],
-            selfStudies: [],
-            workbooks: [],
-            papers: []
-          });
-          appState = {
-            config: {
-              startDate: today,
-              midtermDate: formatYYYYMMDD(addDays(new Date(), 63)),
-              finalDate: formatYYYYMMDD(addDays(new Date(), 133)),
-              quizDates: [],
-              weekendMaxPapers: 2
-            },
-            subjects: {
-              chinese: { ...emptySubj(6), enabled: true },
-              math: { ...emptySubj(5), enabled: true },
-              science: emptySubj(2),
-              social: emptySubj(3)
-            },
-            weeks: [],
-            completedTaskIds: {}
-          };
-          buildSchedule();
-          renderConfigEditor();
-          renderSchedule();
-          showDialog({
-            icon: '✨',
-            title: '已清空為新學期空白狀態',
-            body: '您可以開始設定新學期的開學與考試日期，並拍照上傳或新增各科教材目錄囉！'
-          });
-        }
-      });
-    }
-
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function escapeHtml(str) {
@@ -1408,32 +1872,25 @@ JSON 格式：
     }
 
     (function init() {
-      refreshApiKeyBadge();
-      const titleEl = document.getElementById('pageTitle');
-      const savedTitle = localStorage.getItem(TITLE_STORAGE);
-      if (titleEl && savedTitle) titleEl.textContent = savedTitle;
-      if (titleEl) {
-        titleEl.addEventListener('blur', () => {
-          localStorage.setItem(TITLE_STORAGE, titleEl.textContent.trim() || '學期互動式學習進度表');
-        });
-      }
+      const titleEl = document.getElementById('boardTitle');
+      const savedTitle = localStorage.getItem(TITLE_KEY);
+      if (savedTitle) titleEl.textContent = savedTitle;
+      titleEl.addEventListener('blur', () => {
+        const next = titleEl.textContent.trim() || '彈性學習進度板';
+        titleEl.textContent = next;
+        localStorage.setItem(TITLE_KEY, next);
+      });
 
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        try {
-          appState = JSON.parse(raw);
-        } catch (e) {
-          appState = null;
-        }
+        try { state = JSON.parse(raw); } catch (e) { state = null; }
       }
-      if (!appState || !appState.config) {
-        appState = getDefaultState();
+      if (!state || !state.items) {
+        state = getDefaultState();
+        saveState();
       }
-      if (!appState.weeks || appState.weeks.length === 0) {
-        buildSchedule();
-      }
-      renderSchedule();
+      renderAll();
     })();
   </script>
-</body>
-</html>
+
+</body></html>
