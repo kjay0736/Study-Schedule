@@ -36,7 +36,7 @@
         <button type="button" onclick="exportBackup()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
           💾 匯出備份
         </button>
-        <button type="button" onclick="document.getElementById('importFileInput').click()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
+        <button type="button" onclick="triggerImportBackup()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition">
           📂 匯入
         </button>
         <input type="file" id="importFileInput" accept=".json,application/json,text/plain" class="hidden" onchange="importBackup(event)">
@@ -1389,13 +1389,94 @@
     }
 
     function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `彈性學習進度板_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      try {
+        const payload = JSON.stringify(state, null, 2);
+        const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `彈性學習進度板_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) {
+        showCustomDialog({ icon: '❌', title: '匯出失敗', message: `無法產生備份檔案（${err.message || '未知錯誤'}）。` });
+      }
+    }
+
+    function triggerImportBackup() {
+      const input = document.getElementById('importFileInput');
+      if (!input) return;
+      input.value = '';
+      input.click();
+    }
+
+    function importBackup(event) {
+      const input = event.target;
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const rawText = String(reader.result || '').replace(/^\uFEFF/, '').trim();
+          if (!rawText) {
+            throw new Error('檔案內容是空的');
+          }
+
+          let imported;
+          try {
+            imported = JSON.parse(rawText);
+          } catch (parseErr) {
+            throw new Error('檔案不是有效的 JSON 格式');
+          }
+
+          if (!imported || typeof imported !== 'object') {
+            throw new Error('備份資料結構不正確');
+          }
+          if (!imported.configs || typeof imported.configs !== 'object') {
+            throw new Error('缺少教材設定（configs）資料');
+          }
+          if (!Array.isArray(imported.items)) {
+            throw new Error('缺少教材清單（items）資料');
+          }
+
+          // 相容舊版備份欄位
+          if (!Array.isArray(imported.weeklyTasks)) {
+            imported.weeklyTasks = [];
+          }
+          if (imported.examDate && !imported.midtermDate) {
+            imported.midtermDate = imported.examDate;
+          }
+
+          state = imported;
+          saveState();
+          renderAll();
+          showCustomDialog({ icon: '✅', title: '匯入成功', message: `已成功還原「${file.name}」的備份進度資料！` });
+        } catch (e) {
+          showCustomDialog({
+            icon: '❌',
+            title: '匯入失敗',
+            message: `${e.message || '無法解析此檔案'}。請確認選擇的是本系統匯出的 JSON 備份檔案。`
+          });
+        } finally {
+          input.value = '';
+        }
+      };
+      reader.onerror = () => {
+        input.value = '';
+        showCustomDialog({ icon: '❌', title: '讀取失敗', message: '無法讀取該檔案，請重新選擇備份檔再試一次。' });
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('無法儲存至 localStorage：', err);
+      }
     }
 
     function importBackup(event) {
